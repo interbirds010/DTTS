@@ -1,0 +1,14 @@
+{
+  "prompt_text": "그 사람은 결혼 같은 거 생각할 리도 없고, 날 좋아한다는 말도 안 했어요.",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [
+    "auxiliary-1.wav",
+    "auxiliary-2.wav"
+  ],
+  "source_ids": [
+    "A-S2-A-009-0366.wav",
+    "A-S2-A-009-0401.wav",
+    "A-S2-A-009-0317.wav"
+  ]
+}

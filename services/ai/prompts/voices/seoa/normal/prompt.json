@@ -1,0 +1,14 @@
+{
+  "prompt_text": "오스카 씨, 이제 막 내가 누구하고 토론했는지를 알아맞혀 보세요?",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [
+    "auxiliary-1.wav",
+    "auxiliary-2.wav"
+  ],
+  "source_ids": [
+    "D-NX-A-007-0649.wav",
+    "D-NX-A-007-0308.wav",
+    "D-NX-A-007-0662.wav"
+  ]
+}

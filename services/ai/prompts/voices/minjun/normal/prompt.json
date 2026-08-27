@@ -1,0 +1,14 @@
+{
+  "prompt_text": "그럼 참선 해제 법문 때 주장자를 뺏은 의미는 뭐였나?",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [
+    "auxiliary-1.wav",
+    "auxiliary-2.wav"
+  ],
+  "source_ids": [
+    "D-NX-C-001-0230.wav",
+    "D-NX-C-001-0107.wav",
+    "D-NX-C-001-0179.wav"
+  ]
+}

@@ -1,0 +1,27 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.playwright-cli/
+.env
+.nuxt/
+.output/
+node_modules/
+dist/
+data/*.db*
+storage/
+services/ai/models/
+services/ai/prompts/**/*.wav
+services/ai/prompts/voices/custom-*/
+/vendor/
+.venv-gpt-sovits/
+*.zip
+
+# 로컬 원본 음성 데이터셋은 용량과 이용 조건 때문에 저장소에 포함하지 않습니다.
+/감정 음성합성 데이터셋/
+/133.감성 및 발화 스타일 동시 고려 음성합성 데이터/
+
+!.gitkeep

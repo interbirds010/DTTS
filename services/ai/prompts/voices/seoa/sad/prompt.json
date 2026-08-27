@@ -1,0 +1,14 @@
+{
+  "prompt_text": "그리고 생명의 은인인 의사 민동현과는 왜 헤어졌지?",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [
+    "auxiliary-1.wav",
+    "auxiliary-2.wav"
+  ],
+  "source_ids": [
+    "D-S3-A-007-0253.wav",
+    "D-S3-A-007-0661.wav",
+    "D-S3-A-007-0765.wav"
+  ]
+}

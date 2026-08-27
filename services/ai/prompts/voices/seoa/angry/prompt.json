@@ -1,0 +1,14 @@
+{
+  "prompt_text": "내가 그렇게 잘 대해 줬건만, 염치도 없이 그런 못된 짓을 꾸며?",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [
+    "auxiliary-1.wav",
+    "auxiliary-2.wav"
+  ],
+  "source_ids": [
+    "D-A3-A-007-0193.wav",
+    "D-A3-A-007-0466.wav",
+    "D-A3-A-007-0148.wav"
+  ]
+}

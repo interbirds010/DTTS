@@ -1,0 +1,28 @@
+{
+  "name": "dtts-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --host 127.0.0.1",
+    "preview": "nuxt preview --host 127.0.0.1",
+    "test": "vitest run",
+    "typecheck": "nuxt prepare && vue-tsc -b --noEmit"
+  },
+  "dependencies": {
+    "@phosphor-icons/vue": "2.2.1",
+    "@pinia/nuxt": "1.0.2",
+    "@tailwindcss/vite": "4.3.3",
+    "nuxt": "4.5.2",
+    "onnxruntime-web": "^1.27.0",
+    "pinia": "4.0.3",
+    "tailwindcss": "4.3.3",
+    "vue": "3.5.41"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11",
+    "vue-tsc": "3.3.10"
+  }
+}

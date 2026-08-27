@@ -1,0 +1,14 @@
+{
+  "prompt_text": "흠, 자, 보시겠어요, 마뇨 부인, 놀라운 테레즈!",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [
+    "auxiliary-1.wav",
+    "auxiliary-2.wav"
+  ],
+  "source_ids": [
+    "D-H2-C-001-0390.wav",
+    "D-H2-C-001-0484.wav",
+    "D-H2-C-001-0106.wav"
+  ]
+}

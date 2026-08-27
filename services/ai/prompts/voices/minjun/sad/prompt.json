@@ -1,0 +1,14 @@
+{
+  "prompt_text": "친자를 보장할 수 있으신지 좀 더 확실하게 말씀해 주세요.",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [
+    "auxiliary-1.wav",
+    "auxiliary-2.wav"
+  ],
+  "source_ids": [
+    "D-S2-C-001-0262.wav",
+    "D-S2-C-001-0193.wav",
+    "D-S2-C-001-0461.wav"
+  ]
+}
