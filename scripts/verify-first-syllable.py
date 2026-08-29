@@ -23,7 +23,7 @@ from services.ai.app.tts.prompts import PromptRegistry  # noqa: E402
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("text")
-    parser.add_argument("--voice", default="minjun")
+    parser.add_argument("--voice", default="nminjun")
     parser.add_argument("--emotion", choices=[item.value for item in EmotionId], default="angry")
     parser.add_argument("--speed", type=float, default=1.15)
     parser.add_argument("--attempts", type=int, default=5)

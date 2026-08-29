@@ -46,7 +46,7 @@ def test_tts_returns_wav_and_forwards_controls() -> None:
                 "/api/tts",
                 json={
                     "text": " 반갑습니다. ",
-                    "voice_id": "ari",
+                    "voice_id": "nari",
                     "emotion_id": "happy",
                     "emotion_strength": 1.0,
                     "speed": 1.25,
@@ -58,11 +58,11 @@ def test_tts_returns_wav_and_forwards_controls() -> None:
     assert response.status_code == 200
     assert response.headers["content-type"] == "audio/wav"
     assert response.headers["x-tts-emotion"] == "happy"
-    assert response.headers["x-tts-voice"] == "ari"
+    assert response.headers["x-tts-voice"] == "nari"
     assert response.content.startswith(b"RIFF")
     assert service.request is not None
     assert service.request.text == "반갑습니다."
-    assert service.request.voice_id == "ari"
+    assert service.request.voice_id == "nari"
     assert service.request.emotion_strength == 1.0
     assert service.request.speed == 1.25
 
@@ -127,18 +127,20 @@ def test_status_reports_ready_default_voice() -> None:
     assert body["ready"] is True
     assert body["engine_ready"] is True
     assert body["prompts_ready"] is True
-    assert body["default_voice_id"] == "ari"
+    assert body["default_voice_id"] == "nari"
     assert [
         voice_id
         for voice_id in body["available_voices"]
         if not voice_id.startswith("custom-")
     ] == [
-        "ari",
-        "haram",
-        "jihoon",
-        "minjun",
-        "seoa",
-        "yuna",
+        "nari",
+        "ndoyoon",
+        "nharam",
+        "njia",
+        "njihoon",
+        "nminjun",
+        "nseoa",
+        "nyuna",
     ]
     assert set(body["configured_emotions"]) == {"normal", "happy", "sad", "angry"}
     assert body["missing_emotions"] == []
@@ -155,20 +157,21 @@ def test_voices_lists_character_metadata() -> None:
         for voice in voices
         if not voice["voice_id"].startswith("custom-")
     ] == [
-        "ari",
-        "haram",
-        "jihoon",
-        "minjun",
-        "seoa",
-        "yuna",
+        "nari",
+        "ndoyoon",
+        "nharam",
+        "njia",
+        "njihoon",
+        "nminjun",
+        "nseoa",
+        "nyuna",
     ]
 
     by_id = {voice["voice_id"]: voice for voice in voices}
-    assert by_id["ari"]["display_name"] == "아리"
-    assert by_id["ari"]["gender"] == "female"
-    assert by_id["haram"]["display_name"] == "하람"
-    assert by_id["haram"]["gender"] == "character"
-    assert by_id["haram"]["tags"] == ["캐릭터", "남아", "한국어", "애니체"]
+    assert by_id["nari"]["display_name"] == "아리"
+    assert by_id["nari"]["gender"] == "female"
+    assert {"dtts-original", "DTTS 오리지널"} <= set(by_id["nari"]["tags"])
+    assert "신규" not in by_id["nari"]["tags"]
 
     for voice in voices:
         assert voice["language"] == "ko"
@@ -291,10 +294,10 @@ def test_custom_voice_api_updates_only_display_name_atomically(tmp_path) -> None
 def test_custom_voice_api_rejects_invalid_name_and_builtin_update(tmp_path) -> None:
     previous_registry = app.state.prompt_registry
     registry = PromptRegistry(tmp_path)
-    builtin_dir = tmp_path / "voices" / "ari"
+    builtin_dir = tmp_path / "voices" / "builtin-voice"
     builtin_dir.mkdir(parents=True)
     (builtin_dir / "voice.json").write_text(
-        '{"display_name":"아리","is_custom":false}', encoding="utf-8"
+        '{"display_name":"기본 음성","is_custom":false}', encoding="utf-8"
     )
     app.state.prompt_registry = registry
     try:
@@ -307,7 +310,7 @@ def test_custom_voice_api_rejects_invalid_name_and_builtin_update(tmp_path) -> N
                 json={"display_name": "가" * 31},
             )
             builtin = client.patch(
-                "/api/voices/custom/ari", json={"display_name": "새 아리"}
+                "/api/voices/custom/builtin-voice", json={"display_name": "새 이름"}
             )
     finally:
         app.state.prompt_registry = previous_registry
@@ -317,4 +320,4 @@ def test_custom_voice_api_rejects_invalid_name_and_builtin_update(tmp_path) -> N
     assert builtin.status_code == 400
     assert json.loads((builtin_dir / "voice.json").read_text(encoding="utf-8"))[
         "display_name"
-    ] == "아리"
+    ] == "기본 음성"

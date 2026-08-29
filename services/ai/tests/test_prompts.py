@@ -24,31 +24,31 @@ def write_normal_anchor(voice_dir: Path) -> Path:
 
 
 def test_registry_resolves_prompt_inside_emotion_directory(tmp_path: Path) -> None:
-    emotion_dir = tmp_path / "voices" / "ari" / "normal"
+    emotion_dir = tmp_path / "voices" / "sample-voice" / "normal"
     emotion_dir.mkdir(parents=True)
     (emotion_dir / "reference.wav").write_bytes(make_wav())
     (emotion_dir / "prompt.json").write_text(
         json.dumps({"prompt_text": "안녕하세요.", "prompt_lang": "ko"}), encoding="utf-8"
     )
 
-    prompt = PromptRegistry(tmp_path).resolve("ari", EmotionId.NORMAL)
+    prompt = PromptRegistry(tmp_path).resolve("sample-voice", EmotionId.NORMAL)
 
-    assert prompt.voice_id == "ari"
+    assert prompt.voice_id == "sample-voice"
     assert prompt.prompt_text == "안녕하세요."
     assert Path(prompt.audio_path) == (emotion_dir / "reference.wav").resolve()
 
 
 def test_registry_rejects_missing_audio(tmp_path: Path) -> None:
-    emotion_dir = tmp_path / "voices" / "ari" / "happy"
+    emotion_dir = tmp_path / "voices" / "sample-voice" / "happy"
     emotion_dir.mkdir(parents=True)
     (emotion_dir / "prompt.json").write_text("{}", encoding="utf-8")
 
     with pytest.raises(PromptNotReadyError, match="Missing prompt audio"):
-        PromptRegistry(tmp_path).resolve("ari", EmotionId.HAPPY)
+        PromptRegistry(tmp_path).resolve("sample-voice", EmotionId.HAPPY)
 
 
 def test_registry_rejects_path_escape(tmp_path: Path) -> None:
-    voice_dir = tmp_path / "voices" / "ari"
+    voice_dir = tmp_path / "voices" / "sample-voice"
     emotion_dir = voice_dir / "sad"
     emotion_dir.mkdir(parents=True)
     (voice_dir / "outside.wav").write_bytes(make_wav())
@@ -57,11 +57,11 @@ def test_registry_rejects_path_escape(tmp_path: Path) -> None:
     )
 
     with pytest.raises(PromptNotReadyError, match="inside its emotion directory"):
-        PromptRegistry(tmp_path).resolve("ari", EmotionId.SAD)
+        PromptRegistry(tmp_path).resolve("sample-voice", EmotionId.SAD)
 
 
 def test_registry_resolves_auxiliary_references(tmp_path: Path) -> None:
-    voice_dir = tmp_path / "voices" / "ari"
+    voice_dir = tmp_path / "voices" / "sample-voice"
     identity_anchor = write_normal_anchor(voice_dir)
     emotion_dir = voice_dir / "happy"
     emotion_dir.mkdir(parents=True)
@@ -72,7 +72,7 @@ def test_registry_resolves_auxiliary_references(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    prompt = PromptRegistry(tmp_path).resolve("ari", EmotionId.HAPPY)
+    prompt = PromptRegistry(tmp_path).resolve("sample-voice", EmotionId.HAPPY)
 
     assert prompt.identity_audio_path == str(identity_anchor.resolve())
     assert prompt.auxiliary_audio_paths == [str((emotion_dir / "auxiliary.wav").resolve())]
@@ -261,10 +261,10 @@ def test_custom_voice_rejects_short_audio_and_builtin_deletion(tmp_path: Path) -
     with pytest.raises(CustomVoiceError, match="3초에서 10초"):
         manager.create(too_long)
 
-    builtin = tmp_path / "voices" / "ari"
+    builtin = tmp_path / "voices" / "sample-voice"
     builtin.mkdir(parents=True)
     (builtin / "voice.json").write_text(
-        json.dumps({"display_name": "아리"}), encoding="utf-8"
+        json.dumps({"display_name": "기본 음성"}), encoding="utf-8"
     )
     with pytest.raises(CustomVoiceError, match="기본 제공"):
-        manager.delete("ari")
+        manager.delete("sample-voice")

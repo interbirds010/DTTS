@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "registered_at": "2026-08-28",
+  "voice_id": "nseoa",
+  "display_name": "서아",
+  "candidate_id": "light-explainer",
+  "generator": "supertonic-3",
+  "runtime_engine": "gpt-sovits-v2",
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+    "sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87"
+  },
+  "strict_validation_manifest": {
+    "path": "storage/original-voices/emotion-validations/final-8voices-emotions-v1-strict-20260828/manifest.json",
+    "sha256": "25cafeff49a913b64f45de37b965cc92ad0acfbb9e69e9951a171516692cb831",
+    "passed": true
+  },
+  "normal_identity_anchor": "normal/reference.wav",
+  "emotions": {
+    "normal": {
+      "registered_sha256": "8506481fa36be888326ab2d3f57730107fc8f9b6688462dae5bccfc10f0fe3bd",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nseoa/normal/reference.wav",
+      "source_sha256": "9aa9a9f10df0573337af8cd7bdc03aada3bf079dc0f5dec7c1f3b158f5eac28a",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 453086,
+        "duration_seconds": 10.274059
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.053749636607,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 10.274059,
+        "installed_duration_seconds": 9.754399,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\pilot-3voices-v4-20260827\\nseoa\\light-explainer\\audition.wav",
+        "wav_sha256": "694f2b21d40ef7d2dc1195c543605cdd570beb19d8e70ad75d927f858453ae7d",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\pilot-3voices-v4-20260827\\manifest.json",
+        "manifest_sha256": "ee542d3232ff85e4f2eac5bd4e92273fb80770306df2740a6d49214e364f74dd"
+      }
+    },
+    "happy": {
+      "registered_sha256": "99273218cde0b5a5136f79d4cbb4b68bb01d8a9070e9b62f318d477bcdbb411f",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nseoa/happy/reference.wav",
+      "source_sha256": "99273218cde0b5a5136f79d4cbb4b68bb01d8a9070e9b62f318d477bcdbb411f",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 419072,
+        "duration_seconds": 9.502766
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 9.502766,
+        "installed_duration_seconds": 9.502766
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\pilot-3voices-v4-20260827\\nseoa\\light-explainer\\audition.wav",
+        "wav_sha256": "694f2b21d40ef7d2dc1195c543605cdd570beb19d8e70ad75d927f858453ae7d",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\pilot-3voices-v4-20260827\\manifest.json",
+        "manifest_sha256": "ee542d3232ff85e4f2eac5bd4e92273fb80770306df2740a6d49214e364f74dd"
+      }
+    },
+    "sad": {
+      "registered_sha256": "ec4749362a6dea6da0897a473869d37cc55a0d281ea0073d0f68ca9b17b0c675",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nseoa/sad/reference.wav",
+      "source_sha256": "ec4749362a6dea6da0897a473869d37cc55a0d281ea0073d0f68ca9b17b0c675",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 397585,
+        "duration_seconds": 9.015533
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 9.015533,
+        "installed_duration_seconds": 9.015533
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\pilot-3voices-v4-20260827\\nseoa\\light-explainer\\audition.wav",
+        "wav_sha256": "694f2b21d40ef7d2dc1195c543605cdd570beb19d8e70ad75d927f858453ae7d",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\pilot-3voices-v4-20260827\\manifest.json",
+        "manifest_sha256": "ee542d3232ff85e4f2eac5bd4e92273fb80770306df2740a6d49214e364f74dd"
+      }
+    },
+    "angry": {
+      "registered_sha256": "dc83c8a7c12d091149b3ed1b2c2a2cea411b2ba1761b543bf2bbc1025948c9e9",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nseoa/angry/reference.wav",
+      "source_sha256": "dc83c8a7c12d091149b3ed1b2c2a2cea411b2ba1761b543bf2bbc1025948c9e9",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 385750,
+        "duration_seconds": 8.747166
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 8.747166,
+        "installed_duration_seconds": 8.747166
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\pilot-3voices-v4-20260827\\nseoa\\light-explainer\\audition.wav",
+        "wav_sha256": "694f2b21d40ef7d2dc1195c543605cdd570beb19d8e70ad75d927f858453ae7d",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\pilot-3voices-v4-20260827\\manifest.json",
+        "manifest_sha256": "ee542d3232ff85e4f2eac5bd4e92273fb80770306df2740a6d49214e364f74dd"
+      }
+    }
+  }
+}

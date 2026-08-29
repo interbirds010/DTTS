@@ -1,0 +1,9 @@
+{
+  "prompt_text": "정말 반가워요! 오늘은 기분 좋은 소식을 함께 나눌 수 있겠네요. 밝은 마음으로, 즐거운 이야기를 하나씩 시작해 볼까요?",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [],
+  "source_ids": [
+    "dtts-original:njihoon:happy:fae32dc1d95509d15845cfea7b34e6f95e9c9adf00ee97ebac281c7d7d7e7956"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "registered_at": "2026-08-28",
+  "voice_id": "ndoyoon",
+  "display_name": "도윤",
+  "candidate_id": "sharp-reaction",
+  "generator": "supertonic-3",
+  "runtime_engine": "gpt-sovits-v2",
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+    "sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87"
+  },
+  "strict_validation_manifest": {
+    "path": "storage/original-voices/emotion-validations/final-8voices-emotions-v1-strict-20260828/manifest.json",
+    "sha256": "25cafeff49a913b64f45de37b965cc92ad0acfbb9e69e9951a171516692cb831",
+    "passed": true
+  },
+  "normal_identity_anchor": "normal/reference.wav",
+  "emotions": {
+    "normal": {
+      "registered_sha256": "839a47dbad0b4a9040eb7e5014a21a07bb751d6b5cf9c1e3b582688204518429",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/ndoyoon/normal/reference.wav",
+      "source_sha256": "839a47dbad0b4a9040eb7e5014a21a07bb751d6b5cf9c1e3b582688204518429",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 349501,
+        "duration_seconds": 7.925193
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.925193,
+        "installed_duration_seconds": 7.925193
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\ndoyoon\\sharp-reaction\\audition.wav",
+        "wav_sha256": "4dc3d99c403acf23e7e0bd7e940a6f6ed640716e4e08765c162cfb5258c322f6",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "happy": {
+      "registered_sha256": "b05ad6b6efc5d57cfd449b9eabb685d98aa389058db276247099c9cf67b6abd9",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/ndoyoon/happy/reference.wav",
+      "source_sha256": "b05ad6b6efc5d57cfd449b9eabb685d98aa389058db276247099c9cf67b6abd9",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 324810,
+        "duration_seconds": 7.365306
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.365306,
+        "installed_duration_seconds": 7.365306
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\ndoyoon\\sharp-reaction\\audition.wav",
+        "wav_sha256": "4dc3d99c403acf23e7e0bd7e940a6f6ed640716e4e08765c162cfb5258c322f6",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "sad": {
+      "registered_sha256": "457c532f39967df86330ea30e8165943a1ca029ae6999d40ef6457029f717d2a",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/ndoyoon/sad/reference.wav",
+      "source_sha256": "457c532f39967df86330ea30e8165943a1ca029ae6999d40ef6457029f717d2a",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 315854,
+        "duration_seconds": 7.162222
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.162222,
+        "installed_duration_seconds": 7.162222
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\ndoyoon\\sharp-reaction\\audition.wav",
+        "wav_sha256": "4dc3d99c403acf23e7e0bd7e940a6f6ed640716e4e08765c162cfb5258c322f6",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "angry": {
+      "registered_sha256": "32872580e7d00eb2b1ef8064492fc0c375978eb7eabe5b94ec37a48e9e25cd2c",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/ndoyoon/angry/reference.wav",
+      "source_sha256": "32872580e7d00eb2b1ef8064492fc0c375978eb7eabe5b94ec37a48e9e25cd2c",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 296744,
+        "duration_seconds": 6.728889
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 6.728889,
+        "installed_duration_seconds": 6.728889
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\ndoyoon\\sharp-reaction\\audition.wav",
+        "wav_sha256": "4dc3d99c403acf23e7e0bd7e940a6f6ed640716e4e08765c162cfb5258c322f6",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    }
+  }
+}

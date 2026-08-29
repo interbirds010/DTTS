@@ -7,7 +7,7 @@ import { clearTtsCache, getCachedTts, makeTtsCacheKey, setCachedTts } from '../s
 
 const sentence: SentenceRequest = {
   text: '설거지 후, 남은 물기는 그냥 쓱 밀어도 바로 흡수돼요.',
-  voiceId: 'ari',
+  voiceId: 'nari',
   emotionId: 'normal',
   speed: 1,
   volume: 1,

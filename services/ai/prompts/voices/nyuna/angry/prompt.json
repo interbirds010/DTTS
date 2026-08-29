@@ -1,0 +1,9 @@
+{
+  "prompt_text": "이건 분명히 잘못된 일입니다. 더는 그냥 지나칠 수 없어요. 무엇이 문제인지 정확히 확인하고, 반드시 바로잡겠습니다.",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [],
+  "source_ids": [
+    "dtts-original:nyuna:angry:ed36f018d8895c4594b6e181e2c748280c7ae9448c3d7f39948077e20cebb598"
+  ]
+}

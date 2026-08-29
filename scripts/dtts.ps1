@@ -27,6 +27,7 @@ $Services = @(
 
 function Get-ListenerPid([int]$Port) {
     $connection = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+        Where-Object { $_.LocalAddress -in @("127.0.0.1", "0.0.0.0", "::") } |
         Select-Object -First 1
     if ($connection) { return [int]$connection.OwningProcess }
     return $null

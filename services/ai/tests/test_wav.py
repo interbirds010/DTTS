@@ -9,6 +9,7 @@ from services.ai.app.tts.errors import EngineResponseError
 from services.ai.app.tts.wav import (
     ensure_leading_silence,
     has_excessive_silence,
+    has_waveform_artifacts,
     merge_wav_chunks,
     normalize_wav_loudness,
     normalize_wav_peak,
@@ -45,6 +46,25 @@ def test_detects_an_excessive_internal_silence() -> None:
 
     assert has_excessive_silence(audio)
     assert not has_excessive_silence(make_wav(frame_count=72_000))
+
+
+def test_detects_repeated_waveform_discontinuities_and_clipping_plateau() -> None:
+    def from_samples(samples: list[int]) -> bytes:
+        output = BytesIO()
+        with wave.open(output, "wb") as wav_file:
+            wav_file.setnchannels(1)
+            wav_file.setsampwidth(2)
+            wav_file.setframerate(24_000)
+            wav_file.writeframes(array("h", samples).tobytes())
+        return output.getvalue()
+
+    stable = from_samples([1000] * 2400)
+    jumps = from_samples([1000] * 600 + [22_000, -1000] * 4 + [1000] * 1792)
+    clipped = from_samples([1000] * 600 + [32_767] * 5 + [1000] * 1795)
+
+    assert not has_waveform_artifacts(stable)
+    assert has_waveform_artifacts(jumps)
+    assert has_waveform_artifacts(clipped)
 
 
 def test_trims_long_leading_silence_but_keeps_a_short_preroll() -> None:

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "registered_at": "2026-08-28",
+  "voice_id": "nari",
+  "display_name": "아리",
+  "candidate_id": "pearl-outward",
+  "generator": "supertonic-3",
+  "runtime_engine": "gpt-sovits-v2",
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+    "sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87"
+  },
+  "strict_validation_manifest": {
+    "path": "storage/original-voices/emotion-validations/final-8voices-emotions-v1-strict-20260828/manifest.json",
+    "sha256": "25cafeff49a913b64f45de37b965cc92ad0acfbb9e69e9951a171516692cb831",
+    "passed": true
+  },
+  "normal_identity_anchor": "normal/reference.wav",
+  "emotions": {
+    "normal": {
+      "registered_sha256": "de3b9af39bfcf5f23b3e4623ffbc96417b5cdb33caa91e078ef536a67d48963a",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nari/normal/reference.wav",
+      "source_sha256": "de3b9af39bfcf5f23b3e4623ffbc96417b5cdb33caa91e078ef536a67d48963a",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 379482,
+        "duration_seconds": 8.605034
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 8.605034,
+        "installed_duration_seconds": 8.605034
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nari\\pearl-outward\\audition.wav",
+        "wav_sha256": "4d5d6f47dc997d4f2b721bdf46497bedd7c93ef9d115bd641308e33ab5cd0b82",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "happy": {
+      "registered_sha256": "5741eac03768e836b23a738fc49c9e8a52dddd038af21acc10db26e79f8f4d55",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nari/happy/reference.wav",
+      "source_sha256": "5741eac03768e836b23a738fc49c9e8a52dddd038af21acc10db26e79f8f4d55",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 351998,
+        "duration_seconds": 7.981814
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.981814,
+        "installed_duration_seconds": 7.981814
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nari\\pearl-outward\\audition.wav",
+        "wav_sha256": "4d5d6f47dc997d4f2b721bdf46497bedd7c93ef9d115bd641308e33ab5cd0b82",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "sad": {
+      "registered_sha256": "324111992b729e0da53063e4c2816615feaa1865f2992319deb7ed82189f680a",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nari/sad/reference.wav",
+      "source_sha256": "324111992b729e0da53063e4c2816615feaa1865f2992319deb7ed82189f680a",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 341850,
+        "duration_seconds": 7.751701
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.751701,
+        "installed_duration_seconds": 7.751701
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nari\\pearl-outward\\audition.wav",
+        "wav_sha256": "4d5d6f47dc997d4f2b721bdf46497bedd7c93ef9d115bd641308e33ab5cd0b82",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "angry": {
+      "registered_sha256": "ccb8358da1cdce0eb7cf73c7b98463ac468d5575dfa404adf651a616238f9161",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nari/angry/reference.wav",
+      "source_sha256": "ccb8358da1cdce0eb7cf73c7b98463ac468d5575dfa404adf651a616238f9161",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 328106,
+        "duration_seconds": 7.440045
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.440045,
+        "installed_duration_seconds": 7.440045
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nari\\pearl-outward\\audition.wav",
+        "wav_sha256": "4d5d6f47dc997d4f2b721bdf46497bedd7c93ef9d115bd641308e33ab5cd0b82",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    }
+  }
+}

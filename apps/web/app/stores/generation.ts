@@ -4,30 +4,29 @@ import type {
   ChatterboxInstallStatus,
   EngineStatus,
   GenerationMode,
+  EmotionId,
   QuickVoiceId,
   VoiceSummary,
 } from '~~/shared/types/tts'
 
 const quickVoices: VoiceSummary[] = [
-  ['supertonic-f1', '하나', '여성 기본 음성'],
-  ['supertonic-f2', '두나', '여성 밝은 음성'],
-  ['supertonic-f3', '세나', '여성 차분한 음성'],
-  ['supertonic-f4', '라라', '여성 또렷한 음성'],
-  ['supertonic-f5', '미나', '여성 부드러운 음성'],
-  ['supertonic-m1', '준', '남성 기본 음성'],
-  ['supertonic-m2', '도윤', '남성 밝은 음성'],
-  ['supertonic-m3', '시우', '남성 차분한 음성'],
-  ['supertonic-m4', '건우', '남성 또렷한 음성'],
-  ['supertonic-m5', '현', '남성 부드러운 음성'],
+  ['dtts-nari', '아리', '밝고 또렷한 여성 음성'],
+  ['dtts-nseoa', '서아', '부드럽고 설명력 있는 여성 음성'],
+  ['dtts-nyuna', '유나', '활기 있고 에너지 있는 여성 음성'],
+  ['dtts-njia', '지아', '차분하고 신뢰감 있는 여성 음성'],
+  ['dtts-nminjun', '민준', '깔끔하고 경쾌한 남성 음성'],
+  ['dtts-njihoon', '지훈', '따뜻하고 힘 있는 남성 음성'],
+  ['dtts-ndoyoon', '도윤', '날카롭고 반응성 있는 남성 음성'],
+  ['dtts-nharam', '하람', '낮고 포근한 남성 음성'],
 ].map(([voice_id, display_name, description]) => ({
   voice_id: voice_id!,
   display_name: display_name!,
   description: description!,
   language: 'ko',
-  gender: voice_id!.includes('-f') ? 'female' : 'male',
-  tags: ['빠른 생성', 'Supertonic 3'],
-  configured_emotions: ['normal'],
-  missing_emotions: ['happy', 'sad', 'angry'],
+  gender: ['dtts-nari', 'dtts-nseoa', 'dtts-nyuna', 'dtts-njia'].includes(voice_id!) ? 'female' : 'male',
+  tags: ['빠른 생성', 'DTTS 오리지널', 'Supertonic 3'],
+  configured_emotions: ['normal', 'happy', 'sad', 'angry'],
+  missing_emotions: [],
 }))
 
 function emptyEngineStatus(): EngineStatus {
@@ -110,10 +109,10 @@ export const useGenerationStore = defineStore('generation', {
       }
     },
 
-    async synthesizeQuick(text: string, speed: number, voiceId: QuickVoiceId): Promise<Blob> {
+    async synthesizeQuick(text: string, speed: number, voiceId: QuickVoiceId, emotionId: EmotionId): Promise<Blob> {
       await this.prepareQuickEngine()
       const { synthesizeQuickTts } = await import('../utils/quick-tts.client')
-      const result = await synthesizeQuickTts(text, speed, voiceId, (progress) => {
+      const result = await synthesizeQuickTts(text, speed, voiceId, emotionId, (progress) => {
         if (progress.stage !== 'synthesis') return
         this.quickProgress = Math.round(progress.current / progress.total * 100)
         this.quickProgressLabel = `빠른 음성 생성 ${progress.current}/${progress.total}`

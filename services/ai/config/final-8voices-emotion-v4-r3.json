@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "extends": "services/ai/config/final-8voices-emotion-v4.json",
+  "overrides": {
+    "correction": {
+      "base_run_manifest": "storage/original-voices/emotion-pilots/final-8voices-emotion-v4-r2-20260828/manifest.json",
+      "base_run_manifest_sha256": "3018e7c34e260677bb99048a0e72b470e0dbeeae7517fb961453933e5a4132d1",
+      "regenerate": {
+        "nari": {"custom": ["angry"], "controlled": ["happy"]},
+        "nyuna": {"custom": ["happy"], "controlled": ["happy"]},
+        "njia": {"controlled": ["happy"]},
+        "nminjun": {"controlled": ["happy"]},
+        "ndoyoon": {"custom": ["angry"], "controlled": ["happy", "sad"]}
+      },
+      "text_overrides": {
+        "nari": {
+          "custom": {
+            "angry": [
+              "이건 분명히 잘못된 일이라서 그냥 넘어갈 수 없습니다.",
+              "같은 문제가 다시 반복되지 않도록 지금 바로 확실하게 고쳐 주세요."
+            ]
+          }
+        }
+      },
+      "recipe_overrides": {
+        "nari": {
+          "custom": {
+            "angry": {
+              "anchor_ratio": 1.0,
+              "female_style_delta": {},
+              "processing_delta": {"formant_ratio": 0.0, "resonance_db": 0.0, "low_db": 0.0, "presence_db": 0.0, "high_db": 0.0},
+              "speed_ratios": [0.98, 1.02]
+            }
+          },
+          "controlled": {
+            "happy": {
+              "female_style_delta": {"F1": 0.05},
+              "pitch_contour_semitones": [-0.40, 0.40, -0.35, 0.40]
+            }
+          }
+        },
+        "nyuna": {
+          "controlled": {
+            "happy": {
+              "female_style_delta": {"F1": 0.05},
+              "pitch_contour_semitones": [-0.40, 0.40, -0.35, 0.40]
+            }
+          }
+        },
+        "njia": {
+          "controlled": {
+            "happy": {
+              "female_style_delta": {"F1": 0.05},
+              "pitch_contour_semitones": [-0.40, 0.40, -0.35, 0.40]
+            }
+          }
+        },
+        "nminjun": {
+          "controlled": {
+            "happy": {
+              "male_style_delta": {"M4": 0.05},
+              "pitch_contour_semitones": [-0.40, 0.40, -0.35, 0.40]
+            }
+          }
+        },
+        "ndoyoon": {
+          "controlled": {
+            "happy": {
+              "male_style_delta": {"M4": 0.05},
+              "pitch_contour_semitones": [-0.40, 0.40, -0.35, 0.40]
+            },
+            "sad": {
+              "speed_ratios": [0.72, 0.68],
+              "energy_curve_db": [-3.0, -3.5, -4.0, -4.5]
+            }
+          }
+        }
+      }
+    }
+  }
+}

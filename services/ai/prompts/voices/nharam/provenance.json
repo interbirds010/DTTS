@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "registered_at": "2026-08-28",
+  "voice_id": "nharam",
+  "display_name": "하람",
+  "candidate_id": "dusk-depth",
+  "generator": "supertonic-3",
+  "runtime_engine": "gpt-sovits-v2",
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+    "sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87"
+  },
+  "strict_validation_manifest": {
+    "path": "storage/original-voices/emotion-validations/final-8voices-emotions-v1-strict-20260828/manifest.json",
+    "sha256": "25cafeff49a913b64f45de37b965cc92ad0acfbb9e69e9951a171516692cb831",
+    "passed": true
+  },
+  "normal_identity_anchor": "normal/reference.wav",
+  "emotions": {
+    "normal": {
+      "registered_sha256": "f5d903a58c99faa5231386582d06b2f0dd99dc0815a27b28f184743495557881",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nharam/normal/reference.wav",
+      "source_sha256": "f2adfe0cbf28a45778fe19421153efe083a6c29f530662cd493503043d507a82",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 515418,
+        "duration_seconds": 11.687483
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.19871620443,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 11.687483,
+        "installed_duration_seconds": 9.753175,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nharam\\dusk-depth\\audition.wav",
+        "wav_sha256": "9b6455894186b648cf602ee3513d5cf81e9388dc3d543caff2b1e5e7f5143278",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "happy": {
+      "registered_sha256": "2a07504f7eba46e16604cbd8c49b4c5f476b4c386f0433b9c60fedef546cacbf",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nharam/happy/reference.wav",
+      "source_sha256": "c0366df9b139466d283236d53488c6323ada3c9593b2251a0a2155c856cd22f7",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 489528,
+        "duration_seconds": 11.100408
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.138503401361,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 11.100408,
+        "installed_duration_seconds": 9.748095,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nharam\\dusk-depth\\audition.wav",
+        "wav_sha256": "9b6455894186b648cf602ee3513d5cf81e9388dc3d543caff2b1e5e7f5143278",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "sad": {
+      "registered_sha256": "682f814c90d826e0b1298b975f95157bc5504484e39ed0ceb42a037a0e914766",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nharam/sad/reference.wav",
+      "source_sha256": "d57296bdcf1f8cf0433054f01524bf6585906b1b1592e004cd8c89b2ff106eca",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 465147,
+        "duration_seconds": 10.547551
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.081800104657,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 10.547551,
+        "installed_duration_seconds": 9.752653,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nharam\\dusk-depth\\audition.wav",
+        "wav_sha256": "9b6455894186b648cf602ee3513d5cf81e9388dc3d543caff2b1e5e7f5143278",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "angry": {
+      "registered_sha256": "f0f8fd1761c78912f437a7378b03f53fefc02c90023ce1859020181b027be701",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nharam/angry/reference.wav",
+      "source_sha256": "b0bb5f3ddd7097f1cb8a81007a54cc1873c6bdd661e576b1822e9a3590216e1b",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 445258,
+        "duration_seconds": 10.096553
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.035543926972,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 10.096553,
+        "installed_duration_seconds": 9.744671,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nharam\\dusk-depth\\audition.wav",
+        "wav_sha256": "9b6455894186b648cf602ee3513d5cf81e9388dc3d543caff2b1e5e7f5143278",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    }
+  }
+}

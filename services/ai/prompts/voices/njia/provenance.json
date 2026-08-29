@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "registered_at": "2026-08-28",
+  "voice_id": "njia",
+  "display_name": "지아",
+  "candidate_id": "soft-authority",
+  "generator": "supertonic-3",
+  "runtime_engine": "gpt-sovits-v2",
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+    "sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87"
+  },
+  "strict_validation_manifest": {
+    "path": "storage/original-voices/emotion-validations/final-8voices-emotions-v1-strict-20260828/manifest.json",
+    "sha256": "25cafeff49a913b64f45de37b965cc92ad0acfbb9e69e9951a171516692cb831",
+    "passed": true
+  },
+  "normal_identity_anchor": "normal/reference.wav",
+  "emotions": {
+    "normal": {
+      "registered_sha256": "3f3958d1b604eac236d19895914482ed599543cac2c9e8bdb673aeb2069cad0d",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/njia/normal/reference.wav",
+      "source_sha256": "a2d50b9bd828515a742bc3241ff6cb645afdc9c851ab1511f6d181a634e7590e",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 518425,
+        "duration_seconds": 11.755669
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.205709634281,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 11.755669,
+        "installed_duration_seconds": 9.74932,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\njia\\soft-authority\\audition.wav",
+        "wav_sha256": "98fb84bbf1a32cb037694f4f0c2aad1eed277648634da453fa6451facf8760dc",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "happy": {
+      "registered_sha256": "7330f77e0257cf277da77641ee569be695cfff22c67140bc4222eb54e45a93fb",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/njia/happy/reference.wav",
+      "source_sha256": "649bd4b74778c77067e00ea1df954b1d109900a95bde9baff920d475d60f602b",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 490136,
+        "duration_seconds": 11.114195
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.13991743706,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 11.114195,
+        "installed_duration_seconds": 9.749932,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\njia\\soft-authority\\audition.wav",
+        "wav_sha256": "98fb84bbf1a32cb037694f4f0c2aad1eed277648634da453fa6451facf8760dc",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "sad": {
+      "registered_sha256": "f7c5924a40b2bd84a63d28dfff08d91b835ab0efc87d48b0c112baf06f24e938",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/njia/sad/reference.wav",
+      "source_sha256": "fa71c5216a82d524f54ec914966fb5593463fe30ccc5e23f8ae03db1ee77e393",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 466566,
+        "duration_seconds": 10.579728
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.085100296529,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 10.579728,
+        "installed_duration_seconds": 9.747483,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\njia\\soft-authority\\audition.wav",
+        "wav_sha256": "98fb84bbf1a32cb037694f4f0c2aad1eed277648634da453fa6451facf8760dc",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "angry": {
+      "registered_sha256": "0ddb04984369df797d0ed37891e2b7a8652060a63967d55b9e6bc2867182f127",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/njia/angry/reference.wav",
+      "source_sha256": "0bdc093a8a1f16da40637e4e07162e01bec7bb7131b070a3288bf4367dc80cc4",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 452504,
+        "duration_seconds": 10.260862
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.052396069539,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 10.260862,
+        "installed_duration_seconds": 9.753492,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\njia\\soft-authority\\audition.wav",
+        "wav_sha256": "98fb84bbf1a32cb037694f4f0c2aad1eed277648634da453fa6451facf8760dc",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "extends": "services/ai/config/nseoa-emotion-pilot-v2.json",
+  "overrides": {
+    "emotions": {
+      "happy": {"compression_drive": 1.20}
+    }
+  }
+}

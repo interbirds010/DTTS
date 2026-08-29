@@ -1,0 +1,304 @@
+{
+  "schema_version": "dtts.original_voices.v1",
+  "asset_version": "v1",
+  "model": {
+    "repo": "Supertone/supertonic-3",
+    "id": "supertonic-3",
+    "revision": "724fb5abbf5502583fb520898d45929e62f02c0b"
+  },
+  "sample_rate": 44100,
+  "voices": [
+    {
+      "id": "nari",
+      "display_name": "아리",
+      "gender": "female",
+      "description": "맑고 귀여우며 친근한 중고음의 성인 여성 음성"
+    },
+    {
+      "id": "nseoa",
+      "display_name": "서아",
+      "gender": "female",
+      "description": "따뜻하고 편안하며 자연스러운 중음의 성인 여성 음성"
+    },
+    {
+      "id": "nyuna",
+      "display_name": "유나",
+      "gender": "female",
+      "description": "활발하고 선명하며 에너지 높은 고음의 성인 여성 음성"
+    },
+    {
+      "id": "njia",
+      "display_name": "지아",
+      "gender": "female",
+      "description": "차분하고 신뢰감 있으며 세련된 중저음의 성인 여성 음성"
+    },
+    {
+      "id": "nminjun",
+      "display_name": "민준",
+      "gender": "male",
+      "description": "친근하고 깔끔하며 자연스러운 중음의 성인 남성 음성"
+    },
+    {
+      "id": "njihoon",
+      "display_name": "지훈",
+      "gender": "male",
+      "description": "묵직하고 단단하며 안정적인 중저음의 성인 남성 음성"
+    },
+    {
+      "id": "ndoyoon",
+      "display_name": "도윤",
+      "gender": "male",
+      "description": "활발하고 장난기 있으며 캐주얼한 중고음의 성인 남성 음성"
+    },
+    {
+      "id": "nharam",
+      "display_name": "하람",
+      "gender": "male",
+      "description": "따뜻하고 부드러우며 여유로운 저음의 성인 남성 음성"
+    }
+  ],
+  "emotions": [
+    "normal",
+    "happy",
+    "sad",
+    "angry"
+  ],
+  "styles": [
+    {
+      "voice_id": "nari",
+      "emotion": "normal",
+      "path": "styles/nari/normal.json",
+      "sha256": "a1ac6e3d536d82f6623bdd7628955606aa683514880616d462dc590f11c4fe70",
+      "bytes": 281534
+    },
+    {
+      "voice_id": "nari",
+      "emotion": "happy",
+      "path": "styles/nari/happy.json",
+      "sha256": "827dbf157e3d4d4eab46c4911f65f48627e1659b8da5fea47ffb8f46c2231dc5",
+      "bytes": 281564
+    },
+    {
+      "voice_id": "nari",
+      "emotion": "sad",
+      "path": "styles/nari/sad.json",
+      "sha256": "5a28182aa05c641b429245ebb0424c0bc5fceb12182b228770fb0a50f9f20a69",
+      "bytes": 281844
+    },
+    {
+      "voice_id": "nari",
+      "emotion": "angry",
+      "path": "styles/nari/angry.json",
+      "sha256": "a7795e0523c45fe3005728be622bfa6b20ce98594f8fa7971e87adfa6c520e64",
+      "bytes": 281188
+    },
+    {
+      "voice_id": "nseoa",
+      "emotion": "normal",
+      "path": "styles/nseoa/normal.json",
+      "sha256": "7d6fd798441fc1cd40ff718f689c0ad44018e8121d24004390723b533293131e",
+      "bytes": 281565
+    },
+    {
+      "voice_id": "nseoa",
+      "emotion": "happy",
+      "path": "styles/nseoa/happy.json",
+      "sha256": "d299bc26e6aee6770c83cfc59ea981c7391157e1e56b4552bbc2c7a7e528ad5c",
+      "bytes": 281788
+    },
+    {
+      "voice_id": "nseoa",
+      "emotion": "sad",
+      "path": "styles/nseoa/sad.json",
+      "sha256": "a1c50725efd36acbf04607669b7c892fd7817c13c501c4e3ff5d4dfb2a0208ff",
+      "bytes": 281594
+    },
+    {
+      "voice_id": "nseoa",
+      "emotion": "angry",
+      "path": "styles/nseoa/angry.json",
+      "sha256": "8c366ee8faa76c6a91d2439eb44dbd9b1275cf5354b2f26c97dea941af47612b",
+      "bytes": 281743
+    },
+    {
+      "voice_id": "nyuna",
+      "emotion": "normal",
+      "path": "styles/nyuna/normal.json",
+      "sha256": "7dc16af60214d77be65d24a009964afa105302dfc6b86a78263c0778d2d4b0e6",
+      "bytes": 281435
+    },
+    {
+      "voice_id": "nyuna",
+      "emotion": "happy",
+      "path": "styles/nyuna/happy.json",
+      "sha256": "4fe23291ce0266c7d6c6c58bf2b782389c78cda040a76fffc0fcfc02ca05fe60",
+      "bytes": 281417
+    },
+    {
+      "voice_id": "nyuna",
+      "emotion": "sad",
+      "path": "styles/nyuna/sad.json",
+      "sha256": "df2ba839c08d788cfeed9f381f06d3a74e45572343a178bc2e467366558731d3",
+      "bytes": 281478
+    },
+    {
+      "voice_id": "nyuna",
+      "emotion": "angry",
+      "path": "styles/nyuna/angry.json",
+      "sha256": "ad4d77ee4642dcd9c72b7825096fd7fbff2c7f88810e7515f902ce154b8559b1",
+      "bytes": 281519
+    },
+    {
+      "voice_id": "njia",
+      "emotion": "normal",
+      "path": "styles/njia/normal.json",
+      "sha256": "10e18c2263729a5b6a780d8b4cab5c4d40bad7c6fbbc86fb1bf8d47fba3ad882",
+      "bytes": 281099
+    },
+    {
+      "voice_id": "njia",
+      "emotion": "happy",
+      "path": "styles/njia/happy.json",
+      "sha256": "e7b6ea688dbeafdfba0e2780f20237971f8f91d8c2fa67be0a78de6c59fc9dca",
+      "bytes": 281335
+    },
+    {
+      "voice_id": "njia",
+      "emotion": "sad",
+      "path": "styles/njia/sad.json",
+      "sha256": "b85b1241a5c1d8ec16c4e50b87ee94920dce52f1b618a824fae50eab2a051bba",
+      "bytes": 281313
+    },
+    {
+      "voice_id": "njia",
+      "emotion": "angry",
+      "path": "styles/njia/angry.json",
+      "sha256": "0e8a081da0fc48632f584f954ee1ce7242463a782b148f58d49b6c19219caeab",
+      "bytes": 281250
+    },
+    {
+      "voice_id": "nminjun",
+      "emotion": "normal",
+      "path": "styles/nminjun/normal.json",
+      "sha256": "fd0c2675c105d1aab149b0db166d2731630c23e614ccc5903c80e6445808a810",
+      "bytes": 279994
+    },
+    {
+      "voice_id": "nminjun",
+      "emotion": "happy",
+      "path": "styles/nminjun/happy.json",
+      "sha256": "b52ee21eca5f62de7e6b2e4cd8c687dc7fc10c504f55ce86dbf0d91a0935bac3",
+      "bytes": 280201
+    },
+    {
+      "voice_id": "nminjun",
+      "emotion": "sad",
+      "path": "styles/nminjun/sad.json",
+      "sha256": "b37bdf0ff461074740fded87c538fb281e72539fa37ff7bec7486dd1feb907ae",
+      "bytes": 280187
+    },
+    {
+      "voice_id": "nminjun",
+      "emotion": "angry",
+      "path": "styles/nminjun/angry.json",
+      "sha256": "54b1412ca71aaac50e0906a4ff1fde0a45a5786c320942b831c5646222085f17",
+      "bytes": 280158
+    },
+    {
+      "voice_id": "njihoon",
+      "emotion": "normal",
+      "path": "styles/njihoon/normal.json",
+      "sha256": "ec86888a17780ab2fdd2f19eb01ddd78f75d259624b320cb9daeacd9cc18f43f",
+      "bytes": 280856
+    },
+    {
+      "voice_id": "njihoon",
+      "emotion": "happy",
+      "path": "styles/njihoon/happy.json",
+      "sha256": "a4def5ebcdce890a38f965f4f40d93c1478548ec6f626d00079b4c66e50d3ed1",
+      "bytes": 280937
+    },
+    {
+      "voice_id": "njihoon",
+      "emotion": "sad",
+      "path": "styles/njihoon/sad.json",
+      "sha256": "eac5132b8639ab8932c2fd619c22f0b7f0b678bc8582ffbae78e451aa4155dc5",
+      "bytes": 280959
+    },
+    {
+      "voice_id": "njihoon",
+      "emotion": "angry",
+      "path": "styles/njihoon/angry.json",
+      "sha256": "2668d7c00c0c62f70ed1e45cbdaa55a0a49f5825f3cd9d123b583ab0abc39006",
+      "bytes": 281085
+    },
+    {
+      "voice_id": "ndoyoon",
+      "emotion": "normal",
+      "path": "styles/ndoyoon/normal.json",
+      "sha256": "5c945d6d13055ed474ed4b1119bc0950f1d575c361f051ac8ce0762187eecdc8",
+      "bytes": 280259
+    },
+    {
+      "voice_id": "ndoyoon",
+      "emotion": "happy",
+      "path": "styles/ndoyoon/happy.json",
+      "sha256": "8fd7f39b6cbf333ca3e0f3ecd4b8c2e49cc70fed1f24700159009870b01c0562",
+      "bytes": 280290
+    },
+    {
+      "voice_id": "ndoyoon",
+      "emotion": "sad",
+      "path": "styles/ndoyoon/sad.json",
+      "sha256": "0ae40bfb14baca4a660ff8130f1d67b44764b0ed530fc2e472f0da78b353b4d9",
+      "bytes": 280356
+    },
+    {
+      "voice_id": "ndoyoon",
+      "emotion": "angry",
+      "path": "styles/ndoyoon/angry.json",
+      "sha256": "3845b2351f4a2970951ddd86d08e6b05f34b29c2a49fcf8ff1e3a974593013e2",
+      "bytes": 280425
+    },
+    {
+      "voice_id": "nharam",
+      "emotion": "normal",
+      "path": "styles/nharam/normal.json",
+      "sha256": "2ef43553da0ccde89e76cebcc7a27917a625c58e5c95fd23a802035f9d1fe376",
+      "bytes": 279306
+    },
+    {
+      "voice_id": "nharam",
+      "emotion": "happy",
+      "path": "styles/nharam/happy.json",
+      "sha256": "03645207fd138a0396d3c5eeab892751e02607ec3789c19900df93c452a0f556",
+      "bytes": 279433
+    },
+    {
+      "voice_id": "nharam",
+      "emotion": "sad",
+      "path": "styles/nharam/sad.json",
+      "sha256": "383325f5442234a69f42dabfebbaa7f058972371f7278be0984e397aed647d2d",
+      "bytes": 279377
+    },
+    {
+      "voice_id": "nharam",
+      "emotion": "angry",
+      "path": "styles/nharam/angry.json",
+      "sha256": "b5f6c0eaa56bc318f6ad3f5c12b600a1a1520c37386fc0bc716472f4374cdfb4",
+      "bytes": 279410
+    }
+  ],
+  "provenance": {
+    "final_manifest_sha256": "b73f2456d7470331d973a8f3fb8c72c3eef50b5534ebc4dfef10b59f690332f7",
+    "source_manifest_hashes": {
+      "nari_nseoa_v4": "39bc7a4ece641b6df206f1f2d691735b372b0d8177337f711c77f35d18444429",
+      "expansion_v1": "3bbd452746a398ad4563b91bd15e0331bcebdce6498d6d6ec9abb15356c1d80a",
+      "expansion_v2": "eedf2179ab30d31501f0522f2f13337da1e7a5d1b2fc6c2439dedade3ca23dda",
+      "expansion_v3": "209d4c762895fb4414af1724bf849d92438a237a314910ad66c9e6a066d5a26f",
+      "expansion_pure_silence": "3e69da6c3f0abf2b4a9b8659596b21f56d0e7ea9a5417f863f4b9cffbbfd55f4"
+    }
+  },
+  "contains_audio": false,
+  "contains_external_voice_data": false
+}

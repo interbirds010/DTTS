@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     gpt_sovits_timeout_seconds: float = 180.0
     tts_max_text_length: int = 500
     tts_prompts_dir: Path = Path("services/ai/prompts")
-    tts_default_voice_id: str = "ari"
+    tts_default_voice_id: str = "nari"
     voice_training_dir: Path = Path("storage/voice-training")
     project_root: Path = Path(".")
     gpt_sovits_python: Path = Path.home() / "miniforge3/envs/dtts-gpt-sovits/python.exe"

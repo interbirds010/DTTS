@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "extends": "services/ai/config/final-8voices-emotion-v4.json",
+  "overrides": {
+    "single_sentence_dropout_thresholds": {
+      "allowed_unvoiced_ms_min": 100,
+      "allowed_unvoiced_ms_max": 250,
+      "word_like_dropout_ms_min": 40
+    },
+    "correction": {
+      "base_run_manifest": "storage/original-voices/emotion-pilots/final-8voices-emotion-v4-r5-20260828/manifest.json",
+      "base_run_manifest_sha256": "cda88af2f8ddd6b57465d0cf5ebe98c83b0a96685310d6b4a96b09fed6a0e9f0",
+      "regenerate": {
+        "nyuna": {"custom": ["happy"]},
+        "ndoyoon": {"custom": ["happy", "angry"]}
+      },
+      "text_overrides": {
+        "nyuna": {"custom": {"happy": ["기다리던 좋은 소식이 드디어 도착해서 정말 기쁜 마음으로 여러분과 함께 나누고 싶어요!"]}},
+        "ndoyoon": {"custom": {
+          "happy": ["기다리던 좋은 소식이 드디어 도착해서 정말 기쁜 마음으로 지금 바로 함께 나누고 싶습니다!"],
+          "angry": ["같은 잘못이 다시 반복되지 않도록 지금 바로 문제를 분명하고 확실하게 고쳐 주세요."]
+        }}
+      },
+      "recipe_overrides": {
+        "nyuna": {"custom": {"happy": {"single_utterance": true}}},
+        "ndoyoon": {"custom": {
+          "happy": {"single_utterance": true},
+          "angry": {
+            "single_utterance": true,
+            "energy_curve_db": [0.8, 1.0, 1.1, 1.0],
+            "compression_drive": 1.45
+          }
+        }}
+      }
+    }
+  }
+}

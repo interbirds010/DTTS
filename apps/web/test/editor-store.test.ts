@@ -5,7 +5,17 @@ import { useEditorStore } from '../app/stores/editor'
 import { useGenerationStore } from '../app/stores/generation'
 
 describe('multi-project editor store', () => {
-  beforeEach(() => setActivePinia(createPinia()))
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.unstubAllGlobals()
+  })
+
+  it('uses the first DTTS Original voice only for newly created blocks', () => {
+    const store = useEditorStore()
+
+    expect(store.blocks[0]!.voiceId).toBe('nari')
+    expect(store.blocks[0]!.quickVoiceId).toBe('dtts-nari')
+  })
 
   it('keeps each project intact while creating and switching projects', () => {
     const store = useEditorStore()
@@ -70,7 +80,7 @@ describe('multi-project editor store', () => {
           text: '화면에 보이는 원문',
           readingCorrectionEnabled: true,
           readingText: '예전에 저장된 보정문',
-          voiceId: 'ari',
+          voiceId: 'nari',
           quickVoiceId: 'supertonic-f1',
           emotionId: 'normal',
           speed: 1,
@@ -81,16 +91,86 @@ describe('multi-project editor store', () => {
     })
 
     expect(store.blocks[0]!.text).toBe('화면에 보이는 원문')
+    expect(store.blocks[0]!.quickVoiceId).toBe('supertonic-f1')
     expect(store.blocks[0]).not.toHaveProperty('emotionStrength')
     expect(store.blocks[0]).not.toHaveProperty('readingCorrectionEnabled')
     expect(store.blocks[0]).not.toHaveProperty('readingText')
     expect(store.workspaceSnapshot.projects[0]!.blocks[0]).not.toHaveProperty('readingText')
   })
 
+  it('preserves an unavailable PC voice when the current voice catalog loads', async () => {
+    const store = useEditorStore()
+    store.blocks[0]!.voiceId = 'removed-legacy-voice'
+    vi.stubGlobal('$fetch', vi.fn().mockResolvedValue([{
+      voice_id: 'nari',
+      display_name: '아리',
+      description: '',
+      language: 'ko',
+      gender: 'female',
+      tags: ['dtts-original'],
+      configured_emotions: ['normal', 'happy', 'sad', 'angry'],
+      missing_emotions: [],
+    }]))
+
+    await store.loadVoices()
+
+    expect(store.blocks[0]!.voiceId).toBe('removed-legacy-voice')
+  })
+
+  it('blocks preview generation for an unavailable legacy quick voice', async () => {
+    const store = useEditorStore()
+    const generation = useGenerationStore()
+    generation.setMode('quick')
+    store.blocks[0]!.quickVoiceId = 'supertonic-f1'
+    const synthesize = vi.spyOn(generation, 'synthesizeQuick')
+
+    await store.previewBlock(store.blocks[0]!.id)
+
+    expect(synthesize).not.toHaveBeenCalled()
+    expect(store.blocks[0]!.error).toContain('현재 사용할 수 없습니다')
+  })
+
+  it('blocks sentence download for an unavailable PC voice', async () => {
+    const store = useEditorStore()
+    useGenerationStore().setMode('pc-high')
+    store.voices = [{
+      voice_id: 'nari',
+      display_name: '아리',
+      description: '',
+      language: 'ko',
+      gender: 'female',
+      tags: ['dtts-original'],
+      configured_emotions: ['normal', 'happy', 'sad', 'angry'],
+      missing_emotions: [],
+    }]
+    store.blocks[0]!.voiceId = 'removed-legacy-voice'
+    const fetch = vi.fn()
+    vi.stubGlobal('$fetch', fetch)
+
+    await store.downloadBlock(store.blocks[0]!.id)
+
+    expect(fetch).not.toHaveBeenCalled()
+    expect(store.blocks[0]!.error).toContain('현재 사용할 수 없습니다')
+  })
+
+  it('blocks full generation when any quick voice is unavailable', async () => {
+    const store = useEditorStore()
+    const generation = useGenerationStore()
+    generation.setMode('quick')
+    store.blocks.at(-1)!.quickVoiceId = 'supertonic-f1'
+    const synthesize = vi.spyOn(generation, 'synthesizeQuick')
+
+    await store.renderAll('download')
+
+    expect(synthesize).not.toHaveBeenCalled()
+    expect(store.finalAudioUrl).toBeNull()
+    expect(store.renderError).toContain('현재 사용할 수 없습니다')
+  })
+
   it('turns pasted non-empty lines into consecutive sentence blocks', () => {
     const store = useEditorStore()
     const first = store.blocks[0]!
-    first.voiceId = 'jihoon'
+    first.voiceId = 'njihoon'
     first.emotionId = 'angry'
     first.speed = 1.3
 
@@ -110,7 +190,7 @@ describe('multi-project editor store', () => {
       '그러니까 네 마음대로 해봐.',
       '난 네가 재미없어지기 시작했거든.',
     ])
-    expect(store.blocks.slice(0, 5).every(block => block.voiceId === 'jihoon')).toBe(true)
+    expect(store.blocks.slice(0, 5).every(block => block.voiceId === 'njihoon')).toBe(true)
     expect(store.blocks.slice(0, 5).every(block => block.emotionId === 'angry')).toBe(true)
     expect(store.blocks.slice(0, 5).every(block => block.speed === 1.3)).toBe(true)
   })
@@ -129,6 +209,119 @@ describe('multi-project editor store', () => {
     expect(block.emotionId).toBe('normal')
   })
 
+  it('applies the current PC voice to every block and normalizes personal voice emotions', () => {
+    const store = useEditorStore()
+    useGenerationStore().setMode('pc-high')
+    const source = store.blocks[0]!
+    const target = store.blocks[1]!
+    source.voiceId = 'custom-my-voice'
+    source.emotionId = 'angry'
+    target.voiceId = 'njihoon'
+    target.emotionId = 'happy'
+    source.audioUrl = 'blob:source'
+    target.audioUrl = 'blob:target'
+    store.finalAudioUrl = 'blob:final'
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
+
+    store.applyBlockSettingToAll(source.id, 'voice')
+
+    expect(store.blocks.every(block => block.voiceId === 'custom-my-voice')).toBe(true)
+    expect(store.blocks.every(block => block.emotionId === 'normal')).toBe(true)
+    expect(store.blocks.every(block => block.audioUrl === null)).toBe(true)
+    expect(store.finalAudioUrl).toBeNull()
+    expect(revoke).toHaveBeenCalledWith('blob:source')
+    expect(revoke).toHaveBeenCalledWith('blob:target')
+    expect(revoke).toHaveBeenCalledWith('blob:final')
+  })
+
+  it('applies only the quick voice while quick generation is active', () => {
+    const store = useEditorStore()
+    useGenerationStore().setMode('quick')
+    const source = store.blocks[0]!
+    const target = store.blocks[1]!
+    source.quickVoiceId = 'dtts-njia'
+    target.quickVoiceId = 'dtts-nari'
+    target.voiceId = 'njihoon'
+
+    store.applyBlockSettingToAll(source.id, 'voice')
+
+    expect(store.blocks.every(block => block.quickVoiceId === 'dtts-njia')).toBe(true)
+    expect(target.voiceId).toBe('njihoon')
+  })
+
+  it('normalizes the applied emotion against each target voice', () => {
+    const store = useEditorStore()
+    useGenerationStore().setMode('pc-high')
+    const source = store.blocks[0]!
+    const builtInTarget = store.blocks[1]!
+    const customTarget = store.blocks[2]!
+    source.emotionId = 'happy'
+    builtInTarget.voiceId = 'njihoon'
+    builtInTarget.emotionId = 'normal'
+    customTarget.voiceId = 'custom-my-voice'
+    customTarget.emotionId = 'sad'
+
+    store.applyBlockSettingToAll(source.id, 'emotion')
+
+    expect(source.emotionId).toBe('happy')
+    expect(builtInTarget.emotionId).toBe('happy')
+    expect(customTarget.emotionId).toBe('normal')
+  })
+
+  it('applies emotions to every quick voice regardless of the dormant PC voice', () => {
+    const store = useEditorStore()
+    useGenerationStore().setMode('quick')
+    const source = store.blocks[0]!
+    const target = store.blocks[1]!
+    source.emotionId = 'happy'
+    target.voiceId = 'custom-my-voice'
+    target.emotionId = 'normal'
+
+    store.applyBlockSettingToAll(source.id, 'emotion')
+
+    expect(store.blocks.every(block => block.emotionId === 'happy')).toBe(true)
+  })
+
+  it('keeps sentence audio when applying only the block pause and clears full audio', () => {
+    const store = useEditorStore()
+    const source = store.blocks[0]!
+    source.pauseMs = 900
+    store.blocks[1]!.pauseMs = 200
+    source.audioUrl = 'blob:source'
+    store.blocks[1]!.audioUrl = 'blob:target'
+    store.finalAudioUrl = 'blob:final'
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
+    revoke.mockClear()
+
+    store.applyBlockSettingToAll(source.id, 'pause')
+
+    expect(store.blocks.every(block => block.pauseMs === 900)).toBe(true)
+    expect(source.audioUrl).toBe('blob:source')
+    expect(store.blocks[1]!.audioUrl).toBe('blob:target')
+    expect(store.finalAudioUrl).toBeNull()
+    expect(revoke).toHaveBeenCalledTimes(1)
+    expect(revoke).toHaveBeenCalledWith('blob:final')
+  })
+
+  it('applies speed and volume to all blocks and invalidates affected audio', () => {
+    const store = useEditorStore()
+    const source = store.blocks[0]!
+    source.speed = 1.35
+    source.volume = 1.2
+    store.blocks[1]!.speed = 0.9
+    store.blocks[1]!.volume = 0.8
+    store.blocks[1]!.audioUrl = 'blob:target'
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
+
+    store.applyBlockSettingToAll(source.id, 'speed')
+    store.blocks[1]!.audioUrl = 'blob:target-volume'
+    store.applyBlockSettingToAll(source.id, 'volume')
+
+    expect(store.blocks.every(block => block.speed === 1.35)).toBe(true)
+    expect(store.blocks.every(block => block.volume === 1.2)).toBe(true)
+    expect(store.blocks[1]!.audioUrl).toBeNull()
+  })
+
   it('normalizes saved personal voice projects while restoring them', () => {
     const store = useEditorStore()
     store.restore({
@@ -143,7 +336,7 @@ describe('multi-project editor store', () => {
     expect(store.blocks[0]!.emotionId).toBe('normal')
   })
 
-  it('normalizes all emotions in quick mode and rejects later emotion updates', () => {
+  it('preserves all emotions in quick mode', () => {
     const store = useEditorStore()
     const generation = useGenerationStore()
     generation.setMode('pc-high')
@@ -160,26 +353,39 @@ describe('multi-project editor store', () => {
     store.normalizeEmotionsForMode(generation.mode)
     store.updateBlock(store.blocks[0]!.id, { emotionId: 'sad' })
 
-    expect(store.blocks.every(block => block.emotionId === 'normal')).toBe(true)
-    expect(store.projects.every(project => project.blocks.every(block => block.emotionId === 'normal'))).toBe(true)
+    expect(store.blocks[0]!.emotionId).toBe('sad')
+    expect(store.projects.find(project => project.id === 'inactive-project')!.blocks[0]!.emotionId).toBe('angry')
   })
 
-  it('normalizes restored built-in emotions while quick generation is active', () => {
+  it('preserves restored built-in emotions while quick generation is active', () => {
     const store = useEditorStore()
     useGenerationStore().setMode('quick')
 
     store.restore({
       blocks: [{
         text: '빠른 생성으로 복원한 문장',
-        voiceId: 'ari',
+        voiceId: 'nari',
         emotionId: 'happy',
       }],
     })
 
-    expect(store.blocks[0]!.emotionId).toBe('normal')
+    expect(store.blocks[0]!.emotionId).toBe('happy')
   })
 
-  it('normalizes stale emotion state before quick synthesis starts', async () => {
+  it('restores the personal voice normal-only rule when returning to PC high quality', () => {
+    const store = useEditorStore()
+    const generation = useGenerationStore()
+    const block = store.blocks[0]!
+    block.voiceId = 'custom-my-voice'
+    block.emotionId = 'angry'
+
+    generation.setMode('pc-high')
+    store.normalizeEmotionsForMode(generation.mode)
+
+    expect(block.emotionId).toBe('normal')
+  })
+
+  it('passes the selected emotion to quick synthesis', async () => {
     const store = useEditorStore()
     const generation = useGenerationStore()
     generation.setMode('quick')
@@ -189,7 +395,12 @@ describe('multi-project editor store', () => {
 
     await store.previewBlock(block.id)
 
-    expect(block.emotionId).toBe('normal')
-    expect(generation.synthesizeQuick).toHaveBeenCalledOnce()
+    expect(block.emotionId).toBe('angry')
+    expect(generation.synthesizeQuick).toHaveBeenCalledWith(
+      block.text.trim(),
+      block.speed,
+      block.quickVoiceId,
+      'angry',
+    )
   })
 })

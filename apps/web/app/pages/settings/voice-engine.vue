@@ -460,7 +460,8 @@ onBeforeUnmount(() => {
         </div>
 
         <p class="mt-5 border-t border-slate-100 pt-4 text-xs leading-5 font-medium text-amber-700">
-          빠른 생성은 10개의 기본 목소리와 기본 억양을 제공합니다. 기쁨, 슬픔, 화남을 정교하게 재현하려면 PC 고품질을 사용하세요.
+          빠른 생성은 DTTS 오리지널 8개 목소리와 일반, 기쁨, 슬픔, 화남 감정을 제공합니다.
+          더 높은 음질이나 개인 목소리가 필요할 때 PC 고품질을 사용하세요.
         </p>
       </section>
 
@@ -840,7 +841,6 @@ onBeforeUnmount(() => {
         빠른 생성은 Supertonic 3 OpenRAIL-M 모델을 사용합니다. PC 고품질은 GPT-SoVITS를 기본으로 사용하며, 호환되는 PC에서는 Chatterbox V3를 선택 설치할 수 있습니다.
       </aside>
 
-      <DataAttribution class="mt-4" />
     </main>
   </div>
 </template>

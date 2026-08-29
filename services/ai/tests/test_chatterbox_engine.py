@@ -109,7 +109,7 @@ def test_hybrid_engine_stops_chatterbox_before_starting_gpt(tmp_path: Path) -> N
         chatterbox_controller=chatterbox_controller,  # type: ignore[arg-type]
         gpu_lock_path=tmp_path / "gpu.lock",
     )
-    request = TtsRequest(text="GPT 음성을 확인합니다.", voice_id="ari")
+    request = TtsRequest(text="GPT 음성을 확인합니다.", voice_id="nari")
 
     asyncio.run(engine.synthesize(request, prompt("gpt-sovits")))
 

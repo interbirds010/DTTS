@@ -1,8 +1,22 @@
 export type EmotionId = 'normal' | 'happy' | 'sad' | 'angry'
 export type GenerationMode = 'quick' | 'pc-high'
 export type VoiceEngine = 'gpt-sovits' | 'chatterbox-multilingual-v3'
-export type QuickVoiceId = 'supertonic-f1' | 'supertonic-f2' | 'supertonic-f3' | 'supertonic-f4' | 'supertonic-f5'
-  | 'supertonic-m1' | 'supertonic-m2' | 'supertonic-m3' | 'supertonic-m4' | 'supertonic-m5'
+export const quickVoiceIds = [
+  'dtts-nari',
+  'dtts-nseoa',
+  'dtts-nyuna',
+  'dtts-njia',
+  'dtts-nminjun',
+  'dtts-njihoon',
+  'dtts-ndoyoon',
+  'dtts-nharam',
+] as const
+
+export type QuickVoiceId = typeof quickVoiceIds[number]
+
+export function isQuickVoiceId(value: unknown): value is QuickVoiceId {
+  return typeof value === 'string' && (quickVoiceIds as readonly string[]).includes(value)
+}
 
 export interface VoiceSummary {
   voice_id: string
@@ -77,7 +91,7 @@ export interface StoryBlock {
   id: string
   text: string
   voiceId: string
-  quickVoiceId: QuickVoiceId
+  quickVoiceId: string
   emotionId: EmotionId
   speed: number
   volume: number
@@ -89,6 +103,8 @@ export interface StoryBlock {
   audioCurrentTime: number
   audioDuration: number
 }
+
+export type StoryBlockSetting = 'voice' | 'emotion' | 'speed' | 'pause' | 'volume'
 
 export interface EditorProject {
   id: string

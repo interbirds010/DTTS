@@ -192,6 +192,7 @@ onMounted(async () => {
               :voices="generation.mode === 'quick' ? generation.quickVoices : voices"
               :generation-mode="generation.mode"
               @update="store.updateBlock(block.id, $event)"
+              @apply-all="store.applyBlockSettingToAll(block.id, $event)"
               @split="splitBlock(block, $event)"
               @paste-lines="pasteLines(block, $event)"
               @remove="store.removeBlock(block.id)"
@@ -211,7 +212,6 @@ onMounted(async () => {
             새 문장 블록
           </button>
 
-          <DataAttribution class="mt-5" />
         </div>
 
         <TransportBar

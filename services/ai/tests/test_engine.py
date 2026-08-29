@@ -1,5 +1,8 @@
 import asyncio
 import json
+import wave
+from array import array
+from io import BytesIO
 
 import httpx
 
@@ -7,6 +10,17 @@ from services.ai.app.tts.engine import GptSovitsHttpEngine
 from services.ai.app.tts.models import EmotionId, PromptReference, TtsRequest
 from services.ai.app.tts.wav import merge_wav_chunks, wav_duration_seconds
 from services.ai.tests.wav_factory import make_wav
+
+
+def make_discontinuous_wav() -> bytes:
+    samples = [1000] * 12_000 + [22_000, -1000] * 4 + [1000] * 59_992
+    output = BytesIO()
+    with wave.open(output, "wb") as wav_file:
+        wav_file.setnchannels(1)
+        wav_file.setsampwidth(2)
+        wav_file.setframerate(24_000)
+        wav_file.writeframes(array("h", samples).tobytes())
+    return output.getvalue()
 
 
 def test_engine_retries_suspiciously_short_audio_with_a_new_seed() -> None:
@@ -30,12 +44,12 @@ def test_engine_retries_suspiciously_short_audio_with_a_new_seed() -> None:
     )
     request = TtsRequest(
         text="이 문장은 첫 합성이 너무 짧으면 다른 시드로 다시 생성합니다.",
-        voice_id="ari",
+        voice_id="nari",
         emotion_id=EmotionId.NORMAL,
         speed=1.0,
     )
     prompt = PromptReference(
-        voice_id="ari",
+        voice_id="nari",
         emotion_id=EmotionId.NORMAL,
         audio_path="reference.wav",
         prompt_text="안내 문장을 읽습니다.",
@@ -75,15 +89,85 @@ def test_engine_retries_audio_with_an_excessive_internal_silence() -> None:
     )
     request = TtsRequest(
         text="합성 중간에 비정상적으로 긴 무음이 생기면 다시 생성합니다.",
-        voice_id="ari",
+        voice_id="nari",
         emotion_id=EmotionId.ANGRY,
         speed=1.0,
     )
     prompt = PromptReference(
-        voice_id="ari",
+        voice_id="nari",
         emotion_id=EmotionId.ANGRY,
         audio_path="reference.wav",
         prompt_text="화가 난 참고 문장입니다.",
+        prompt_lang="ko",
+    )
+
+    audio = asyncio.run(engine.synthesize(request, prompt))
+
+    assert len(seeds) == 2
+    assert seeds[0] != seeds[1]
+    assert wav_duration_seconds(audio) == 3.2
+
+
+def test_engine_retries_audio_with_repeated_waveform_discontinuities() -> None:
+    seeds: list[int] = []
+    responses = [make_discontinuous_wav(), make_wav(frame_count=72_000)]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path != "/tts":
+            return httpx.Response(200, json={"message": "success"})
+        payload = json.loads(request.content)
+        seeds.append(payload["seed"])
+        return httpx.Response(200, content=responses.pop(0))
+
+    engine = GptSovitsHttpEngine(
+        "http://engine.test",
+        timeout_seconds=5,
+        transport=httpx.MockTransport(handler),
+    )
+    request = TtsRequest(
+        text="합성 음성의 갈라짐을 다른 시드로 자동 복구합니다.",
+        voice_id="nseoa",
+    )
+    prompt = PromptReference(
+        voice_id="nseoa",
+        emotion_id=EmotionId.NORMAL,
+        audio_path="reference.wav",
+        prompt_text="안내 문장을 읽습니다.",
+        prompt_lang="ko",
+    )
+
+    audio = asyncio.run(engine.synthesize(request, prompt))
+
+    assert len(seeds) == 2
+    assert seeds[0] != seeds[1]
+    assert wav_duration_seconds(audio) == 3.2
+
+
+def test_engine_retries_audio_with_an_implausibly_long_tail() -> None:
+    seeds: list[int] = []
+    responses = [make_wav(frame_count=1_440_000), make_wav(frame_count=72_000)]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path != "/tts":
+            return httpx.Response(200, json={"message": "success"})
+        payload = json.loads(request.content)
+        seeds.append(payload["seed"])
+        return httpx.Response(200, content=responses.pop(0))
+
+    engine = GptSovitsHttpEngine(
+        "http://engine.test",
+        timeout_seconds=5,
+        transport=httpx.MockTransport(handler),
+    )
+    request = TtsRequest(
+        text="키친타월 아직도 물 닦는데 쓰세요?",
+        voice_id="nari",
+    )
+    prompt = PromptReference(
+        voice_id="nari",
+        emotion_id=EmotionId.NORMAL,
+        audio_path="reference.wav",
+        prompt_text="안내 문장을 읽습니다.",
         prompt_lang="ko",
     )
 
@@ -117,12 +201,12 @@ def test_engine_splits_text_when_seed_retry_is_still_too_short() -> None:
     )
     request = TtsRequest(
         text="문장이 길어서 두 번 생성해도 조기에 끝나면 어절 경계에서 나누어 합성합니다.",
-        voice_id="ari",
+        voice_id="nari",
         emotion_id=EmotionId.NORMAL,
         speed=1.0,
     )
     prompt = PromptReference(
-        voice_id="ari",
+        voice_id="nari",
         emotion_id=EmotionId.NORMAL,
         audio_path="reference.wav",
         prompt_text="안내 문장을 읽습니다.",

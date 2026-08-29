@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "registered_at": "2026-08-28",
+  "voice_id": "nminjun",
+  "display_name": "민준",
+  "candidate_id": "clean-detour",
+  "generator": "supertonic-3",
+  "runtime_engine": "gpt-sovits-v2",
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+    "sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87"
+  },
+  "strict_validation_manifest": {
+    "path": "storage/original-voices/emotion-validations/final-8voices-emotions-v1-strict-20260828/manifest.json",
+    "sha256": "25cafeff49a913b64f45de37b965cc92ad0acfbb9e69e9951a171516692cb831",
+    "passed": true
+  },
+  "normal_identity_anchor": "normal/reference.wav",
+  "emotions": {
+    "normal": {
+      "registered_sha256": "e56b59041109879e2a04f2aa7d92a5b7ff900ea71497c3acdcadf6e9b858dff9",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nminjun/normal/reference.wav",
+      "source_sha256": "bb5afdeb278dee8e0a0c6482f3e27d0a9c49d00315d8417d247e97f2b76ef55f",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 460926,
+        "duration_seconds": 10.451837
+      },
+      "transformation": {
+        "transformed": true,
+        "method": "ffmpeg-atempo",
+        "atempo_ratio": 1.07198325484,
+        "target_seconds": 9.75,
+        "maximum_allowed_seconds": 10.0,
+        "source_duration_seconds": 10.451837,
+        "installed_duration_seconds": 9.75415,
+        "audio_format": "pcm_s16le/mono/44100Hz"
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nminjun\\clean-detour\\audition.wav",
+        "wav_sha256": "81b0172ec0e37e4128984b655733c1df7a31f2cdfbfa06c33920f81f93fd548e",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "happy": {
+      "registered_sha256": "0374ff2926bbc1e27d942916b4c2154ba9eae75e35314d8d4f19b1efc2149783",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nminjun/happy/reference.wav",
+      "source_sha256": "0374ff2926bbc1e27d942916b4c2154ba9eae75e35314d8d4f19b1efc2149783",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 436944,
+        "duration_seconds": 9.908027
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 9.908027,
+        "installed_duration_seconds": 9.908027
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nminjun\\clean-detour\\audition.wav",
+        "wav_sha256": "81b0172ec0e37e4128984b655733c1df7a31f2cdfbfa06c33920f81f93fd548e",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "sad": {
+      "registered_sha256": "75c9d295ea40552732b59e74ce44d81642d78a7011a6f385aea565c5746019be",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nminjun/sad/reference.wav",
+      "source_sha256": "75c9d295ea40552732b59e74ce44d81642d78a7011a6f385aea565c5746019be",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 400885,
+        "duration_seconds": 9.090363
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 9.090363,
+        "installed_duration_seconds": 9.090363
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nminjun\\clean-detour\\audition.wav",
+        "wav_sha256": "81b0172ec0e37e4128984b655733c1df7a31f2cdfbfa06c33920f81f93fd548e",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    },
+    "angry": {
+      "registered_sha256": "66eba9f82d1a6bc648aa0ee2c053d42ff6a165f88944b70b0611865e25b642f3",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nminjun/angry/reference.wav",
+      "source_sha256": "66eba9f82d1a6bc648aa0ee2c053d42ff6a165f88944b70b0611865e25b642f3",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 395229,
+        "duration_seconds": 8.962109
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 8.962109,
+        "installed_duration_seconds": 8.962109
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\nminjun\\clean-detour\\audition.wav",
+        "wav_sha256": "81b0172ec0e37e4128984b655733c1df7a31f2cdfbfa06c33920f81f93fd548e",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\collision-extrapolation-v3-20260828\\manifest.json",
+        "manifest_sha256": "d98bde44b6806f78553b2af063277f8ec3353d5b967ad1e9d51351894b6c565e"
+      }
+    }
+  }
+}

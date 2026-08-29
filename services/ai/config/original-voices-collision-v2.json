@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "sdk": "supertonic",
+    "model": "supertonic-3",
+    "model_repo": "Supertone/supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260828,
+    "external_accepted_run": "storage/original-voices/pilot-candidates/expansion-7voices-v6-final-20260827",
+    "audition_segments": [
+      "안녕하세요. 오늘은 새로운 이야기를 시작해 보겠습니다.",
+      "AI 모델과 GPU 상태를 확인하고, 결과를 WAV 파일로 저장하겠습니다.",
+      "긴 문장에서도 같은 사람처럼 자연스럽고 또렷하게 이어지는지가 중요합니다."
+    ]
+  },
+  "similarity": {
+    "baseline_speaker_threshold": 0.95,
+    "baseline_acoustic_threshold": 0.995,
+    "candidate_speaker_threshold": 0.97,
+    "candidate_acoustic_threshold": 0.995,
+    "minimum_accepted_per_voice": 4
+  },
+  "voices": [
+    {
+      "id": "nari",
+      "display_name": "아리",
+      "description": "서아와 구별되는 앞쪽 공명과 짧고 통통 튀는 끝처리의 맑은 성인 여성 음성",
+      "candidates": [
+        {"id":"pearl-spark","ttl_weights":{"F2":0.50,"F4":0.20,"M3":0.15,"F1":0.15},"dp_weights":{"F2":0.55,"F4":0.16,"M3":0.14,"F1":0.15},"rhythm":{"speed":1.12,"pause_seconds":0.11,"cadence":0.80},"processing":{"formant_ratio":1.09,"resonance_db":0.5,"low_db":-2.0,"presence_db":2.8,"high_db":2.2}},
+        {"id":"glass-smile","ttl_weights":{"F2":0.40,"M3":0.25,"F4":0.20,"M5":0.15},"dp_weights":{"F2":0.46,"M3":0.21,"F4":0.18,"M5":0.15},"rhythm":{"speed":1.08,"pause_seconds":0.14,"cadence":0.88},"processing":{"formant_ratio":1.10,"resonance_db":0.2,"low_db":-2.4,"presence_db":2.5,"high_db":2.5}},
+        {"id":"airy-hook","ttl_weights":{"F4":0.40,"F2":0.30,"M3":0.15,"M5":0.15},"dp_weights":{"F4":0.35,"F2":0.35,"M3":0.15,"M5":0.15},"rhythm":{"speed":1.18,"pause_seconds":0.08,"cadence":0.73},"processing":{"formant_ratio":1.10,"resonance_db":0.0,"low_db":-2.6,"presence_db":3.0,"high_db":2.7}},
+        {"id":"crisp-ribbon","ttl_weights":{"F2":0.35,"F4":0.30,"M2":0.20,"F1":0.15},"dp_weights":{"F2":0.40,"F4":0.25,"M2":0.20,"F1":0.15},"rhythm":{"speed":1.10,"pause_seconds":0.12,"cadence":0.84},"processing":{"formant_ratio":1.08,"resonance_db":0.8,"low_db":-1.8,"presence_db":3.0,"high_db":1.8}},
+        {"id":"sunny-forward","ttl_weights":{"F4":0.35,"F2":0.25,"M5":0.25,"F1":0.15},"dp_weights":{"F4":0.31,"F2":0.29,"M5":0.25,"F1":0.15},"rhythm":{"speed":1.15,"pause_seconds":0.09,"cadence":0.76},"processing":{"formant_ratio":1.09,"resonance_db":0.4,"low_db":-2.2,"presence_db":2.7,"high_db":2.0}},
+        {"id":"lilting-clear","ttl_weights":{"F2":0.42,"M4":0.23,"F1":0.20,"M3":0.15},"dp_weights":{"F2":0.47,"M4":0.18,"F1":0.20,"M3":0.15},"rhythm":{"speed":1.05,"pause_seconds":0.15,"cadence":0.92},"processing":{"formant_ratio":1.07,"resonance_db":1.0,"low_db":-1.5,"presence_db":2.4,"high_db":1.5}}
+      ]
+    },
+    {
+      "id": "nminjun",
+      "display_name": "민준",
+      "description": "도윤보다 느리고 단정하며 중심이 낮은 범용 성인 남성 음성",
+      "candidates": [
+        {"id":"grounded-friendly","ttl_weights":{"M5":0.40,"M1":0.25,"F5":0.20,"M3":0.15},"dp_weights":{"M5":0.45,"M1":0.20,"F5":0.20,"M3":0.15},"rhythm":{"speed":0.98,"pause_seconds":0.19,"cadence":1.03},"processing":{"formant_ratio":0.97,"resonance_db":1.5,"low_db":1.4,"presence_db":1.0,"high_db":-1.0}},
+        {"id":"steady-review","ttl_weights":{"M5":0.35,"M1":0.30,"F3":0.20,"M2":0.15},"dp_weights":{"M5":0.40,"M1":0.25,"F3":0.20,"M2":0.15},"rhythm":{"speed":0.94,"pause_seconds":0.22,"cadence":1.10},"processing":{"formant_ratio":0.95,"resonance_db":1.8,"low_db":1.8,"presence_db":0.6,"high_db":-1.5}},
+        {"id":"clean-mid","ttl_weights":{"M1":0.40,"M5":0.25,"F5":0.20,"M3":0.15},"dp_weights":{"M1":0.45,"M5":0.20,"F5":0.20,"M3":0.15},"rhythm":{"speed":1.04,"pause_seconds":0.16,"cadence":0.96},"processing":{"formant_ratio":0.99,"resonance_db":0.8,"low_db":0.6,"presence_db":2.0,"high_db":-0.2}},
+        {"id":"relaxed-guide","ttl_weights":{"M5":0.38,"F1":0.27,"M1":0.20,"F3":0.15},"dp_weights":{"M5":0.43,"F1":0.22,"M1":0.20,"F3":0.15},"rhythm":{"speed":0.96,"pause_seconds":0.24,"cadence":1.12},"processing":{"formant_ratio":0.96,"resonance_db":1.6,"low_db":1.2,"presence_db":1.2,"high_db":-1.2}},
+        {"id":"dry-product","ttl_weights":{"M1":0.35,"M5":0.30,"F4":0.20,"M2":0.15},"dp_weights":{"M1":0.40,"M5":0.25,"F4":0.20,"M2":0.15},"rhythm":{"speed":1.08,"pause_seconds":0.13,"cadence":0.88},"processing":{"formant_ratio":0.98,"resonance_db":0.3,"low_db":0.0,"presence_db":2.6,"high_db":0.4}},
+        {"id":"conversational-core","ttl_weights":{"M5":0.32,"M1":0.28,"F2":0.25,"M3":0.15},"dp_weights":{"M5":0.37,"M1":0.23,"F2":0.25,"M3":0.15},"rhythm":{"speed":1.00,"pause_seconds":0.18,"cadence":1.00},"processing":{"formant_ratio":0.97,"resonance_db":1.2,"low_db":1.0,"presence_db":1.5,"high_db":-0.8}}
+      ]
+    },
+    {
+      "id": "nbomi",
+      "display_name": "n보미",
+      "description": "n토리와 구별되는 작고 맑은 종소리형 여성 가상 캐릭터 음성",
+      "candidates": [
+        {"id":"crystal-mascot","ttl_weights":{"M3":0.40,"F2":0.25,"M5":0.20,"F4":0.15},"dp_weights":{"M3":0.45,"F2":0.20,"M5":0.20,"F4":0.15},"rhythm":{"speed":1.05,"pause_seconds":0.20,"cadence":1.08},"processing":{"formant_ratio":1.10,"resonance_db":0.5,"low_db":-3.0,"presence_db":3.0,"high_db":3.0}},
+        {"id":"curious-chime","ttl_weights":{"M3":0.35,"M5":0.25,"F2":0.25,"M4":0.15},"dp_weights":{"M3":0.40,"M5":0.20,"F2":0.25,"M4":0.15},"rhythm":{"speed":1.12,"pause_seconds":0.16,"cadence":0.94},"processing":{"formant_ratio":1.10,"resonance_db":0.2,"low_db":-3.0,"presence_db":3.0,"high_db":2.8}},
+        {"id":"tiny-orbit","ttl_weights":{"M5":0.35,"M3":0.30,"F4":0.20,"F2":0.15},"dp_weights":{"M5":0.40,"M3":0.25,"F4":0.20,"F2":0.15},"rhythm":{"speed":1.00,"pause_seconds":0.23,"cadence":1.14},"processing":{"formant_ratio":1.09,"resonance_db":1.0,"low_db":-2.6,"presence_db":2.8,"high_db":2.5}},
+        {"id":"bell-sprite","ttl_weights":{"M3":0.40,"F4":0.25,"M5":0.20,"F1":0.15},"dp_weights":{"M3":0.35,"F4":0.30,"M5":0.20,"F1":0.15},"rhythm":{"speed":1.14,"pause_seconds":0.15,"cadence":0.90},"processing":{"formant_ratio":1.10,"resonance_db":0.0,"low_db":-3.0,"presence_db":3.0,"high_db":3.0}},
+        {"id":"clear-pip","ttl_weights":{"M5":0.35,"F2":0.30,"M3":0.20,"F4":0.15},"dp_weights":{"M5":0.30,"F2":0.35,"M3":0.20,"F4":0.15},"rhythm":{"speed":1.08,"pause_seconds":0.18,"cadence":1.02},"processing":{"formant_ratio":1.10,"resonance_db":0.7,"low_db":-2.8,"presence_db":3.0,"high_db":2.7}},
+        {"id":"soft-sparkle","ttl_weights":{"M3":0.35,"F2":0.30,"M5":0.20,"F5":0.15},"dp_weights":{"M3":0.40,"F2":0.25,"M5":0.20,"F5":0.15},"rhythm":{"speed":1.02,"pause_seconds":0.25,"cadence":1.18},"processing":{"formant_ratio":1.09,"resonance_db":1.2,"low_db":-2.2,"presence_db":2.5,"high_db":2.2}}
+      ]
+    },
+    {
+      "id": "nharam",
+      "display_name": "하람",
+      "description": "지훈의 단단함과 구별되는 숨결과 둥근 공명의 포근한 저음 남성 음성",
+      "candidates": [
+        {"id":"velvet-story","ttl_weights":{"M5":0.45,"F2":0.25,"M3":0.15,"F5":0.15},"dp_weights":{"M5":0.50,"F2":0.20,"M3":0.15,"F5":0.15},"rhythm":{"speed":0.78,"pause_seconds":0.34,"cadence":1.28},"processing":{"formant_ratio":0.90,"resonance_db":2.6,"low_db":2.7,"presence_db":-1.5,"high_db":-2.8}},
+        {"id":"soft-baritone","ttl_weights":{"M5":0.40,"M3":0.25,"F2":0.20,"M4":0.15},"dp_weights":{"M5":0.45,"M3":0.20,"F2":0.20,"M4":0.15},"rhythm":{"speed":0.84,"pause_seconds":0.29,"cadence":1.20},"processing":{"formant_ratio":0.91,"resonance_db":2.2,"low_db":2.4,"presence_db":-0.8,"high_db":-2.5}},
+        {"id":"breath-warm","ttl_weights":{"M3":0.35,"M5":0.30,"F2":0.20,"F3":0.15},"dp_weights":{"M3":0.30,"M5":0.35,"F2":0.20,"F3":0.15},"rhythm":{"speed":0.76,"pause_seconds":0.35,"cadence":1.30},"processing":{"formant_ratio":0.90,"resonance_db":1.8,"low_db":2.0,"presence_db":-2.0,"high_db":-3.0}},
+        {"id":"dusk-narrator","ttl_weights":{"M5":0.40,"F5":0.25,"M3":0.20,"F2":0.15},"dp_weights":{"M5":0.45,"F5":0.20,"M3":0.20,"F2":0.15},"rhythm":{"speed":0.88,"pause_seconds":0.26,"cadence":1.15},"processing":{"formant_ratio":0.92,"resonance_db":2.0,"low_db":2.2,"presence_db":0.0,"high_db":-2.2}},
+        {"id":"round-rest","ttl_weights":{"M3":0.38,"F2":0.27,"M5":0.20,"F1":0.15},"dp_weights":{"M3":0.33,"F2":0.32,"M5":0.20,"F1":0.15},"rhythm":{"speed":0.80,"pause_seconds":0.32,"cadence":1.25},"processing":{"formant_ratio":0.91,"resonance_db":3.0,"low_db":2.8,"presence_db":-1.2,"high_db":-2.8}},
+        {"id":"low-gentle","ttl_weights":{"M5":0.36,"F2":0.29,"M3":0.20,"M4":0.15},"dp_weights":{"M5":0.41,"F2":0.24,"M3":0.20,"M4":0.15},"rhythm":{"speed":0.90,"pause_seconds":0.23,"cadence":1.10},"processing":{"formant_ratio":0.94,"resonance_db":2.4,"low_db":2.3,"presence_db":0.5,"high_db":-1.8}}
+      ]
+    }
+  ]
+}

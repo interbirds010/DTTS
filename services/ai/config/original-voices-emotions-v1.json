@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "sdk": "supertonic",
+    "model": "supertonic-3",
+    "model_repo": "Supertone/supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260828
+  },
+  "selection": "storage/original-voices/selections/final-8voices-selected-20260828.json",
+  "identity_validation": {
+    "minimum_similarity": 0.82,
+    "manual_review_below": 0.86
+  },
+  "emotions": {
+    "normal": {
+      "segments": [
+        "안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다.",
+        "문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다."
+      ],
+      "speed_multiplier": 1.00,
+      "pause_multiplier": 1.00,
+      "cadence_multiplier": 1.00,
+      "energy_gain_db": 0.0,
+      "terminal_gain_db": 0.0
+    },
+    "happy": {
+      "segments": [
+        "정말 반가워요! 오늘은 기분 좋은 소식을 함께 나눌 수 있겠네요.",
+        "밝은 마음으로, 즐거운 이야기를 하나씩 시작해 볼까요?"
+      ],
+      "speed_multiplier": 1.020,
+      "pause_multiplier": 0.88,
+      "cadence_multiplier": 0.94,
+      "energy_gain_db": 0.6,
+      "terminal_gain_db": 0.35
+    },
+    "sad": {
+      "segments": [
+        "오늘은 마음이 조금 무거운 이야기를 전하게 되었어요.",
+        "잠시 천천히 숨을 고르고, 남은 이야기도 조용히 이어가겠습니다."
+      ],
+      "speed_multiplier": 0.965,
+      "pause_multiplier": 1.16,
+      "cadence_multiplier": 1.08,
+      "energy_gain_db": -0.8,
+      "terminal_gain_db": -0.6
+    },
+    "angry": {
+      "segments": [
+        "이건 분명히 잘못된 일입니다. 더는 그냥 지나칠 수 없어요.",
+        "무엇이 문제인지 정확히 확인하고, 반드시 바로잡겠습니다."
+      ],
+      "speed_multiplier": 1.015,
+      "pause_multiplier": 0.90,
+      "cadence_multiplier": 0.92,
+      "energy_gain_db": 0.8,
+      "terminal_gain_db": 0.45
+    }
+  }
+}

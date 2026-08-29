@@ -2,7 +2,7 @@ import type { SentenceRequest } from '~~/shared/types/tts'
 
 const maxEntries = 100
 const maxBytes = 128 * 1024 * 1024
-const synthesisCacheVersion = 'prosody-v27-chatterbox-consistent-pace'
+const synthesisCacheVersion = 'prosody-v32-expressive-readings'
 
 const entries = new Map<string, Buffer>()
 let totalBytes = 0

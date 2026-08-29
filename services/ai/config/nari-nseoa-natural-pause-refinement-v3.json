@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-pilots/nari-nseoa-natural-pause-refinement-v2-20260828/manifest.json",
+    "sha256": "73db03d225484100de08df78a335c3015ab10062dca0168aa234342d20299565"
+  },
+  "sentence_pause_seconds": {
+    "normal": 0.2267,
+    "happy": 0.16,
+    "sad": 0.3467,
+    "angry": 0.1733
+  },
+  "pause_ratio": 0.6666666666666666
+}

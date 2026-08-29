@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "extends": "services/ai/config/final-8voices-emotion-v4-r9-single-sentence.json",
+  "overrides": {}
+}

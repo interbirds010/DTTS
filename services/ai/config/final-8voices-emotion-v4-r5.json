@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "extends": "services/ai/config/final-8voices-emotion-v4.json",
+  "overrides": {
+    "correction": {
+      "base_run_manifest": "storage/original-voices/emotion-pilots/final-8voices-emotion-v4-r4-20260828/manifest.json",
+      "base_run_manifest_sha256": "e3e4b41364bf14b88804a667da13cee0e68d8336618f714f7f1387dcbf2cc664",
+      "regenerate": {
+        "nari": {"controlled": ["happy"]},
+        "nyuna": {"controlled": ["happy"]},
+        "nminjun": {"controlled": ["happy"]},
+        "ndoyoon": {"controlled": ["happy", "sad"]}
+      },
+      "recipe_overrides": {
+        "nari": {"controlled": {"happy": {
+          "anchor_ratio": 0.90,
+          "female_style_delta": {"F2": 0.10},
+          "pitch_contour_semitones": [-0.40, 0.40, -0.40, 0.40, -0.40, 0.40, -0.40, 0.40],
+          "global_pitch_shift_semitones": 0.20
+        }}},
+        "nyuna": {"controlled": {"happy": {
+          "anchor_ratio": 0.90,
+          "female_style_delta": {"F3": 0.10},
+          "pitch_contour_semitones": [-0.40, 0.40, -0.40, 0.40, -0.40, 0.40, -0.40, 0.40],
+          "global_pitch_shift_semitones": 0.10
+        }}},
+        "nminjun": {"controlled": {"happy": {
+          "anchor_ratio": 0.90,
+          "male_style_delta": {"M4": 0.10},
+          "pitch_contour_semitones": [-0.40, 0.40, -0.40, 0.40, -0.40, 0.40, -0.40, 0.40],
+          "global_pitch_shift_semitones": 0.20
+        }}},
+        "ndoyoon": {"controlled": {
+          "happy": {
+            "anchor_ratio": 0.90,
+            "male_style_delta": {"F1": 0.10},
+            "pitch_contour_semitones": [-0.40, 0.40, -0.40, 0.40, -0.40, 0.40, -0.40, 0.40],
+            "global_pitch_shift_semitones": 0.40
+          },
+          "sad": {
+            "speed_ratios": [0.72, 0.68],
+            "energy_curve_db": [-3.0, -3.5, -4.0, -4.5],
+            "pre_silence_seconds": 0.25,
+            "post_silence_seconds": 0.80
+          }
+        }}
+      }
+    }
+  }
+}

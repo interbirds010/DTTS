@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "registered_at": "2026-08-28",
+  "voice_id": "nyuna",
+  "display_name": "유나",
+  "candidate_id": "game-energy",
+  "generator": "supertonic-3",
+  "runtime_engine": "gpt-sovits-v2",
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+    "sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87"
+  },
+  "strict_validation_manifest": {
+    "path": "storage/original-voices/emotion-validations/final-8voices-emotions-v1-strict-20260828/manifest.json",
+    "sha256": "25cafeff49a913b64f45de37b965cc92ad0acfbb9e69e9951a171516692cb831",
+    "passed": true
+  },
+  "normal_identity_anchor": "normal/reference.wav",
+  "emotions": {
+    "normal": {
+      "registered_sha256": "3d6a17c5b47da29d8cd521ce12d2f81c44d85558b4908daca27cbe5603248039",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nyuna/normal/reference.wav",
+      "source_sha256": "3d6a17c5b47da29d8cd521ce12d2f81c44d85558b4908daca27cbe5603248039",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 357623,
+        "duration_seconds": 8.109365
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 8.109365,
+        "installed_duration_seconds": 8.109365
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\nyuna\\game-energy\\audition.wav",
+        "wav_sha256": "4a8e6ca4fe9b83ccf945cb1c5cb7051e99794c4bab9ed599ff546059923bfcfc",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "happy": {
+      "registered_sha256": "1044e912d80527a26d5781a3ae80707e93957c08629a5394a42864f51f7fc880",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nyuna/happy/reference.wav",
+      "source_sha256": "1044e912d80527a26d5781a3ae80707e93957c08629a5394a42864f51f7fc880",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 333905,
+        "duration_seconds": 7.571542
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.571542,
+        "installed_duration_seconds": 7.571542
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\nyuna\\game-energy\\audition.wav",
+        "wav_sha256": "4a8e6ca4fe9b83ccf945cb1c5cb7051e99794c4bab9ed599ff546059923bfcfc",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "sad": {
+      "registered_sha256": "8d6740a60c21d1cb7e985ebc52c409ce9614e647b2637f1968007903d0642b82",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nyuna/sad/reference.wav",
+      "source_sha256": "8d6740a60c21d1cb7e985ebc52c409ce9614e647b2637f1968007903d0642b82",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 318091,
+        "duration_seconds": 7.212948
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.212948,
+        "installed_duration_seconds": 7.212948
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\nyuna\\game-energy\\audition.wav",
+        "wav_sha256": "4a8e6ca4fe9b83ccf945cb1c5cb7051e99794c4bab9ed599ff546059923bfcfc",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    },
+    "angry": {
+      "registered_sha256": "ed36f018d8895c4594b6e181e2c748280c7ae9448c3d7f39948077e20cebb598",
+      "source_path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nyuna/angry/reference.wav",
+      "source_sha256": "ed36f018d8895c4594b6e181e2c748280c7ae9448c3d7f39948077e20cebb598",
+      "source_wav": {
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate_hz": 44100,
+        "frame_count": 310233,
+        "duration_seconds": 7.034762
+      },
+      "transformation": {
+        "transformed": false,
+        "method": "copy",
+        "source_duration_seconds": 7.034762,
+        "installed_duration_seconds": 7.034762
+      },
+      "upstream": {
+        "wav": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\nyuna\\game-energy\\audition.wav",
+        "wav_sha256": "4a8e6ca4fe9b83ccf945cb1c5cb7051e99794c4bab9ed599ff546059923bfcfc",
+        "manifest": "C:\\Users\\user\\Documents\\DTTS\\storage\\original-voices\\pilot-candidates\\expansion-7voices-v6-final-20260827\\manifest.json",
+        "manifest_sha256": "72f336d1ec64adf2255c9991344440c0968c97cb41ae09ef66abc0b8f8a08d29"
+      }
+    }
+  }
+}

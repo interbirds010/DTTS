@@ -1,0 +1,21 @@
+{
+  "display_name": "지훈",
+  "description": "묵직하고 힘 있으며 안정적인 중저음의 성인 남성형 음성",
+  "language": "ko",
+  "gender": "male",
+  "tags": [
+    "dtts-original",
+    "DTTS 오리지널",
+    "한국어",
+    "남성",
+    "묵직함",
+    "안정감"
+  ],
+  "is_custom": false,
+  "created_at": "2026-08-28",
+  "training_kind": "dtts_original_v1",
+  "engine": "gpt-sovits",
+  "model_family": "v2",
+  "quality_verified": true,
+  "user_approved": true
+}

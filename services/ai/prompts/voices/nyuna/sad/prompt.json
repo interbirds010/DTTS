@@ -1,0 +1,9 @@
+{
+  "prompt_text": "오늘은 마음이 조금 무거운 이야기를 전하게 되었어요. 잠시 천천히 숨을 고르고, 남은 이야기도 조용히 이어가겠습니다.",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [],
+  "source_ids": [
+    "dtts-original:nyuna:sad:8d6740a60c21d1cb7e985ebc52c409ce9614e647b2637f1968007903d0642b82"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "extends": "services/ai/config/final-8voices-emotion-v4-r9-single-sentence.json",
+  "overrides": {
+    "correction": {
+      "base_run_manifest": "storage/original-voices/emotion-pilots/final-8voices-emotion-v4-r10-arrived-20260828/manifest.json",
+      "base_run_manifest_sha256": "18353814ccd3be42208188908ee11da311f58d09e28463b551a478d4c4be5e7f",
+      "regenerate": {
+        "ndoyoon": {"custom": ["happy"]}
+      },
+      "validate_slots": {
+        "nyuna": {"custom": ["happy"]},
+        "ndoyoon": {"custom": ["happy", "angry"]}
+      },
+      "text_overrides": {
+        "ndoyoon": {"custom": {"happy": ["기다리던 좋은 소식이 드디어 도착했어요 정말 기쁜 마음으로 함께 나누고 싶어요!"]}}
+      }
+    }
+  }
+}

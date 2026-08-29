@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { normalizeVoiceDisplayName, normalizeVoiceEmotion } from '../shared/utils/voice'
+import { groupVoicesForEditor, isDttsOriginalVoice, normalizeVoiceDisplayName, normalizeVoiceEmotion } from '../shared/utils/voice'
+import type { VoiceSummary } from '../shared/types/tts'
 
 describe('voice display name validation', () => {
   it('trims a valid display name', () => {
@@ -18,7 +19,39 @@ describe('voice display name validation', () => {
 
 describe('personal voice emotion normalization', () => {
   it('keeps built-in emotions and forces custom voices to normal', () => {
-    expect(normalizeVoiceEmotion('ari', 'happy')).toBe('happy')
+    expect(normalizeVoiceEmotion('nari', 'happy')).toBe('happy')
     expect(normalizeVoiceEmotion('custom-my-voice', 'angry')).toBe('normal')
+  })
+
+  it('recognizes the eight DTTS original voices without classifying existing voices', () => {
+    const summary = (voice_id: string, tags: string[] = []) => ({ voice_id, tags })
+    for (const voiceId of ['nari', 'nseoa', 'nyuna', 'njia', 'nminjun', 'njihoon', 'ndoyoon', 'nharam']) {
+      expect(isDttsOriginalVoice(summary(voiceId))).toBe(true)
+    }
+    expect(isDttsOriginalVoice(summary('unrelated-builtin'))).toBe(false)
+    expect(isDttsOriginalVoice(summary('future-original', ['dtts-original']))).toBe(true)
+  })
+
+  it('groups new, existing, and personal voices while preserving their voice IDs', () => {
+    const voice = (voice_id: string, tags: string[] = [], is_custom = false): VoiceSummary => ({
+      voice_id,
+      display_name: voice_id,
+      description: '',
+      language: 'ko',
+      gender: null,
+      tags,
+      configured_emotions: ['normal', 'happy', 'sad', 'angry'],
+      missing_emotions: [],
+      is_custom,
+    })
+    const groups = groupVoicesForEditor([
+      voice('unrelated-builtin'),
+      voice('nari', ['dtts-original']),
+      voice('custom-owner', [], true),
+    ])
+
+    expect(groups.map(group => group.label)).toEqual(['기본 음성', '내 목소리'])
+    expect(groups[0]!.voices.map(voice => voice.voice_id)).toEqual(['unrelated-builtin', 'nari'])
+    expect(groups[1]!.voices[0]!.voice_id).toBe('custom-owner')
   })
 })

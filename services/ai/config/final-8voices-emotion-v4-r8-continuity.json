@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "extends": "services/ai/config/final-8voices-emotion-v4.json",
+  "overrides": {
+    "sentence_boundary_thresholds": {
+      "rms_jump_db_max": 3.0,
+      "f0_jump_semitones_max": 2.5
+    },
+    "correction": {
+      "base_run_manifest": "storage/original-voices/emotion-pilots/final-8voices-emotion-v4-r5-20260828/manifest.json",
+      "base_run_manifest_sha256": "cda88af2f8ddd6b57465d0cf5ebe98c83b0a96685310d6b4a96b09fed6a0e9f0",
+      "regenerate": {
+        "nyuna": {"custom": ["happy"]},
+        "ndoyoon": {"custom": ["happy", "angry"]}
+      },
+      "recipe_overrides": {
+        "nyuna": {"custom": {"happy": {"single_utterance": true}}},
+        "ndoyoon": {"custom": {
+          "happy": {"single_utterance": true},
+          "angry": {"single_utterance": true}
+        }}
+      }
+    }
+  }
+}

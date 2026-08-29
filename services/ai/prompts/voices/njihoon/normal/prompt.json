@@ -1,0 +1,9 @@
+{
+  "prompt_text": "안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다. 문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다.",
+  "prompt_lang": "ko",
+  "reference_file": "reference.wav",
+  "auxiliary_files": [],
+  "source_ids": [
+    "dtts-original:njihoon:normal:a84a5f7667e2fa598965898b6d3a62340117b86185eee18a1955d624986174c4"
+  ]
+}

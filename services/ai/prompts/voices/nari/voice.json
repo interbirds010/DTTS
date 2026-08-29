@@ -1,0 +1,21 @@
+{
+  "display_name": "아리",
+  "description": "맑고 귀여우며 친근한 중고음의 성인 여성형 음성",
+  "language": "ko",
+  "gender": "female",
+  "tags": [
+    "dtts-original",
+    "DTTS 오리지널",
+    "한국어",
+    "여성",
+    "맑음",
+    "친근함"
+  ],
+  "is_custom": false,
+  "created_at": "2026-08-28",
+  "training_kind": "dtts_original_v1",
+  "engine": "gpt-sovits",
+  "model_family": "v2",
+  "quality_verified": true,
+  "user_approved": true
+}

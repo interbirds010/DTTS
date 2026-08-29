@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source_manifest": {
+    "path": "storage/original-voices/emotion-pilots/nari-nseoa-natural-pause-pilot-final-review-20260828/manifest.json",
+    "sha256": "3737f3f32244903b6d790149c879cc5e7b44c40fd948c7cab2feaf4cfb759b5e"
+  },
+  "generator": {
+    "model": "supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260828,
+    "device": "cpu",
+    "sequential": true
+  },
+  "sentence_pause_seconds": {
+    "normal": 0.34,
+    "happy": 0.24,
+    "sad": 0.52,
+    "angry": 0.26
+  },
+  "happy_speed_scale": {
+    "nari": 0.78,
+    "nseoa": 0.80
+  },
+  "happy_rate_target": {
+    "additional_slowdown_min": 0.08,
+    "additional_slowdown_max": 0.12,
+    "total_slowdown_min": 0.16,
+    "total_slowdown_max": 0.22
+  },
+  "identity_thresholds": {
+    "fail_below": 0.82,
+    "review_below": 0.86
+  }
+}

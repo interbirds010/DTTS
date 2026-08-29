@@ -25,7 +25,7 @@ VoiceId = Annotated[
 
 class TtsRequest(BaseModel):
     text: TtsText
-    voice_id: VoiceId = "ari"
+    voice_id: VoiceId = "nari"
     emotion_id: EmotionId = EmotionId.NORMAL
     emotion_strength: float = Field(default=0.7, ge=0.0, le=1.0)
     speed: float = Field(default=1.0, ge=0.5, le=2.0)

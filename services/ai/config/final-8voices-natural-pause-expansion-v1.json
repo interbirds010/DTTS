@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "model": "supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260828,
+    "device": "cpu",
+    "sequential": true
+  },
+  "sources": {
+    "audit": {
+      "path": "storage/original-voices/emotion-validations/punctuation-pause-audit-r10-final4-20260828/audit.json",
+      "sha256": "589c079fcfb8b2b9db40c776f52623d7bc8d940ab920952e84f0f4c0e300d459"
+    },
+    "approved": {
+      "path": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+      "sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87"
+    }
+  },
+  "voices": ["nyuna", "njia", "nminjun", "njihoon", "ndoyoon", "nharam"],
+  "speed_scale": {
+    "normal": 0.88,
+    "happy": 0.82,
+    "sad": 0.90,
+    "angry": 0.88
+  },
+  "voice_speed_scale": {
+    "njia": {"sad": 0.928},
+    "njihoon": {"happy": 0.83, "sad": 0.971},
+    "nharam": {"happy": 0.83, "sad": 0.971}
+  },
+  "sentence_pause_seconds": {
+    "normal": 0.20399092970521542,
+    "happy": 0.14399092970521543,
+    "sad": 0.3119954648526077,
+    "angry": 0.15600907029478458
+  },
+  "identity_thresholds": {
+    "fail_below": 0.82,
+    "review_below": 0.86
+  },
+  "rate_target": {
+    "minimum_slowdown_ratio": 0.08,
+    "maximum_slowdown_ratio": 0.15
+  },
+  "rate_target_by_emotion": {
+    "happy": {
+      "minimum_slowdown_ratio": 0.15,
+      "maximum_slowdown_ratio": 0.22
+    }
+  }
+}

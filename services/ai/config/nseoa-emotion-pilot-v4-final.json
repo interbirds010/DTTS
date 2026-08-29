@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "extends": "services/ai/config/nseoa-emotion-pilot-v4.json",
+  "overrides": {
+    "acoustic_targets": {
+      "happy": {
+        "f0_median_ratio_min": 0.99,
+        "f0_range_ratio_min": 1.03,
+        "rms_delta_db_min": 0.1
+      }
+    },
+    "continuity_thresholds": {
+      "suspicious_dropout_count_max": 8
+    }
+  }
+}

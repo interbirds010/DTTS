@@ -27,6 +27,7 @@ from .prosody import (
 from .wav import (
     ensure_leading_silence,
     has_excessive_silence,
+    has_waveform_artifacts,
     merge_wav_chunks,
     normalize_wav_loudness,
     normalize_wav_peak,
@@ -103,8 +104,12 @@ def _base_seed(request: TtsRequest, prompt: PromptReference | None = None) -> in
     if prompt is not None and prompt.inference_seed is not None:
         return prompt.inference_seed
     strength_bucket = round(request.emotion_strength * 100)
+    normalized_text = normalize_korean_text(request.text)
     return zlib.crc32(
-        f"{request.voice_id}:{request.emotion_id.value}:{strength_bucket}".encode()
+        (
+            f"{request.voice_id}:{request.emotion_id.value}:"
+            f"{strength_bucket}:{normalized_text}"
+        ).encode()
     )
 
 
@@ -123,6 +128,16 @@ def is_suspiciously_short(audio: bytes, text: str, speed: float) -> bool:
     # 초당 14자보다 빠른 낭독도 정상으로 인정하는 보수적인 하한입니다.
     minimum_seconds = spoken_units / (14.0 * speed)
     return wav_duration_seconds(audio) + 0.05 < minimum_seconds
+
+
+def is_suspiciously_long(audio: bytes, text: str, speed: float) -> bool:
+    """짧은 문장 뒤에 긴 잡음성 꼬리가 붙은 비정상 합성을 판별합니다."""
+    spoken_units = len(re.findall(r"[가-힣A-Za-z0-9]", text))
+    if spoken_units < 1:
+        return False
+    # 초당 두 글자보다 느린 낭독과 문장 앞뒤 여백까지 허용하는 보수적인 상한입니다.
+    maximum_seconds = spoken_units / (2.0 * speed) + 3.0
+    return wav_duration_seconds(audio) > maximum_seconds
 
 
 def split_recovery_text(text: str) -> list[str]:
@@ -272,9 +287,12 @@ class GptSovitsHttpEngine:
     ) -> list[bytes]:
         for attempt in range(2):
             audio = await self._request_chunk(client, request, prompt, text, attempt)
-            if not is_suspiciously_short(
-                audio, text, request.speed
-            ) and not has_excessive_silence(audio):
+            if (
+                not is_suspiciously_short(audio, text, request.speed)
+                and not is_suspiciously_long(audio, text, request.speed)
+                and not has_excessive_silence(audio)
+                and not has_waveform_artifacts(audio)
+            ):
                 return [trim_excessive_leading_silence(audio)]
 
         recovery_parts = split_recovery_text(text)

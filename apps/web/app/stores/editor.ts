@@ -5,8 +5,10 @@ import type {
   EditorWorkspaceSnapshot,
   EmotionId,
   GenerationMode,
+  QuickVoiceId,
   RenderRequest,
   StoryBlock,
+  StoryBlockSetting,
   VoiceSummary,
 } from '~~/shared/types/tts'
 import { normalizeVoiceEmotion } from '../../shared/utils/voice'
@@ -19,7 +21,29 @@ let activeAudioBlockId: string | null = null
 let activeAudioIsFinal = false
 const previewCache = new Map<string, Blob>()
 const previewCacheLimit = 30
-const synthesisCacheVersion = 'prosody-v27-chatterbox-consistent-pace'
+const synthesisCacheVersion = 'prosody-v32-expressive-readings'
+const availableQuickVoiceIds = new Set<QuickVoiceId>([
+  'dtts-nari',
+  'dtts-nseoa',
+  'dtts-nyuna',
+  'dtts-njia',
+  'dtts-nminjun',
+  'dtts-njihoon',
+  'dtts-ndoyoon',
+  'dtts-nharam',
+])
+
+function requireQuickVoice(block: StoryBlock): QuickVoiceId {
+  if (availableQuickVoiceIds.has(block.quickVoiceId as QuickVoiceId)) {
+    return block.quickVoiceId as QuickVoiceId
+  }
+  throw new Error(`이전에 사용한 빠른 생성 음성(${block.quickVoiceId})은 현재 사용할 수 없습니다. 목소리를 다시 선택해 주세요.`)
+}
+
+function requirePcVoice(block: StoryBlock, voices: VoiceSummary[]): void {
+  if (voices.some(voice => voice.voice_id === block.voiceId)) return
+  throw new Error(`이전에 사용한 PC 고품질 음성(${block.voiceId})은 현재 사용할 수 없습니다. 목소리를 다시 선택해 주세요.`)
+}
 
 async function waitForAudioReady(audio: HTMLAudioElement): Promise<void> {
   if (audio.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return
@@ -86,12 +110,12 @@ function safeFilename(value: string, fallback: string): string {
 }
 
 function createBlock(id: string, text = '', source?: StoryBlock): StoryBlock {
-  const voiceId = source?.voiceId || 'ari'
+  const voiceId = source?.voiceId || 'nari'
   return {
     id,
     text,
     voiceId,
-    quickVoiceId: source?.quickVoiceId || 'supertonic-f1',
+    quickVoiceId: source?.quickVoiceId || 'dtts-nari',
     emotionId: normalizeVoiceEmotion(voiceId, source?.emotionId || 'normal'),
     speed: source?.speed || 1,
     volume: source?.volume ?? 1,
@@ -176,9 +200,9 @@ function restoreBlocks(value: unknown, prefix: string): StoryBlock[] {
     if (typeof item.text !== 'string' || typeof item.voiceId !== 'string') return []
     const block = createBlock(`${prefix}-${index}-${blockSequence++}`, item.text.slice(0, 500))
     block.voiceId = item.voiceId
-    if (typeof item.quickVoiceId === 'string' && /^supertonic-[fm][1-5]$/.test(item.quickVoiceId)) {
-      block.quickVoiceId = item.quickVoiceId as StoryBlock['quickVoiceId']
-    }
+    block.quickVoiceId = typeof item.quickVoiceId === 'string' && item.quickVoiceId
+      ? item.quickVoiceId
+      : 'dtts-nari'
     if (['normal', 'happy', 'sad', 'angry'].includes(item.emotionId || '')) {
       block.emotionId = item.emotionId as EmotionId
     }
@@ -279,11 +303,12 @@ export const useEditorStore = defineStore('editor', {
     },
 
     normalizeEmotionsForMode(mode: GenerationMode) {
-      if (mode !== 'quick') return
+      if (mode !== 'pc-high') return
       let changed = false
       for (const block of this.blocks) {
-        if (block.emotionId === 'normal') continue
-        block.emotionId = 'normal'
+        const emotion = normalizeVoiceEmotion(block.voiceId, block.emotionId)
+        if (emotion === block.emotionId) continue
+        block.emotionId = emotion
         if (block.audioUrl) {
           URL.revokeObjectURL(block.audioUrl)
           block.audioUrl = null
@@ -294,7 +319,7 @@ export const useEditorStore = defineStore('editor', {
       }
       for (const project of this.projects) {
         for (const block of project.blocks) {
-          if (block.emotionId !== 'normal') block.emotionId = 'normal'
+          block.emotionId = normalizeVoiceEmotion(block.voiceId, block.emotionId)
         }
       }
       if (changed && this.finalAudioUrl) this.clearFinalAudio()
@@ -328,15 +353,9 @@ export const useEditorStore = defineStore('editor', {
       this.voicesError = null
       try {
         this.voices = await $fetch<VoiceSummary[]>('/api/voices')
-        const firstVoice = this.voices[0]?.voice_id
-        if (firstVoice) {
-          for (const block of this.blocks) {
-            if (!this.voices.some(voice => voice.voice_id === block.voiceId)) {
-              block.voiceId = firstVoice
-            }
-            const voice = this.voices.find(item => item.voice_id === block.voiceId)
-            if (voice?.is_custom) block.emotionId = 'normal'
-          }
+        for (const block of this.blocks) {
+          const voice = this.voices.find(item => item.voice_id === block.voiceId)
+          if (voice?.is_custom) block.emotionId = 'normal'
         }
       }
       catch (error) {
@@ -353,9 +372,7 @@ export const useEditorStore = defineStore('editor', {
       const normalizedPatch = { ...patch }
       if (normalizedPatch.voiceId !== undefined || normalizedPatch.emotionId !== undefined) {
         const voiceId = normalizedPatch.voiceId ?? block.voiceId
-        normalizedPatch.emotionId = useGenerationStore().mode === 'quick'
-          ? 'normal'
-          : normalizeVoiceEmotion(voiceId, normalizedPatch.emotionId ?? block.emotionId)
+        normalizedPatch.emotionId = normalizeVoiceEmotion(voiceId, normalizedPatch.emotionId ?? block.emotionId)
       }
       const sentenceAudioChanged = normalizedPatch.text !== undefined || normalizedPatch.voiceId !== undefined
         || normalizedPatch.quickVoiceId !== undefined
@@ -369,6 +386,62 @@ export const useEditorStore = defineStore('editor', {
       }
       if (this.finalAudioUrl && finalAudioChanged) this.clearFinalAudio()
       Object.assign(block, normalizedPatch, { error: null })
+    },
+
+    applyBlockSettingToAll(sourceId: string, setting: StoryBlockSetting) {
+      const source = this.blocks.find(block => block.id === sourceId)
+      if (!source) return
+
+      const generation = useGenerationStore()
+      let finalAudioChanged = false
+      for (const block of this.blocks) {
+        let sentenceAudioChanged = false
+        if (setting === 'voice') {
+          if (generation.mode === 'quick') {
+            if (block.quickVoiceId === source.quickVoiceId) continue
+            block.quickVoiceId = source.quickVoiceId
+          }
+          else {
+            const emotionId = normalizeVoiceEmotion(source.voiceId, block.emotionId)
+            if (block.voiceId === source.voiceId && block.emotionId === emotionId) continue
+            block.voiceId = source.voiceId
+            block.emotionId = emotionId
+          }
+          sentenceAudioChanged = true
+        }
+        else if (setting === 'emotion') {
+          const emotionId = generation.mode === 'quick'
+            ? source.emotionId
+            : normalizeVoiceEmotion(block.voiceId, source.emotionId)
+          if (block.emotionId === emotionId) continue
+          block.emotionId = emotionId
+          sentenceAudioChanged = true
+        }
+        else if (setting === 'speed') {
+          if (block.speed === source.speed) continue
+          block.speed = source.speed
+          sentenceAudioChanged = true
+        }
+        else if (setting === 'volume') {
+          if (block.volume === source.volume) continue
+          block.volume = source.volume
+          sentenceAudioChanged = true
+        }
+        else {
+          if (block.pauseMs === source.pauseMs) continue
+          block.pauseMs = source.pauseMs
+        }
+
+        if (sentenceAudioChanged && block.audioUrl) {
+          URL.revokeObjectURL(block.audioUrl)
+          block.audioUrl = null
+          block.audioCurrentTime = 0
+          block.audioDuration = 0
+        }
+        block.error = null
+        finalAudioChanged = true
+      }
+      if (finalAudioChanged && this.finalAudioUrl) this.clearFinalAudio()
     },
 
     splitBlock(id: string, before: string, after: string): string {
@@ -430,6 +503,16 @@ export const useEditorStore = defineStore('editor', {
       if (!block || !block.text.trim()) return
       const resumeAt = block.audioCurrentTime
       this.stopPlayback()
+      const generation = useGenerationStore()
+      try {
+        if (generation.mode === 'quick') requireQuickVoice(block)
+        else requirePcVoice(block, this.voices)
+      }
+      catch (error) {
+        block.status = 'error'
+        block.error = errorMessage(error)
+        return
+      }
       if (block.audioUrl) {
         try {
           await playPreparedBlock(block, resumeAt)
@@ -445,14 +528,15 @@ export const useEditorStore = defineStore('editor', {
       block.status = 'generating'
       block.error = null
       try {
-        const generation = useGenerationStore()
         this.normalizeEmotionsForMode(generation.mode)
         const cacheKey = previewCacheKey(block, generation.mode)
         let audio = getCachedPreview(cacheKey)
         if (!audio) {
           audio = generation.mode === 'quick'
-            ? await generation.synthesizeQuick(block.text.trim(), block.speed, block.quickVoiceId)
-            : await $fetch<Blob>('/api/audio/sentence', {
+            ? await generation.synthesizeQuick(block.text.trim(), block.speed, requireQuickVoice(block), block.emotionId)
+            : await (async () => {
+                requirePcVoice(block, this.voices)
+                return $fetch<Blob>('/api/audio/sentence', {
                 method: 'POST',
                 body: {
                   text: block.text.trim(),
@@ -463,6 +547,7 @@ export const useEditorStore = defineStore('editor', {
                 },
                 responseType: 'blob',
               })
+              })()
           setCachedPreview(cacheKey, audio)
         }
         const { applyQuickVolume } = await import('../utils/quick-audio.client')
@@ -512,12 +597,14 @@ export const useEditorStore = defineStore('editor', {
         const generation = useGenerationStore()
         this.normalizeEmotionsForMode(generation.mode)
         const audio = generation.mode === 'quick'
-          ? await generation.synthesizeQuick(block.text.trim(), block.speed, block.quickVoiceId)
+          ? await generation.synthesizeQuick(block.text.trim(), block.speed, requireQuickVoice(block), block.emotionId)
               .then(async (result) => {
                 const { applyQuickVolume } = await import('../utils/quick-audio.client')
                 return applyQuickVolume(result, block.volume)
               })
-          : await $fetch<Blob>('/api/audio/sentence-download', {
+          : await (async () => {
+              requirePcVoice(block, this.voices)
+              return $fetch<Blob>('/api/audio/sentence-download', {
               method: 'POST',
               body: {
                 text: block.text.trim(),
@@ -528,6 +615,7 @@ export const useEditorStore = defineStore('editor', {
               },
               responseType: 'blob',
             })
+            })()
         const index = this.blocks.indexOf(block) + 1
         const label = safeFilename(block.text, `sentence-${index}`)
         downloadBlob(audio, `${String(index).padStart(2, '0')}-${label}.wav`)
@@ -576,11 +664,12 @@ export const useEditorStore = defineStore('editor', {
         const generation = useGenerationStore()
         this.normalizeEmotionsForMode(generation.mode)
         if (generation.mode === 'quick') {
+          for (const block of blocks) requireQuickVoice(block)
           const { mergeQuickWavs } = await import('../utils/quick-audio.client')
           const generated: Array<{ audio: Blob, pauseMs: number, volume: number }> = []
           for (const block of blocks) {
             generated.push({
-              audio: await generation.synthesizeQuick(block.text.trim(), block.speed, block.quickVoiceId),
+              audio: await generation.synthesizeQuick(block.text.trim(), block.speed, requireQuickVoice(block), block.emotionId),
               pauseMs: block.pauseMs,
               volume: block.volume,
             })
@@ -593,6 +682,7 @@ export const useEditorStore = defineStore('editor', {
           if (intent === 'play') await this.playFinal()
           return
         }
+        for (const block of blocks) requirePcVoice(block, this.voices)
         const body: RenderRequest = {
           blocks: blocks.map(block => ({
             text: block.text.trim(),
@@ -641,6 +731,17 @@ export const useEditorStore = defineStore('editor', {
     },
 
     async downloadAll() {
+      const generation = useGenerationStore()
+      try {
+        for (const block of this.populatedBlocks) {
+          if (generation.mode === 'quick') requireQuickVoice(block)
+          else requirePcVoice(block, this.voices)
+        }
+      }
+      catch (error) {
+        this.renderError = errorMessage(error)
+        return
+      }
       if (!this.finalAudioUrl) await this.renderAll('download')
       if (this.finalAudioUrl) this.downloadFinal()
     },
@@ -654,13 +755,14 @@ export const useEditorStore = defineStore('editor', {
         const generation = useGenerationStore()
         this.normalizeEmotionsForMode(generation.mode)
         if (generation.mode === 'quick') {
+          for (const block of blocks) requireQuickVoice(block)
           const { createQuickZip } = await import('../utils/quick-audio.client')
           const entries: Array<{ name: string, audio: Blob }> = []
           for (const [index, block] of blocks.entries()) {
             const label = safeFilename(block.text, `sentence-${index + 1}`)
             entries.push({
               name: `${String(index + 1).padStart(2, '0')}-${label}.wav`,
-              audio: await generation.synthesizeQuick(block.text.trim(), block.speed, block.quickVoiceId)
+              audio: await generation.synthesizeQuick(block.text.trim(), block.speed, requireQuickVoice(block), block.emotionId)
                 .then(async (result) => {
                   const { applyQuickVolume } = await import('../utils/quick-audio.client')
                   return applyQuickVolume(result, block.volume)
@@ -671,6 +773,7 @@ export const useEditorStore = defineStore('editor', {
           downloadBlob(await createQuickZip(entries), `${title}-빠른생성-문장별.zip`)
           return
         }
+        for (const block of blocks) requirePcVoice(block, this.voices)
         const body: RenderRequest = {
           blocks: blocks.map(block => ({
             text: block.text.trim(),

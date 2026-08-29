@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "sdk": "supertonic",
+    "model": "supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260828,
+    "device": "cpu"
+  },
+  "source": {
+    "approved_manifest": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/manifest.json",
+    "approved_manifest_sha256": "eec516af36b534df3c863e135e6c5205c3413366ddc3c6d1cb6a172fd1a77d87",
+    "nseoa_v4_manifest": "storage/original-voices/emotion-pilots/nseoa-emotion-pilot-v4-final2-20260828/manifest.json",
+    "nseoa_v4_manifest_sha256": "154eb7125d605dedbc391eb02ce60a31d27d7c8a0038fd927e4f4dbb6483fa27"
+  },
+  "voices": {
+    "nari": {"display_name": "아리", "gender": "female"},
+    "nseoa": {"display_name": "서아", "gender": "female", "reuse_v4": true},
+    "nyuna": {"display_name": "유나", "gender": "female"},
+    "njia": {"display_name": "지아", "gender": "female"},
+    "nminjun": {"display_name": "민준", "gender": "male"},
+    "njihoon": {"display_name": "지훈", "gender": "male"},
+    "ndoyoon": {"display_name": "도윤", "gender": "male"},
+    "nharam": {"display_name": "하람", "gender": "male"}
+  },
+  "identity_thresholds": {"fail_below": 0.82, "manual_review_below": 0.86},
+  "collision_thresholds": {"warning_at": 0.86, "exclude_at": 0.90},
+  "join": {"crossfade_ms": 30, "zero_crossing_search_ms": 12},
+  "approved_normal_text": "안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다. 문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다.",
+  "comparisons": {
+    "custom": {
+      "happy": ["기다리던 좋은 소식이 드디어 도착했어요!", "정말 기쁜 마음으로 함께 나누고 싶어요!"],
+      "sad": ["소중했던 시간이 지나가 버려서 마음이 무겁습니다.", "잠시 숨을 고르고, 천천히 이야기를 이어가겠습니다."],
+      "angry": ["이건 분명히 잘못된 일입니다.", "같은 문제가 반복되지 않도록 지금 바로 고쳐 주세요."]
+    },
+    "controlled": {
+      "happy": ["안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다.", "문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다."],
+      "sad": ["안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다.", "문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다."],
+      "angry": ["안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다.", "문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다."]
+    }
+  },
+  "emotion_profiles": {
+    "happy": {
+      "anchor_ratio": 0.95,
+      "female_style_delta": {"F2": 0.05},
+      "male_style_delta": {"M2": 0.05},
+      "speed_ratios": [0.98, 0.96],
+      "pitch_contour_semitones": [-0.08, 0.08, 0.20, 0.34],
+      "energy_curve_db": [-0.4, 0.5, 1.15, 0.65],
+      "processing_delta": {"formant_ratio": 0.005, "resonance_db": 0.1, "low_db": 0.0, "presence_db": 0.4, "high_db": 0.4},
+      "compression_drive": 1.12,
+      "pre_silence_seconds": 0.07,
+      "post_silence_seconds": 0.11,
+      "fade_in_seconds": 0.025,
+      "fade_out_seconds": 0.07,
+      "target_peak": 0.84
+    },
+    "sad": {
+      "anchor_ratio": 0.95,
+      "female_style_delta": {"F5": 0.05},
+      "male_style_delta": {"M5": 0.05},
+      "speed_ratios": [0.86, 0.82],
+      "pitch_contour_semitones": [0.05, -0.05, -0.18, -0.34],
+      "energy_curve_db": [-0.7, -1.2, -1.7, -2.4],
+      "processing_delta": {"formant_ratio": -0.01, "resonance_db": 0.1, "low_db": 0.5, "presence_db": -1.0, "high_db": -1.0},
+      "compression_drive": 1.0,
+      "pre_silence_seconds": 0.12,
+      "post_silence_seconds": 0.20,
+      "fade_in_seconds": 0.06,
+      "fade_out_seconds": 0.16,
+      "target_peak": 0.70
+    },
+    "angry": {
+      "anchor_ratio": 0.94,
+      "female_style_delta": {"F2": 0.06},
+      "male_style_delta": {"M2": 0.06},
+      "speed_ratios": [0.96, 1.00],
+      "pitch_contour_semitones": [0.16, 0.23, 0.02, -0.36],
+      "energy_curve_db": [0.4, 1.5, 1.0, 1.8],
+      "processing_delta": {"formant_ratio": 0.0, "resonance_db": 0.3, "low_db": 0.3, "presence_db": 0.8, "high_db": 0.2},
+      "compression_drive": 1.65,
+      "pre_silence_seconds": 0.055,
+      "post_silence_seconds": 0.09,
+      "fade_in_seconds": 0.02,
+      "fade_out_seconds": 0.065,
+      "target_peak": 0.88
+    }
+  },
+  "acoustic_targets": {
+    "happy": {"f0_median_ratio_min": 0.99, "f0_range_ratio_min": 1.03, "rms_delta_db_min": 0.1},
+    "sad": {"duration_ratio_min": 1.08, "rms_delta_db_max": -0.5, "pause_ratio_delta_min": 0.01},
+    "angry": {"rms_delta_db_min": 0.6, "duration_ratio_max": 1.08}
+  },
+  "pairwise_minimums": {
+    "minimum_changed_features": 3,
+    "f0_median_relative": 0.02,
+    "f0_range_relative": 0.06,
+    "duration_relative": 0.05,
+    "rms_db": 0.8,
+    "pause_ratio": 0.012,
+    "spectral_centroid_relative": 0.035,
+    "terminal_slope_hz_per_second": 4.0
+  },
+  "continuity_thresholds": {
+    "boundary_peak_jump_max": 0.30,
+    "boundary_rms_ratio_max": 8.0,
+    "unexpected_gap_ms_max": 55,
+    "dropout_ms_max": 85,
+    "suspicious_dropout_count_max": 8
+  }
+}

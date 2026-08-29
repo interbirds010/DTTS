@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "generator": {
+    "sdk": "supertonic",
+    "model": "supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260828,
+    "device": "cpu"
+  },
+  "provenance": {
+    "voice_id": "nseoa",
+    "display_name": "서아",
+    "candidate_id": "light-explainer",
+    "approved_normal_wav": "storage/original-voices/emotion-candidates/final-8voices-emotions-v1-20260828/nseoa/normal/reference.wav",
+    "approved_normal_sha256": "9aa9a9f10df0573337af8cd7bdc03aada3bf079dc0f5dec7c1f3b158f5eac28a",
+    "source_wav": "storage/original-voices/pilot-candidates/pilot-3voices-v4-20260827/nseoa/light-explainer/audition.wav",
+    "source_wav_sha256": "694f2b21d40ef7d2dc1195c543605cdd570beb19d8e70ad75d927f858453ae7d",
+    "source_manifest": "storage/original-voices/pilot-candidates/pilot-3voices-v4-20260827/manifest.json",
+    "source_manifest_sha256": "ee542d3232ff85e4f2eac5bd4e92273fb80770306df2740a6d49214e364f74dd"
+  },
+  "approved_normal_text": "안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다. 문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다.",
+  "identity_thresholds": {"fail_below": 0.82, "manual_review_below": 0.86},
+  "join": {"crossfade_ms": 30, "zero_crossing_search_ms": 12},
+  "comparisons": {
+    "custom": {
+      "happy": ["기다리던 좋은 소식이 드디어 도착했어요!", "정말 기쁜 마음으로 함께 나누고 싶어요!"],
+      "sad": ["소중했던 시간이 지나가 버려서 마음이 무겁습니다.", "잠시 숨을 고르고, 천천히 이야기를 이어가겠습니다."],
+      "angry": ["이건 분명히 잘못된 일입니다.", "같은 문제가 반복되지 않도록 지금 바로 고쳐 주세요."]
+    },
+    "controlled": {
+      "happy": ["안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다.", "문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다."],
+      "sad": ["안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다.", "문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다."],
+      "angry": ["안녕하세요. 오늘 준비한 이야기를 차분하게 들려드리겠습니다.", "문장 사이의 흐름을 살피면서, 마지막까지 자연스럽게 이어가겠습니다."]
+    }
+  },
+  "emotions": {
+    "happy": {
+      "ttl_weights": {"F3": 0.51, "F1": 0.27, "F4": 0.17, "F2": 0.05},
+      "dp_weights": {"F3": 0.57, "F1": 0.18, "F4": 0.20, "F2": 0.05},
+      "sentence_speeds": [1.04, 1.02],
+      "pitch_contour_semitones": [-0.08, 0.08, 0.20, 0.34],
+      "energy_curve_db": [-0.4, 0.5, 1.15, 0.65],
+      "processing": {"formant_ratio": 1.04, "resonance_db": 0.7, "low_db": -0.8, "presence_db": 1.8, "high_db": 1.4},
+      "compression_drive": 1.12,
+      "pre_silence_seconds": 0.07,
+      "post_silence_seconds": 0.11,
+      "fade_in_seconds": 0.025,
+      "fade_out_seconds": 0.07,
+      "target_peak": 0.84
+    },
+    "sad": {
+      "ttl_weights": {"F3": 0.52, "F1": 0.28, "F4": 0.13, "F5": 0.07},
+      "dp_weights": {"F3": 0.58, "F1": 0.19, "F4": 0.16, "F5": 0.07},
+      "sentence_speeds": [0.91, 0.87],
+      "pitch_contour_semitones": [0.05, -0.05, -0.18, -0.34],
+      "energy_curve_db": [-0.7, -1.2, -1.7, -2.4],
+      "processing": {"formant_ratio": 1.025, "resonance_db": 0.5, "low_db": 0.2, "presence_db": 0.1, "high_db": -1.5},
+      "compression_drive": 1.0,
+      "pre_silence_seconds": 0.12,
+      "post_silence_seconds": 0.20,
+      "fade_in_seconds": 0.06,
+      "fade_out_seconds": 0.16,
+      "target_peak": 0.70
+    },
+    "angry": {
+      "ttl_weights": {"F3": 0.51, "F1": 0.27, "F4": 0.13, "F5": 0.05, "F2": 0.04},
+      "dp_weights": {"F3": 0.57, "F1": 0.18, "F4": 0.16, "F5": 0.05, "F2": 0.04},
+      "sentence_speeds": [1.00, 1.04],
+      "pitch_contour_semitones": [0.16, 0.23, 0.02, -0.36],
+      "energy_curve_db": [0.4, 1.5, 1.0, 1.8],
+      "processing": {"formant_ratio": 1.03, "resonance_db": 1.0, "low_db": 0.1, "presence_db": 2.6, "high_db": 1.1},
+      "compression_drive": 1.65,
+      "pre_silence_seconds": 0.055,
+      "post_silence_seconds": 0.09,
+      "fade_in_seconds": 0.02,
+      "fade_out_seconds": 0.065,
+      "target_peak": 0.88
+    }
+  },
+  "acoustic_targets": {
+    "happy": {"f0_median_ratio_min": 1.01, "rms_delta_db_min": 0.1},
+    "sad": {"duration_ratio_min": 1.08, "rms_delta_db_max": -0.5, "pause_ratio_delta_min": 0.01},
+    "angry": {"rms_delta_db_min": 0.6, "duration_ratio_max": 1.08}
+  },
+  "pairwise_minimums": {
+    "minimum_changed_features": 3,
+    "f0_median_relative": 0.02,
+    "f0_range_relative": 0.06,
+    "duration_relative": 0.05,
+    "rms_db": 0.8,
+    "pause_ratio": 0.012,
+    "spectral_centroid_relative": 0.035,
+    "terminal_slope_hz_per_second": 4.0
+  },
+  "continuity_thresholds": {
+    "boundary_peak_jump_max": 0.30,
+    "boundary_rms_ratio_max": 8.0,
+    "unexpected_gap_ms_max": 55,
+    "dropout_ms_max": 85
+  }
+}

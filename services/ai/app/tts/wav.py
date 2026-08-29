@@ -72,6 +72,56 @@ def has_excessive_silence(
     return False
 
 
+def has_waveform_artifacts(
+    audio: bytes,
+    jump_threshold: int = 20_000,
+    maximum_jumps: int = 2,
+    clipped_run_frames: int = 4,
+) -> bool:
+    """목 갈라짐·클릭으로 들리는 명백한 파형 불연속과 포화를 찾습니다."""
+    try:
+        with wave.open(BytesIO(audio), "rb") as wav_file:
+            channels = wav_file.getnchannels()
+            sample_rate = wav_file.getframerate()
+            frame_count = wav_file.getnframes()
+            samples = array("h")
+            samples.frombytes(wav_file.readframes(frame_count))
+    except (EOFError, wave.Error) as exc:
+        raise EngineResponseError("GPT-SoVITS response is not a valid WAV file.") from exc
+
+    if byteorder == "big":
+        samples.byteswap()
+    if frame_count < 3 or channels < 1:
+        return False
+
+    guard_frames = min(round(sample_rate * 0.02), max(0, frame_count // 4))
+    start_frame = guard_frames
+    end_frame = frame_count - guard_frames
+    if end_frame - start_frame < 2:
+        return False
+
+    clipped_run = 0
+    jump_count = 0
+    previous = [samples[start_frame * channels + channel] for channel in range(channels)]
+    for frame_index in range(start_frame + 1, end_frame):
+        offset = frame_index * channels
+        frame = samples[offset : offset + channels]
+        if any(abs(sample) >= 32_760 for sample in frame):
+            clipped_run += 1
+            if clipped_run >= clipped_run_frames:
+                return True
+        else:
+            clipped_run = 0
+
+        for channel, sample in enumerate(frame):
+            if abs(sample - previous[channel]) >= jump_threshold:
+                jump_count += 1
+                if jump_count > maximum_jumps:
+                    return True
+            previous[channel] = sample
+    return False
+
+
 def trim_excessive_leading_silence(
     audio: bytes,
     trigger_seconds: float = 0.25,

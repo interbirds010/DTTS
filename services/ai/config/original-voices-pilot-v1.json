@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "sdk": "supertonic",
+    "model": "supertonic-3",
+    "model_repo": "Supertone/supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260827,
+    "audition_segments": [
+      "안녕하세요. 오늘은 새로운 이야기를 시작해 보겠습니다.",
+      "AI 모델과 GPU 상태를 확인하고, 결과를 WAV 파일로 저장하겠습니다.",
+      "긴 문장에서도 같은 사람처럼 자연스럽고 또렷하게 이어지는지가 중요합니다."
+    ]
+  },
+  "similarity": {
+    "baseline_speaker_threshold": 0.96,
+    "baseline_acoustic_threshold": 0.995,
+    "candidate_speaker_threshold": 0.95,
+    "candidate_acoustic_threshold": 0.992,
+    "minimum_accepted_per_voice": 4
+  },
+  "voices": [
+    {
+      "id": "nseoa",
+      "display_name": "서아",
+      "description": "따뜻하고 편안한 중음의 성인 여성 나레이션 음성",
+      "candidates": [
+        {"id": "warm-balanced", "ttl_weights": {"F3": 0.30, "F5": 0.25, "F4": 0.25, "M3": 0.20}, "dp_weights": {"F3": 0.34, "F5": 0.24, "F4": 0.22, "M3": 0.20}, "rhythm": {"speed": 0.98, "pause_seconds": 0.20, "cadence": 1.04}, "processing": {"formant_ratio": 0.97, "resonance_db": 1.8, "low_db": 1.4, "presence_db": -0.2, "high_db": -1.0}},
+        {"id": "soft-smile", "ttl_weights": {"F3": 0.64, "F1": 0.24, "F5": 0.12}, "dp_weights": {"F3": 0.58, "F1": 0.28, "F5": 0.14}, "rhythm": {"speed": 1.03, "pause_seconds": 0.16, "cadence": 0.96}, "processing": {"formant_ratio": 1.02, "resonance_db": 1.0, "low_db": 0.4, "presence_db": 1.0, "high_db": 0.2}},
+        {"id": "calm-narrator", "ttl_weights": {"F3": 0.40, "F5": 0.40, "M3": 0.20}, "dp_weights": {"F3": 0.46, "F5": 0.34, "M3": 0.20}, "rhythm": {"speed": 0.90, "pause_seconds": 0.28, "cadence": 1.16}, "processing": {"formant_ratio": 0.90, "resonance_db": 2.8, "low_db": 2.6, "presence_db": -1.4, "high_db": -2.2}},
+        {"id": "clear-guide", "ttl_weights": {"F3": 0.40, "F4": 0.35, "F1": 0.15, "M3": 0.10}, "dp_weights": {"F3": 0.40, "F4": 0.34, "F1": 0.16, "M3": 0.10}, "rhythm": {"speed": 1.08, "pause_seconds": 0.13, "cadence": 0.86}, "processing": {"formant_ratio": 1.08, "resonance_db": 1.0, "low_db": -1.4, "presence_db": 2.6, "high_db": 1.8}},
+        {"id": "rounded-story", "ttl_weights": {"F3": 0.35, "F5": 0.40, "M5": 0.25}, "dp_weights": {"F3": 0.42, "F5": 0.33, "M5": 0.25}, "rhythm": {"speed": 0.92, "pause_seconds": 0.26, "cadence": 1.14}, "processing": {"formant_ratio": 0.91, "resonance_db": 2.8, "low_db": 2.8, "presence_db": -1.2, "high_db": -2.4}},
+        {"id": "light-explainer", "ttl_weights": {"F3": 0.56, "F1": 0.30, "F4": 0.14}, "dp_weights": {"F3": 0.62, "F1": 0.20, "F4": 0.18}, "rhythm": {"speed": 1.07, "pause_seconds": 0.14, "cadence": 0.90}, "processing": {"formant_ratio": 1.04, "resonance_db": 0.6, "low_db": -0.8, "presence_db": 1.4, "high_db": 1.0}}
+      ]
+    },
+    {
+      "id": "njihoon",
+      "display_name": "지훈",
+      "description": "묵직하고 힘 있으며 안정적인 중저음의 성인 남성 음성",
+      "candidates": [
+        {"id": "solid-core", "ttl_weights": {"M2": 0.25, "M3": 0.35, "M1": 0.25, "F5": 0.15}, "dp_weights": {"M2": 0.28, "M3": 0.34, "M1": 0.23, "F5": 0.15}, "rhythm": {"speed": 0.93, "pause_seconds": 0.22, "cadence": 1.08}, "processing": {"formant_ratio": 0.93, "resonance_db": 2.6, "low_db": 2.4, "presence_db": 0.4, "high_db": -1.8}},
+        {"id": "firm-sports", "ttl_weights": {"M2": 0.35, "M3": 0.50, "M4": 0.15}, "dp_weights": {"M2": 0.36, "M3": 0.48, "M4": 0.16}, "rhythm": {"speed": 1.04, "pause_seconds": 0.13, "cadence": 0.86}, "processing": {"formant_ratio": 0.98, "resonance_db": 2.0, "low_db": 1.6, "presence_db": 2.4, "high_db": -0.8}},
+        {"id": "deep-documentary", "ttl_weights": {"M2": 0.35, "M5": 0.35, "M3": 0.30}, "dp_weights": {"M2": 0.40, "M5": 0.32, "M3": 0.28}, "rhythm": {"speed": 0.82, "pause_seconds": 0.31, "cadence": 1.20}, "processing": {"formant_ratio": 0.90, "resonance_db": 3.0, "low_db": 3.0, "presence_db": -1.4, "high_db": -2.6}},
+        {"id": "clear-authority", "ttl_weights": {"M3": 0.45, "M5": 0.25, "M4": 0.20, "F5": 0.10}, "dp_weights": {"M3": 0.42, "M5": 0.28, "M4": 0.20, "F5": 0.10}, "rhythm": {"speed": 0.96, "pause_seconds": 0.19, "cadence": 1.02}, "processing": {"formant_ratio": 0.94, "resonance_db": 2.2, "low_db": 1.8, "presence_db": 0.8, "high_db": -1.2}},
+        {"id": "warm-strength", "ttl_weights": {"M2": 0.35, "M5": 0.35, "M3": 0.15, "M1": 0.15}, "dp_weights": {"M2": 0.38, "M5": 0.32, "M3": 0.15, "M1": 0.15}, "rhythm": {"speed": 0.88, "pause_seconds": 0.27, "cadence": 1.16}, "processing": {"formant_ratio": 0.91, "resonance_db": 3.0, "low_db": 2.8, "presence_db": -0.2, "high_db": -2.4}},
+        {"id": "driven-intro", "ttl_weights": {"M2": 0.54, "M3": 0.30, "M4": 0.16}, "dp_weights": {"M2": 0.60, "M3": 0.24, "M4": 0.16}, "rhythm": {"speed": 1.05, "pause_seconds": 0.14, "cadence": 0.88}, "processing": {"formant_ratio": 1.00, "resonance_db": 1.2, "low_db": 0.8, "presence_db": 2.2, "high_db": 0.0}}
+      ]
+    },
+    {
+      "id": "ntori",
+      "display_name": "n토리",
+      "description": "밝고 리듬감 있으며 성별 인상이 강하지 않은 가상 캐릭터 음성",
+      "candidates": [
+        {"id": "neutral-spark", "ttl_weights": {"M1": 0.58, "F1": 0.28, "M4": 0.14}, "dp_weights": {"M1": 0.52, "F1": 0.30, "M4": 0.18}, "rhythm": {"speed": 1.15, "pause_seconds": 0.12, "cadence": 0.84}, "processing": {"formant_ratio": 1.06, "resonance_db": 1.0, "low_db": -1.2, "presence_db": 1.8, "high_db": 1.4}},
+        {"id": "playful-beat", "ttl_weights": {"M1": 0.54, "F2": 0.30, "M4": 0.16}, "dp_weights": {"M1": 0.48, "F2": 0.32, "M4": 0.20}, "rhythm": {"speed": 1.22, "pause_seconds": 0.10, "cadence": 0.78}, "processing": {"formant_ratio": 1.08, "resonance_db": 0.8, "low_db": -1.6, "presence_db": 2.0, "high_db": 1.8}},
+        {"id": "game-guide", "ttl_weights": {"M1": 0.62, "M4": 0.24, "F1": 0.14}, "dp_weights": {"M1": 0.56, "M4": 0.28, "F1": 0.16}, "rhythm": {"speed": 1.12, "pause_seconds": 0.14, "cadence": 0.90}, "processing": {"formant_ratio": 1.03, "resonance_db": 1.2, "low_db": -0.8, "presence_db": 2.4, "high_db": 0.8}},
+        {"id": "round-mascot", "ttl_weights": {"M1": 0.56, "F1": 0.24, "M5": 0.20}, "dp_weights": {"M1": 0.62, "F1": 0.20, "M5": 0.18}, "rhythm": {"speed": 1.08, "pause_seconds": 0.16, "cadence": 0.96}, "processing": {"formant_ratio": 1.00, "resonance_db": 2.0, "low_db": 0.8, "presence_db": 1.0, "high_db": 0.2}},
+        {"id": "bright-helper", "ttl_weights": {"M1": 0.50, "F1": 0.34, "F3": 0.16}, "dp_weights": {"M1": 0.56, "F1": 0.26, "F3": 0.18}, "rhythm": {"speed": 1.18, "pause_seconds": 0.11, "cadence": 0.82}, "processing": {"formant_ratio": 1.05, "resonance_db": 0.6, "low_db": -1.0, "presence_db": 1.6, "high_db": 1.6}},
+        {"id": "cheeky-short", "ttl_weights": {"M1": 0.52, "F2": 0.24, "M3": 0.24}, "dp_weights": {"M1": 0.46, "F2": 0.26, "M3": 0.28}, "rhythm": {"speed": 1.25, "pause_seconds": 0.09, "cadence": 0.74}, "processing": {"formant_ratio": 1.04, "resonance_db": 1.4, "low_db": -0.6, "presence_db": 2.2, "high_db": 1.0}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "sdk": "supertonic",
+    "model": "supertonic-3",
+    "model_repo": "Supertone/supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260827,
+    "external_accepted_run": "storage/original-voices/pilot-candidates/pilot-3voices-v4-20260827",
+    "audition_segments": [
+      "안녕하세요. 오늘은 새로운 이야기를 시작해 보겠습니다.",
+      "AI 모델과 GPU 상태를 확인하고, 결과를 WAV 파일로 저장하겠습니다.",
+      "긴 문장에서도 같은 사람처럼 자연스럽고 또렷하게 이어지는지가 중요합니다."
+    ]
+  },
+  "similarity": {
+    "baseline_speaker_threshold": 0.95,
+    "baseline_acoustic_threshold": 0.995,
+    "candidate_speaker_threshold": 0.95,
+    "candidate_acoustic_threshold": 0.992,
+    "minimum_accepted_per_voice": 4
+  },
+  "voices": [
+    {
+      "id": "nari", "display_name": "아리", "description": "맑고 귀여우며 친근한 중고음의 성인 여성 음성",
+      "candidates": [
+        {"id":"clear-bubble","ttl_weights":{"F1":0.40,"F2":0.25,"F3":0.20,"M1":0.15},"dp_weights":{"F1":0.36,"F2":0.28,"F3":0.21,"M1":0.15},"rhythm":{"speed":1.09,"pause_seconds":0.13,"cadence":0.88},"processing":{"formant_ratio":1.06,"resonance_db":1.2,"low_db":-1.0,"presence_db":1.8,"high_db":1.4}},
+        {"id":"friendly-spark","ttl_weights":{"F1":0.35,"F4":0.30,"F2":0.20,"M4":0.15},"dp_weights":{"F1":0.32,"F4":0.34,"F2":0.19,"M4":0.15},"rhythm":{"speed":1.13,"pause_seconds":0.11,"cadence":0.82},"processing":{"formant_ratio":1.08,"resonance_db":0.8,"low_db":-1.4,"presence_db":2.2,"high_db":1.8}},
+        {"id":"soft-clear","ttl_weights":{"F1":0.38,"F3":0.27,"F5":0.20,"M1":0.15},"dp_weights":{"F1":0.42,"F3":0.23,"F5":0.20,"M1":0.15},"rhythm":{"speed":1.02,"pause_seconds":0.17,"cadence":0.98},"processing":{"formant_ratio":1.02,"resonance_db":1.6,"low_db":0.2,"presence_db":1.2,"high_db":0.6}},
+        {"id":"light-hook","ttl_weights":{"F1":0.34,"F4":0.31,"F3":0.20,"M3":0.15},"dp_weights":{"F1":0.30,"F4":0.36,"F3":0.19,"M3":0.15},"rhythm":{"speed":1.17,"pause_seconds":0.09,"cadence":0.76},"processing":{"formant_ratio":1.10,"resonance_db":0.6,"low_db":-1.8,"presence_db":2.6,"high_db":2.0}},
+        {"id":"warm-cute","ttl_weights":{"F1":0.36,"F2":0.24,"F5":0.25,"M1":0.15},"dp_weights":{"F1":0.40,"F2":0.20,"F5":0.25,"M1":0.15},"rhythm":{"speed":1.05,"pause_seconds":0.15,"cadence":0.94},"processing":{"formant_ratio":1.04,"resonance_db":2.0,"low_db":0.8,"presence_db":1.0,"high_db":0.4}},
+        {"id":"crisp-daily","ttl_weights":{"F1":0.32,"F3":0.28,"F4":0.25,"M4":0.15},"dp_weights":{"F1":0.35,"F3":0.25,"F4":0.25,"M4":0.15},"rhythm":{"speed":1.11,"pause_seconds":0.12,"cadence":0.86},"processing":{"formant_ratio":1.05,"resonance_db":1.0,"low_db":-0.6,"presence_db":2.0,"high_db":1.0}}
+      ]
+    },
+    {
+      "id": "nyuna", "display_name": "유나", "description": "활발하고 선명하며 빠른 고음의 성인 여성 음성",
+      "candidates": [
+        {"id":"fast-flare","ttl_weights":{"F4":0.40,"F2":0.25,"F1":0.20,"M4":0.15},"dp_weights":{"F4":0.36,"F2":0.29,"F1":0.20,"M4":0.15},"rhythm":{"speed":1.22,"pause_seconds":0.08,"cadence":0.72},"processing":{"formant_ratio":1.09,"resonance_db":0.8,"low_db":-2.0,"presence_db":2.8,"high_db":2.0}},
+        {"id":"bright-rush","ttl_weights":{"F4":0.35,"F1":0.30,"F2":0.20,"M1":0.15},"dp_weights":{"F4":0.31,"F1":0.34,"F2":0.20,"M1":0.15},"rhythm":{"speed":1.25,"pause_seconds":0.07,"cadence":0.70},"processing":{"formant_ratio":1.10,"resonance_db":0.6,"low_db":-2.2,"presence_db":3.0,"high_db":2.2}},
+        {"id":"ad-pop","ttl_weights":{"F4":0.38,"F3":0.27,"F2":0.20,"M4":0.15},"dp_weights":{"F4":0.34,"F3":0.31,"F2":0.20,"M4":0.15},"rhythm":{"speed":1.18,"pause_seconds":0.10,"cadence":0.78},"processing":{"formant_ratio":1.06,"resonance_db":1.2,"low_db":-1.4,"presence_db":2.6,"high_db":1.6}},
+        {"id":"game-energy","ttl_weights":{"F4":0.34,"F2":0.26,"M1":0.25,"M4":0.15},"dp_weights":{"F4":0.30,"F2":0.30,"M1":0.25,"M4":0.15},"rhythm":{"speed":1.21,"pause_seconds":0.09,"cadence":0.74},"processing":{"formant_ratio":1.08,"resonance_db":1.0,"low_db":-1.6,"presence_db":2.4,"high_db":2.0}},
+        {"id":"smile-pace","ttl_weights":{"F4":0.36,"F1":0.24,"F3":0.25,"M3":0.15},"dp_weights":{"F4":0.40,"F1":0.20,"F3":0.25,"M3":0.15},"rhythm":{"speed":1.15,"pause_seconds":0.11,"cadence":0.82},"processing":{"formant_ratio":1.05,"resonance_db":1.4,"low_db":-1.0,"presence_db":2.0,"high_db":1.2}},
+        {"id":"sharp-hook","ttl_weights":{"F4":0.32,"F2":0.28,"F1":0.25,"M3":0.15},"dp_weights":{"F4":0.29,"F2":0.31,"F1":0.25,"M3":0.15},"rhythm":{"speed":1.27,"pause_seconds":0.06,"cadence":0.70},"processing":{"formant_ratio":1.10,"resonance_db":0.4,"low_db":-2.4,"presence_db":3.0,"high_db":2.4}}
+      ]
+    },
+    {
+      "id": "njia", "display_name": "지아", "description": "차분하고 신뢰감 있는 중저음의 성인 여성 음성",
+      "candidates": [
+        {"id":"calm-trust","ttl_weights":{"M5":0.35,"M2":0.25,"F5":0.25,"F3":0.15},"dp_weights":{"M5":0.30,"M2":0.30,"F5":0.25,"F3":0.15},"rhythm":{"speed":0.84,"pause_seconds":0.34,"cadence":1.30},"processing":{"formant_ratio":0.90,"resonance_db":3.0,"low_db":3.0,"presence_db":-2.4,"high_db":-3.0}},
+        {"id":"finance-clear","ttl_weights":{"F5":0.35,"F3":0.30,"M2":0.20,"M5":0.15},"dp_weights":{"F5":0.31,"F3":0.34,"M2":0.20,"M5":0.15},"rhythm":{"speed":0.96,"pause_seconds":0.19,"cadence":1.02},"processing":{"formant_ratio":0.95,"resonance_db":2.0,"low_db":1.8,"presence_db":1.2,"high_db":-1.2}},
+        {"id":"low-elegance","ttl_weights":{"M5":0.35,"M4":0.25,"F5":0.25,"F2":0.15},"dp_weights":{"M5":0.30,"M4":0.30,"F5":0.25,"F2":0.15},"rhythm":{"speed":0.82,"pause_seconds":0.35,"cadence":1.30},"processing":{"formant_ratio":0.90,"resonance_db":3.0,"low_db":3.0,"presence_db":-2.8,"high_db":-3.0}},
+        {"id":"measured-news","ttl_weights":{"F5":0.34,"F4":0.26,"F3":0.25,"M5":0.15},"dp_weights":{"F5":0.30,"F4":0.30,"F3":0.25,"M5":0.15},"rhythm":{"speed":0.94,"pause_seconds":0.21,"cadence":1.06},"processing":{"formant_ratio":0.96,"resonance_db":1.8,"low_db":1.4,"presence_db":1.6,"high_db":-0.8}},
+        {"id":"soft-authority","ttl_weights":{"F5":0.36,"F3":0.24,"M2":0.25,"F1":0.15},"dp_weights":{"F5":0.40,"F3":0.20,"M2":0.25,"F1":0.15},"rhythm":{"speed":0.92,"pause_seconds":0.23,"cadence":1.10},"processing":{"formant_ratio":0.93,"resonance_db":2.4,"low_db":2.2,"presence_db":0.4,"high_db":-1.6}},
+        {"id":"refined-review","ttl_weights":{"M2":0.30,"F4":0.30,"F5":0.25,"M5":0.15},"dp_weights":{"M2":0.35,"F4":0.25,"F5":0.25,"M5":0.15},"rhythm":{"speed":1.04,"pause_seconds":0.10,"cadence":0.76},"processing":{"formant_ratio":0.91,"resonance_db":2.8,"low_db":1.8,"presence_db":2.8,"high_db":-1.8}}
+      ]
+    },
+    {
+      "id": "nminjun", "display_name": "민준", "description": "친근하고 깔끔한 중음의 범용 성인 남성 음성",
+      "candidates": [
+        {"id":"friendly-core","ttl_weights":{"M5":0.30,"F5":0.30,"M4":0.25,"F2":0.15},"dp_weights":{"M5":0.35,"F5":0.25,"M4":0.25,"F2":0.15},"rhythm":{"speed":1.00,"pause_seconds":0.18,"cadence":1.02},"processing":{"formant_ratio":1.02,"resonance_db":1.8,"low_db":1.2,"presence_db":1.4,"high_db":-0.4}},
+        {"id":"clean-review","ttl_weights":{"M2":0.25,"F1":0.25,"F4":0.25,"M5":0.25},"dp_weights":{"M2":0.30,"F1":0.20,"F4":0.25,"M5":0.25},"rhythm":{"speed":1.05,"pause_seconds":0.15,"cadence":0.94},"processing":{"formant_ratio":0.98,"resonance_db":1.6,"low_db":0.8,"presence_db":2.4,"high_db":0.2}},
+        {"id":"warm-explainer","ttl_weights":{"F3":0.30,"M1":0.30,"M3":0.25,"M5":0.15},"dp_weights":{"F3":0.35,"M1":0.25,"M3":0.25,"M5":0.15},"rhythm":{"speed":0.96,"pause_seconds":0.24,"cadence":1.14},"processing":{"formant_ratio":0.94,"resonance_db":2.6,"low_db":2.2,"presence_db":0.2,"high_db":-2.0}},
+        {"id":"quick-product","ttl_weights":{"M4":0.30,"F4":0.30,"M1":0.20,"M3":0.20},"dp_weights":{"M4":0.35,"F4":0.25,"M1":0.20,"M3":0.20},"rhythm":{"speed":1.30,"pause_seconds":0.05,"cadence":0.70},"processing":{"formant_ratio":1.10,"resonance_db":0.2,"low_db":-3.0,"presence_db":3.0,"high_db":3.0}},
+        {"id":"natural-talk","ttl_weights":{"F1":0.30,"M2":0.30,"M3":0.20,"F5":0.20},"dp_weights":{"F1":0.25,"M2":0.35,"M3":0.20,"F5":0.20},"rhythm":{"speed":0.86,"pause_seconds":0.32,"cadence":1.28},"processing":{"formant_ratio":0.90,"resonance_db":2.8,"low_db":2.6,"presence_db":-1.8,"high_db":-2.6}},
+        {"id":"bright-male","ttl_weights":{"F4":0.30,"M5":0.25,"M2":0.25,"F1":0.20},"dp_weights":{"F4":0.25,"M5":0.30,"M2":0.25,"F1":0.20},"rhythm":{"speed":1.16,"pause_seconds":0.10,"cadence":0.80},"processing":{"formant_ratio":1.08,"resonance_db":0.8,"low_db":-1.8,"presence_db":2.8,"high_db":2.0}}
+      ]
+    },
+    {
+      "id": "ndoyoon", "display_name": "도윤", "description": "활발하고 장난기 있는 중고음의 젊은 성인 남성 음성",
+      "candidates": [
+        {"id":"youth-game","ttl_weights":{"M4":0.40,"M1":0.25,"F1":0.20,"M3":0.15},"dp_weights":{"M4":0.36,"M1":0.29,"F1":0.20,"M3":0.15},"rhythm":{"speed":1.18,"pause_seconds":0.09,"cadence":0.76},"processing":{"formant_ratio":1.07,"resonance_db":1.0,"low_db":-1.4,"presence_db":2.4,"high_db":1.4}},
+        {"id":"playful-react","ttl_weights":{"M3":0.30,"F4":0.30,"M2":0.25,"M4":0.15},"dp_weights":{"M3":0.25,"F4":0.35,"M2":0.25,"M4":0.15},"rhythm":{"speed":1.30,"pause_seconds":0.05,"cadence":0.70},"processing":{"formant_ratio":1.10,"resonance_db":0.4,"low_db":-2.8,"presence_db":3.0,"high_db":2.8}},
+        {"id":"casual-stream","ttl_weights":{"M5":0.30,"F3":0.30,"M3":0.25,"M4":0.15},"dp_weights":{"M5":0.35,"F3":0.25,"M3":0.25,"M4":0.15},"rhythm":{"speed":0.94,"pause_seconds":0.27,"cadence":1.20},"processing":{"formant_ratio":0.92,"resonance_db":2.8,"low_db":2.6,"presence_db":-1.2,"high_db":-2.6}},
+        {"id":"comic-hook","ttl_weights":{"M4":0.34,"F1":0.26,"M1":0.25,"F4":0.15},"dp_weights":{"M4":0.30,"F1":0.30,"M1":0.25,"F4":0.15},"rhythm":{"speed":1.25,"pause_seconds":0.06,"cadence":0.70},"processing":{"formant_ratio":1.09,"resonance_db":0.8,"low_db":-2.0,"presence_db":3.0,"high_db":2.2}},
+        {"id":"friendly-fast","ttl_weights":{"M2":0.30,"F4":0.30,"M3":0.25,"M4":0.15},"dp_weights":{"M2":0.35,"F4":0.25,"M3":0.25,"M4":0.15},"rhythm":{"speed":1.12,"pause_seconds":0.13,"cadence":0.88},"processing":{"formant_ratio":1.02,"resonance_db":1.8,"low_db":0.4,"presence_db":2.8,"high_db":0.2}},
+        {"id":"sharp-reaction","ttl_weights":{"F5":0.30,"M5":0.25,"M3":0.25,"M4":0.20},"dp_weights":{"F5":0.25,"M5":0.30,"M3":0.25,"M4":0.20},"rhythm":{"speed":1.27,"pause_seconds":0.06,"cadence":0.70},"processing":{"formant_ratio":1.07,"resonance_db":0.6,"low_db":-2.4,"presence_db":3.0,"high_db":1.8}}
+      ]
+    },
+    {
+      "id": "nharam", "display_name": "하람", "description": "따뜻하고 부드러우며 여유로운 저음의 성인 남성 음성",
+      "candidates": [
+        {"id":"warm-low","ttl_weights":{"M3":0.35,"F2":0.25,"M5":0.25,"F5":0.15},"dp_weights":{"M3":0.30,"F2":0.30,"M5":0.25,"F5":0.15},"rhythm":{"speed":0.78,"pause_seconds":0.35,"cadence":1.30},"processing":{"formant_ratio":0.90,"resonance_db":3.0,"low_db":3.0,"presence_db":-1.0,"high_db":-3.0}},
+        {"id":"sleep-story","ttl_weights":{"M1":0.35,"F2":0.25,"M2":0.25,"F5":0.15},"dp_weights":{"M1":0.30,"F2":0.30,"M2":0.25,"F5":0.15},"rhythm":{"speed":0.80,"pause_seconds":0.34,"cadence":1.28},"processing":{"formant_ratio":0.90,"resonance_db":3.0,"low_db":2.8,"presence_db":-2.2,"high_db":-3.0}},
+        {"id":"round-narrator","ttl_weights":{"M3":0.30,"M4":0.25,"F2":0.25,"M5":0.20},"dp_weights":{"M3":0.35,"M4":0.20,"F2":0.25,"M5":0.20},"rhythm":{"speed":0.93,"pause_seconds":0.22,"cadence":1.06},"processing":{"formant_ratio":0.92,"resonance_db":2.8,"low_db":2.6,"presence_db":2.4,"high_db":-2.0}},
+        {"id":"gentle-book","ttl_weights":{"F3":0.30,"M1":0.30,"F5":0.25,"M5":0.15},"dp_weights":{"F3":0.35,"M1":0.25,"F5":0.25,"M5":0.15},"rhythm":{"speed":0.84,"pause_seconds":0.33,"cadence":1.28},"processing":{"formant_ratio":0.90,"resonance_db":3.0,"low_db":2.8,"presence_db":0.8,"high_db":-3.0}},
+        {"id":"calm-healing","ttl_weights":{"F5":0.25,"M2":0.25,"F1":0.25,"M5":0.25},"dp_weights":{"F5":0.30,"M2":0.20,"F1":0.25,"M5":0.25},"rhythm":{"speed":0.80,"pause_seconds":0.35,"cadence":1.30},"processing":{"formant_ratio":0.90,"resonance_db":3.0,"low_db":3.0,"presence_db":-2.6,"high_db":-3.0}},
+        {"id":"soft-gravity","ttl_weights":{"M3":0.30,"F1":0.30,"M5":0.25,"M1":0.15},"dp_weights":{"M3":0.35,"F1":0.25,"M5":0.25,"M1":0.15},"rhythm":{"speed":0.98,"pause_seconds":0.18,"cadence":0.94},"processing":{"formant_ratio":0.94,"resonance_db":2.4,"low_db":2.2,"presence_db":2.8,"high_db":-1.8}}
+      ]
+    },
+    {
+      "id": "nbomi", "display_name": "n보미", "description": "실제 아동을 본뜨지 않은 높고 맑은 여성형 가상 캐릭터 음성",
+      "candidates": [
+        {"id":"tiny-bright","ttl_weights":{"M1":0.30,"M4":0.25,"F2":0.25,"M3":0.20},"dp_weights":{"M1":0.25,"M4":0.30,"F2":0.25,"M3":0.20},"rhythm":{"speed":1.08,"pause_seconds":0.24,"cadence":1.22},"processing":{"formant_ratio":1.10,"resonance_db":2.8,"low_db":-3.0,"presence_db":3.0,"high_db":3.0}},
+        {"id":"curious-pop","ttl_weights":{"M4":0.30,"M1":0.25,"F4":0.25,"M2":0.20},"dp_weights":{"M4":0.25,"M1":0.30,"F4":0.25,"M2":0.20},"rhythm":{"speed":1.14,"pause_seconds":0.20,"cadence":1.16},"processing":{"formant_ratio":1.10,"resonance_db":2.4,"low_db":-2.8,"presence_db":3.0,"high_db":3.0}},
+        {"id":"clear-mascot","ttl_weights":{"M3":0.30,"M1":0.25,"F2":0.25,"F5":0.20},"dp_weights":{"M3":0.25,"M1":0.30,"F2":0.25,"F5":0.20},"rhythm":{"speed":1.02,"pause_seconds":0.28,"cadence":1.26},"processing":{"formant_ratio":1.09,"resonance_db":3.0,"low_db":-2.4,"presence_db":2.8,"high_db":2.6}},
+        {"id":"animated-learn","ttl_weights":{"M5":0.30,"M2":0.25,"F4":0.25,"F2":0.20},"dp_weights":{"M5":0.25,"M2":0.30,"F4":0.25,"F2":0.20},"rhythm":{"speed":1.20,"pause_seconds":0.17,"cadence":1.10},"processing":{"formant_ratio":1.10,"resonance_db":2.6,"low_db":-2.6,"presence_db":3.0,"high_db":3.0}},
+        {"id":"soft-childlike","ttl_weights":{"M1":0.30,"F5":0.30,"M2":0.25,"F2":0.15},"dp_weights":{"M1":0.35,"F5":0.25,"M2":0.25,"F2":0.15},"rhythm":{"speed":0.96,"pause_seconds":0.31,"cadence":1.30},"processing":{"formant_ratio":1.08,"resonance_db":3.0,"low_db":-1.6,"presence_db":2.2,"high_db":2.0}},
+        {"id":"sparkle-short","ttl_weights":{"M4":0.30,"F4":0.25,"M1":0.25,"M3":0.20},"dp_weights":{"M4":0.35,"F4":0.20,"M1":0.25,"M3":0.20},"rhythm":{"speed":1.22,"pause_seconds":0.16,"cadence":1.08},"processing":{"formant_ratio":1.10,"resonance_db":1.8,"low_db":-3.0,"presence_db":3.0,"high_db":3.0}}
+      ]
+    }
+  ]
+}

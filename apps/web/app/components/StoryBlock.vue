@@ -14,7 +14,8 @@ import {
   PhWaveform,
 } from '@phosphor-icons/vue'
 
-import type { EmotionId, GenerationMode, StoryBlock, VoiceSummary } from '~~/shared/types/tts'
+import type { EmotionId, GenerationMode, StoryBlock, StoryBlockSetting, VoiceSummary } from '~~/shared/types/tts'
+import { groupVoicesForEditor } from '~~/shared/utils/voice'
 import { isSingleBlockPasteShortcut, nonEmptyPastedLines } from '../utils/paste'
 
 const props = defineProps<{
@@ -26,6 +27,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   update: [patch: Partial<StoryBlock>]
+  applyAll: [setting: StoryBlockSetting]
   split: [payload: { before: string, after: string }]
   pasteLines: [lines: string[]]
   remove: []
@@ -106,7 +108,7 @@ function handlePaste(event: ClipboardEvent) {
 function setVoice(event: Event) {
   const value = (event.target as HTMLSelectElement).value
   if (props.generationMode === 'quick') {
-    emit('update', { quickVoiceId: value as StoryBlock['quickVoiceId'] })
+    emit('update', { quickVoiceId: value })
     return
   }
   const voice = props.voices.find(item => item.voice_id === value)
@@ -119,8 +121,18 @@ const customVoiceSelected = computed(() => {
   return props.voices.some(voice => voice.voice_id === props.block.voiceId && voice.is_custom)
 })
 
+const groupedVoices = computed(() => groupVoicesForEditor(props.voices))
+
+const selectedVoiceId = computed(() => {
+  return props.generationMode === 'quick' ? props.block.quickVoiceId : props.block.voiceId
+})
+
+const missingSelectedVoice = computed(() => {
+  return props.voices.length > 0 && !props.voices.some(voice => voice.voice_id === selectedVoiceId.value)
+})
+
 const unsupportedEmotionMessage = computed(() => {
-  if (props.generationMode === 'quick') return '빠른 생성은 감정을 지원하지 않습니다.'
+  if (props.generationMode === 'quick') return null
   if (customVoiceSelected.value) return '개인 등록 목소리는 감정을 지원하지 않습니다.'
   return null
 })
@@ -277,43 +289,72 @@ onBeforeUnmount(() => {
     <div class="mx-5 border-t border-slate-100 sm:mx-6" />
 
     <div class="flex flex-wrap items-start gap-x-5 gap-y-4 px-5 py-5 sm:px-6 md:gap-x-4 lg:gap-x-5 lg:px-7 lg:py-6 xl:flex-nowrap">
-      <div class="flex min-h-14 w-full shrink-0 items-center gap-3 border-b border-slate-100 pb-4 lg:gap-4 xl:w-auto xl:border-r xl:border-b-0 xl:pr-5 xl:pb-0">
-        <label class="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-slate-600">
-          <PhUserCircle :size="18" weight="duotone" class="shrink-0 text-studio" />
-          <span class="sr-only">캐릭터</span>
-          <select
-            :value="generationMode === 'quick' ? block.quickVoiceId : block.voiceId"
-            class="max-w-24 cursor-pointer rounded-lg border-0 bg-transparent py-1 pr-0.5 text-xs font-semibold text-slate-700 outline-none"
-            :disabled="voices.length === 0"
-            @change="setVoice"
-          >
-            <option v-for="voice in voices" :key="voice.voice_id" :value="voice.voice_id">
-              {{ voice.display_name }}
-            </option>
-            <option v-if="voices.length === 0" value="ari">불러오는 중</option>
-          </select>
-        </label>
-
-        <div class="flex items-center gap-0.5 rounded-xl bg-slate-100 p-0.5" aria-label="감정 선택">
+      <div class="flex min-h-14 w-full shrink-0 items-start gap-3 border-b border-slate-100 pb-4 lg:gap-4 xl:w-auto xl:border-r xl:border-b-0 xl:pr-5 xl:pb-0">
+        <div class="flex min-w-0 flex-col items-center gap-2">
+          <label class="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-slate-600">
+            <PhUserCircle :size="18" weight="duotone" class="shrink-0 text-studio" />
+            <span class="sr-only">캐릭터</span>
+            <select
+              :value="generationMode === 'quick' ? block.quickVoiceId : block.voiceId"
+              class="max-w-24 cursor-pointer rounded-lg border-0 bg-transparent py-1 pr-0.5 text-xs font-semibold text-slate-700 outline-none"
+              :disabled="voices.length === 0"
+              @change="setVoice"
+            >
+              <option v-if="missingSelectedVoice" :value="selectedVoiceId" disabled>
+                사용할 수 없는 이전 음성 ({{ selectedVoiceId }})
+              </option>
+              <template v-if="generationMode === 'quick'">
+                <option v-for="voice in voices" :key="voice.voice_id" :value="voice.voice_id">
+                  {{ voice.display_name }}
+                </option>
+              </template>
+              <template v-else>
+                <optgroup v-for="group in groupedVoices" :key="group.label" :label="group.label">
+                  <option v-for="voice in group.voices" :key="voice.voice_id" :value="voice.voice_id">
+                    {{ voice.display_name }}
+                  </option>
+                </optgroup>
+              </template>
+              <option v-if="voices.length === 0" value="nari">불러오는 중</option>
+            </select>
+          </label>
           <button
-            v-for="emotion in emotionOptions"
-            :key="emotion.id"
             type="button"
-            class="rounded-lg px-2 py-1.5 text-[11px] font-bold transition"
-            :class="emotionUnavailable(emotion.id)
-              ? 'cursor-not-allowed text-slate-300 opacity-55'
-              : block.emotionId === emotion.id
-                ? 'bg-white text-studio shadow-sm ring-1 ring-slate-200 active:scale-[0.97]'
-                : 'text-slate-500 hover:text-slate-800 active:scale-[0.97]'"
-            :aria-pressed="block.emotionId === emotion.id"
-            :aria-disabled="emotionUnavailable(emotion.id)"
-            :title="emotionUnavailable(emotion.id) ? unsupportedEmotionMessage || undefined : undefined"
-            @click="selectEmotion(emotion.id)"
-          >
-            {{ emotion.label }}
-          </button>
+            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            title="현재 목소리 값을 모든 블록에 적용"
+            aria-label="현재 목소리 값을 모든 블록에 적용"
+            @click="emit('applyAll', 'voice')"
+          >모두 적용</button>
         </div>
 
+        <div class="flex flex-col items-center gap-2">
+          <div class="flex items-center gap-0.5 rounded-xl bg-slate-100 p-0.5" aria-label="감정 선택">
+            <button
+              v-for="emotion in emotionOptions"
+              :key="emotion.id"
+              type="button"
+              class="rounded-lg px-2 py-1.5 text-[11px] font-bold transition"
+              :class="emotionUnavailable(emotion.id)
+                ? 'cursor-not-allowed text-slate-300 opacity-55'
+                : block.emotionId === emotion.id
+                  ? 'bg-white text-studio shadow-sm ring-1 ring-slate-200 active:scale-[0.97]'
+                  : 'text-slate-500 hover:text-slate-800 active:scale-[0.97]'"
+              :aria-pressed="block.emotionId === emotion.id"
+              :aria-disabled="emotionUnavailable(emotion.id)"
+              :title="emotionUnavailable(emotion.id) ? unsupportedEmotionMessage || undefined : undefined"
+              @click="selectEmotion(emotion.id)"
+            >
+              {{ emotion.label }}
+            </button>
+          </div>
+          <button
+            type="button"
+            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            title="현재 감정 값을 모든 블록에 적용"
+            aria-label="현재 감정 값을 모든 블록에 적용"
+            @click="emit('applyAll', 'emotion')"
+          >모두 적용</button>
+        </div>
       </div>
 
       <Transition
@@ -349,7 +390,7 @@ onBeforeUnmount(() => {
             {{ block.speed.toFixed(2) }}x
           </output>
         </label>
-        <div class="mt-2 flex justify-center gap-1.5" aria-label="속도 미세 조절">
+        <div class="mt-2 flex justify-center gap-1.5" aria-label="속도 미세 조절 및 전체 적용">
           <button
             type="button"
             class="flex h-7 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:border-studio/35 hover:bg-blue-50 hover:text-studio active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
@@ -364,6 +405,13 @@ onBeforeUnmount(() => {
             :disabled="block.speed >= 2"
             @click="adjustSpeed(1)"
           ><PhCaretRight :size="14" weight="bold" /></button>
+          <button
+            type="button"
+            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            title="현재 속도 값을 모든 블록에 적용"
+            aria-label="현재 속도 값을 모든 블록에 적용"
+            @click="emit('applyAll', 'speed')"
+          >모두 적용</button>
         </div>
       </div>
 
@@ -387,7 +435,7 @@ onBeforeUnmount(() => {
             {{ (block.pauseMs / 1000).toFixed(1) }}초
           </output>
         </label>
-        <div class="mt-2 flex justify-center gap-1.5" aria-label="블록 뒤 쉼 미세 조절">
+        <div class="mt-2 flex justify-center gap-1.5" aria-label="블록 뒤 쉼 미세 조절 및 전체 적용">
           <button
             type="button"
             class="flex h-7 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:border-studio/35 hover:bg-blue-50 hover:text-studio active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
@@ -402,6 +450,13 @@ onBeforeUnmount(() => {
             :disabled="block.pauseMs >= 1500"
             @click="adjustPause(1)"
           ><PhCaretRight :size="14" weight="bold" /></button>
+          <button
+            type="button"
+            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            title="현재 블록 뒤 쉼 값을 모든 블록에 적용"
+            aria-label="현재 블록 뒤 쉼 값을 모든 블록에 적용"
+            @click="emit('applyAll', 'pause')"
+          >모두 적용</button>
         </div>
       </div>
 
@@ -422,7 +477,7 @@ onBeforeUnmount(() => {
             {{ Math.round(block.volume * 100) }}%
           </output>
         </label>
-        <div class="mt-2 flex justify-center gap-1.5" aria-label="볼륨 미세 조절">
+        <div class="mt-2 flex justify-center gap-1.5" aria-label="볼륨 미세 조절 및 전체 적용">
           <button
             type="button"
             class="flex h-7 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:border-studio/35 hover:bg-blue-50 hover:text-studio active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
@@ -437,6 +492,13 @@ onBeforeUnmount(() => {
             :disabled="block.volume >= 2"
             @click="adjustVolume(1)"
           ><PhCaretRight :size="14" weight="bold" /></button>
+          <button
+            type="button"
+            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            title="현재 볼륨 값을 모든 블록에 적용"
+            aria-label="현재 볼륨 값을 모든 블록에 적용"
+            @click="emit('applyAll', 'volume')"
+          >모두 적용</button>
         </div>
       </div>
 

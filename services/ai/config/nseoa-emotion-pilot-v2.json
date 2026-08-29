@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "extends": "services/ai/config/nseoa-emotion-pilot-v1.json",
+  "overrides": {
+    "emotions": {
+      "happy": {"compression_drive": 1.45},
+      "sad": {"compression_drive": 1.0},
+      "angry": {"compression_drive": 2.2}
+    },
+    "acoustic_targets": {
+      "happy": {
+        "f0_median_ratio_min": 1.02,
+        "f0_range_ratio_min": 1.02,
+        "rms_delta_db_min": -0.3,
+        "duration_ratio_max": 1.05
+      },
+      "sad": {
+        "f0_median_ratio_max": 1.02,
+        "duration_ratio_min": 1.08,
+        "rms_delta_db_max": -0.5,
+        "pause_ratio_delta_min": 0.01
+      },
+      "angry": {
+        "f0_range_ratio_min": 1.03,
+        "rms_delta_db_min": 0.5,
+        "spectral_centroid_ratio_min": 0.78,
+        "duration_ratio_max": 1.06
+      }
+    }
+  }
+}

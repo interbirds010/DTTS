@@ -14,7 +14,11 @@ describe('generation preference store', () => {
 
     expect(store.mode).toBe('quick')
     expect(store.modeLabel).toBe('빠른 생성')
-    expect(store.quickVoices).toHaveLength(10)
+    expect(store.quickVoices).toHaveLength(8)
+    expect(store.quickVoices.map(voice => voice.display_name)).toEqual([
+      '아리', '서아', '유나', '지아', '민준', '지훈', '도윤', '하람',
+    ])
+    expect(store.quickVoices.every(voice => voice.configured_emotions.length === 4)).toBe(true)
     expect(store.canGenerate).toBe(true)
     expect(store.quickDownloaded).toBe(false)
   })
