@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "schema_version": 1,
+    "kind": "dtts_manual_overrides",
+    "entry_count": 1,
+    "license": "DTTS project data"
+  },
+  "entries": [
+    {
+      "word": "자장면",
+      "selected_reading": "짜장면",
+      "match": "token_with_particle",
+      "note": "관용 대체 표기 수동 보정"
+    }
+  ]
+}

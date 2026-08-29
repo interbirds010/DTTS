@@ -353,35 +353,52 @@ def _boundary_pause_seconds(boundary: str) -> float:
 class ChatterboxRuntime:
     def __init__(self) -> None:
         import torch
-        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS, Conditionals
 
         if not torch.cuda.is_available():
             raise RuntimeError("Chatterbox V3를 실행할 NVIDIA CUDA GPU를 찾지 못했습니다.")
         self.torch = torch
+        self.snapshot = model_snapshot()
+        self.conditionals_type = Conditionals
+        self.builtin_conditionals_path = self.snapshot / "conds.pt"
         self.model = ChatterboxMultilingualTTS.from_local(
-            model_snapshot(), device="cuda", t3_model="v3"
+            self.snapshot, device="cuda", t3_model="v3"
         )
 
     def synthesize(self, payload: dict[str, object]) -> bytes:
         text = payload.get("text")
+        conditioning_mode = payload.get("conditioning_mode", "reference")
         reference_value = payload.get("reference_path")
         if not isinstance(text, str) or not text.strip() or len(text) > 500:
             raise ValueError("합성 문장은 1자에서 500자 사이여야 합니다.")
-        if not isinstance(reference_value, str):
-            raise ValueError("Chatterbox 기준 음성 경로가 없습니다.")
-        reference = Path(reference_value).resolve()
-        if not reference.is_file():
-            raise ValueError("Chatterbox 기준 음성을 찾지 못했습니다.")
+        if conditioning_mode not in {"reference", "builtin"}:
+            raise ValueError("Chatterbox conditioning mode가 올바르지 않습니다.")
         speed = float(payload.get("speed", 1.0))
         exaggeration = float(payload.get("exaggeration", 0.5))
+        cfg_weight = float(payload.get("cfg_weight", 0.5))
+        temperature = float(payload.get("temperature", 0.8))
         seed = int(payload.get("seed", 246_813))
         phrase_pauses = payload.get("phrase_pauses") is True
         if not 0.5 <= speed <= 2.0:
             raise ValueError("음성 속도는 0.5에서 2.0 사이여야 합니다.")
         if not 0.0 <= exaggeration <= 2.0:
             raise ValueError("감정 강도는 0.0에서 2.0 사이여야 합니다.")
+        if not 0.0 <= cfg_weight <= 1.0:
+            raise ValueError("CFG weight는 0.0에서 1.0 사이여야 합니다.")
+        if not 0.05 <= temperature <= 2.0:
+            raise ValueError("temperature는 0.05에서 2.0 사이여야 합니다.")
 
-        self.model.prepare_conditionals(str(reference), exaggeration=exaggeration)
+        if conditioning_mode == "builtin":
+            self.model.conds = self.conditionals_type.load(
+                self.builtin_conditionals_path, map_location="cuda"
+            ).to("cuda")
+        else:
+            if not isinstance(reference_value, str):
+                raise ValueError("Chatterbox 기준 음성 경로가 없습니다.")
+            reference = Path(reference_value).resolve()
+            if not reference.is_file():
+                raise ValueError("Chatterbox 기준 음성을 찾지 못했습니다.")
+            self.model.prepare_conditionals(str(reference), exaggeration=exaggeration)
         phrases = (
             split_speech_phrases(text.strip())
             if phrase_pauses
@@ -391,6 +408,8 @@ class ChatterboxRuntime:
             self._generate_phrase(
                 phrase.text.strip(),
                 exaggeration=exaggeration,
+                cfg_weight=cfg_weight,
+                temperature=temperature,
                 speed=speed,
                 seed=seed,
             )
@@ -404,7 +423,14 @@ class ChatterboxRuntime:
         )
 
     def _generate_phrase(
-        self, text: str, *, exaggeration: float, speed: float, seed: int
+        self,
+        text: str,
+        *,
+        exaggeration: float,
+        cfg_weight: float,
+        temperature: float,
+        speed: float,
+        seed: int,
     ) -> bytes:
         import torchaudio
 
@@ -415,8 +441,8 @@ class ChatterboxRuntime:
             text,
             language_id="ko",
             exaggeration=exaggeration,
-            cfg_weight=0.5,
-            temperature=0.8,
+            cfg_weight=cfg_weight,
+            temperature=temperature,
         )
         with temporary_wav_path() as output_path:
             torchaudio.save(

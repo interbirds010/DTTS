@@ -1,0 +1,26 @@
+{
+  "voice_id": "ntaeo",
+  "display_name": "태오",
+  "identity_source": "Chatterbox Multilingual V3 bundled conds.pt",
+  "reference_audio_used": false,
+  "promotion_source": {
+    "manifest": "storage/original-voices/chatterbox-builtin-style-poc/builtin-style-v1-20260829/manifest.json",
+    "delivery_id": "bright",
+    "script_id": "neutral",
+    "candidate_wav_sha256": "c201d1ab792a45ef9731647bcbe451cb99abd97be084eb398593d5b9fbf953f9",
+    "bundled_conds_sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+  },
+  "emotion_validation": {
+    "manifest": "storage/original-voices/chatterbox-builtin-style-poc/registered-ntaeo-emotions-v1-20260829/manifest.json",
+    "same_text_across_emotions": true,
+    "wav_all_passed": true,
+    "asr_all_passed": true,
+    "minimum_speaker_similarity_to_normal": 0.8825,
+    "manual_emotion_listening_required": true
+  },
+  "capabilities": {
+    "generation_modes": ["pc-high"],
+    "emotions": ["normal", "happy", "sad", "angry"],
+    "engine": "chatterbox-multilingual-v3"
+  }
+}

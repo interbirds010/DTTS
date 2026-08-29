@@ -5,6 +5,11 @@ import {
   loadVoiceStyle,
   writeWavFile,
 } from './supertonic.js'
+import {
+  loadPronunciationDictionary,
+  normalizeQuickTtsPronunciation,
+  resetPronunciationDictionaryForTest,
+} from './pronunciation.client'
 
 const APPROVED_MODEL_REVISION = '724fb5abbf5502583fb520898d45929e62f02c0b'
 const ASSET_BASE_URL = '/dtts-original-voices/v1'
@@ -197,7 +202,7 @@ function validateManifest(value: unknown): OriginalVoiceManifest {
 
 async function loadManifest(): Promise<OriginalVoiceManifest> {
   if (!manifestPromise) {
-    manifestPromise = fetch(MANIFEST_URL, { cache: 'force-cache' })
+    manifestPromise = fetch(MANIFEST_URL, { cache: 'no-cache' })
       .then(async (response) => {
         if (!response.ok) throw new Error(`DTTS 오리지널 음성 목록을 불러오지 못했습니다. (${response.status})`)
         return validateManifest(await response.json())
@@ -344,7 +349,7 @@ async function getVoiceStyle(
   if (!item) throw new Error(`DTTS 오리지널 스타일이 없습니다: ${rawId}/${emotion}`)
   onProgress?.({ stage: 'voice', current: 1, total: 1, label: `${rawId}/${emotion}` })
 
-  const response = await fetch(`${ASSET_BASE_URL}/${item.path}`, { cache: 'force-cache' })
+  const response = await fetch(`${ASSET_BASE_URL}/${item.path}?v=${item.sha256}`, { cache: 'force-cache' })
   if (!response.ok) throw new Error(`DTTS 오리지널 스타일을 불러오지 못했습니다. (${response.status})`)
   const buffer = await response.arrayBuffer()
   if (buffer.byteLength !== item.bytes || await sha256Hex(buffer) !== item.sha256) {
@@ -617,7 +622,7 @@ function enqueueSynthesis<T>(work: () => Promise<T>): Promise<T> {
 }
 
 export async function prepareQuickTts(onProgress?: (progress: QuickTtsProgress) => void): Promise<Backend> {
-  await initialize(onProgress)
+  await Promise.all([initialize(onProgress), loadPronunciationDictionary()])
   await getVoiceStyle('dtts-nari', 'normal', onProgress)
   return backend
 }
@@ -630,7 +635,8 @@ export async function synthesizeQuickTts(
   onProgress?: (progress: QuickTtsProgress) => void,
 ): Promise<QuickTtsResult> {
   return enqueueSynthesis(async () => {
-    const units = splitCompleteSentences(text)
+    const pronunciationAdjustedText = await normalizeQuickTtsPronunciation(text)
+    const units = splitCompleteSentences(pronunciationAdjustedText)
     if (units.length === 0) throw new Error('음성으로 만들 문장을 입력해 주세요.')
     const { style, recipe } = await getVoiceStyle(voiceId, emotion, onProgress)
     const userSpeed = Number.isFinite(speed) ? Math.min(2, Math.max(0.5, speed)) : 1
@@ -678,6 +684,7 @@ export function resetQuickTtsForTest(): void {
   initialization = null
   synthesisTail = Promise.resolve()
   voiceStyles.clear()
+  resetPronunciationDictionaryForTest()
 }
 
 export const quickTtsContract = {

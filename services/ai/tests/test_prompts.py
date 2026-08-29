@@ -210,6 +210,43 @@ def test_registry_routes_approved_chatterbox_profile_to_v3_worker(tmp_path: Path
     assert listed[0].training_kind == "chatterbox_zero_shot_v3"
 
 
+def test_registry_routes_builtin_chatterbox_profile_without_reference(tmp_path: Path) -> None:
+    voice_dir = tmp_path / "voices" / "ntaeo"
+    voice_dir.mkdir(parents=True)
+    (voice_dir / "voice.json").write_text(
+        json.dumps(
+            {
+                "display_name": "태오",
+                "training_kind": "chatterbox_builtin_v3",
+                "engine": "chatterbox-multilingual-v3",
+                "conditioning_mode": "builtin",
+                "supported_emotions": ["normal"],
+                "inference_seed": 246814,
+                "chatterbox_exaggeration": 0.9,
+                "chatterbox_cfg_weight": 0.45,
+                "chatterbox_temperature": 0.85,
+                "quality_verified": True,
+                "user_approved": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    registry = PromptRegistry(tmp_path)
+
+    resolved = registry.resolve("ntaeo", EmotionId.NORMAL)
+    configured, missing = registry.readiness("ntaeo")
+
+    assert resolved.audio_path is None
+    assert resolved.conditioning_mode == "builtin"
+    assert resolved.engine == "chatterbox-multilingual-v3"
+    assert resolved.inference_seed == 246814
+    assert resolved.chatterbox_exaggeration == 0.9
+    assert resolved.chatterbox_cfg_weight == 0.45
+    assert resolved.chatterbox_temperature == 0.85
+    assert configured == [EmotionId.NORMAL]
+    assert missing == [EmotionId.HAPPY, EmotionId.SAD, EmotionId.ANGRY]
+
+
 def test_custom_voice_is_registered_for_every_emotion_and_can_be_deleted(
     tmp_path: Path,
 ) -> None:

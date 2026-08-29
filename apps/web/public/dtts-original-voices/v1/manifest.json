@@ -68,29 +68,29 @@
       "voice_id": "nari",
       "emotion": "normal",
       "path": "styles/nari/normal.json",
-      "sha256": "a1ac6e3d536d82f6623bdd7628955606aa683514880616d462dc590f11c4fe70",
-      "bytes": 281534
+      "sha256": "d6c6df5e8f28413ae0c2d96202c29c14f1a80736b8b8ed9d645da0fc09a5006a",
+      "bytes": 282317
     },
     {
       "voice_id": "nari",
       "emotion": "happy",
       "path": "styles/nari/happy.json",
-      "sha256": "827dbf157e3d4d4eab46c4911f65f48627e1659b8da5fea47ffb8f46c2231dc5",
-      "bytes": 281564
+      "sha256": "f5b8d2f08ccc2cf6bb8603de6b5b8a566c1a1c65d3e5fe3b333b8dcb4cefbdeb",
+      "bytes": 282414
     },
     {
       "voice_id": "nari",
       "emotion": "sad",
       "path": "styles/nari/sad.json",
-      "sha256": "5a28182aa05c641b429245ebb0424c0bc5fceb12182b228770fb0a50f9f20a69",
-      "bytes": 281844
+      "sha256": "561b942fcf1de702ec4587a0f67d5eb44f89c96f6d4352c282181cbde6782354",
+      "bytes": 282452
     },
     {
       "voice_id": "nari",
       "emotion": "angry",
       "path": "styles/nari/angry.json",
-      "sha256": "a7795e0523c45fe3005728be622bfa6b20ce98594f8fa7971e87adfa6c520e64",
-      "bytes": 281188
+      "sha256": "61b48d170126dd353bda1025aff7776cceacb4370d9f51796fb99f2710ef4471",
+      "bytes": 282363
     },
     {
       "voice_id": "nseoa",

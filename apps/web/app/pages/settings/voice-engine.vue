@@ -348,6 +348,8 @@ onBeforeUnmount(() => {
         </p>
       </header>
 
+      <SettingsNav />
+
       <section class="mt-8" aria-labelledby="generation-mode-title">
         <h2 id="generation-mode-title" class="text-base font-black text-ink">기본 생성 방식</h2>
         <div class="mt-3 grid gap-3 md:grid-cols-2">

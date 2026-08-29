@@ -140,6 +140,7 @@ def test_status_reports_ready_default_voice() -> None:
         "njihoon",
         "nminjun",
         "nseoa",
+        "ntaeo",
         "nyuna",
     ]
     assert set(body["configured_emotions"]) == {"normal", "happy", "sad", "angry"}
@@ -164,6 +165,7 @@ def test_voices_lists_character_metadata() -> None:
         "njihoon",
         "nminjun",
         "nseoa",
+        "ntaeo",
         "nyuna",
     ]
 
@@ -175,7 +177,12 @@ def test_voices_lists_character_metadata() -> None:
 
     for voice in voices:
         assert voice["language"] == "ko"
-        assert voice["configured_emotions"] == ["normal", "happy", "sad", "angry"]
+        assert voice["configured_emotions"] == [
+            "normal",
+            "happy",
+            "sad",
+            "angry",
+        ]
         assert voice["missing_emotions"] == []
 
 

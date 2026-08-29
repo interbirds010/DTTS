@@ -11,7 +11,7 @@ import type {
   StoryBlockSetting,
   VoiceSummary,
 } from '~~/shared/types/tts'
-import { normalizeVoiceEmotion } from '../../shared/utils/voice'
+import { normalizeVoiceEmotion, normalizeVoiceSummaryEmotion } from '../../shared/utils/voice'
 import { useGenerationStore } from './generation'
 
 let blockSequence = 10
@@ -21,7 +21,7 @@ let activeAudioBlockId: string | null = null
 let activeAudioIsFinal = false
 const previewCache = new Map<string, Blob>()
 const previewCacheLimit = 30
-const synthesisCacheVersion = 'prosody-v32-expressive-readings'
+const synthesisCacheVersion = 'prosody-v35-nari-f2-safe-style'
 const availableQuickVoiceIds = new Set<QuickVoiceId>([
   'dtts-nari',
   'dtts-nseoa',
@@ -306,7 +306,10 @@ export const useEditorStore = defineStore('editor', {
       if (mode !== 'pc-high') return
       let changed = false
       for (const block of this.blocks) {
-        const emotion = normalizeVoiceEmotion(block.voiceId, block.emotionId)
+        const emotion = normalizeVoiceSummaryEmotion(
+          this.voices.find(voice => voice.voice_id === block.voiceId),
+          normalizeVoiceEmotion(block.voiceId, block.emotionId),
+        )
         if (emotion === block.emotionId) continue
         block.emotionId = emotion
         if (block.audioUrl) {
@@ -320,6 +323,10 @@ export const useEditorStore = defineStore('editor', {
       for (const project of this.projects) {
         for (const block of project.blocks) {
           block.emotionId = normalizeVoiceEmotion(block.voiceId, block.emotionId)
+          block.emotionId = normalizeVoiceSummaryEmotion(
+            this.voices.find(voice => voice.voice_id === block.voiceId),
+            block.emotionId,
+          )
         }
       }
       if (changed && this.finalAudioUrl) this.clearFinalAudio()
@@ -355,7 +362,7 @@ export const useEditorStore = defineStore('editor', {
         this.voices = await $fetch<VoiceSummary[]>('/api/voices')
         for (const block of this.blocks) {
           const voice = this.voices.find(item => item.voice_id === block.voiceId)
-          if (voice?.is_custom) block.emotionId = 'normal'
+          block.emotionId = normalizeVoiceSummaryEmotion(voice, block.emotionId)
         }
       }
       catch (error) {
@@ -372,7 +379,11 @@ export const useEditorStore = defineStore('editor', {
       const normalizedPatch = { ...patch }
       if (normalizedPatch.voiceId !== undefined || normalizedPatch.emotionId !== undefined) {
         const voiceId = normalizedPatch.voiceId ?? block.voiceId
-        normalizedPatch.emotionId = normalizeVoiceEmotion(voiceId, normalizedPatch.emotionId ?? block.emotionId)
+        const voice = this.voices.find(item => item.voice_id === voiceId)
+        normalizedPatch.emotionId = normalizeVoiceSummaryEmotion(
+          voice,
+          normalizeVoiceEmotion(voiceId, normalizedPatch.emotionId ?? block.emotionId),
+        )
       }
       const sentenceAudioChanged = normalizedPatch.text !== undefined || normalizedPatch.voiceId !== undefined
         || normalizedPatch.quickVoiceId !== undefined
@@ -402,7 +413,11 @@ export const useEditorStore = defineStore('editor', {
             block.quickVoiceId = source.quickVoiceId
           }
           else {
-            const emotionId = normalizeVoiceEmotion(source.voiceId, block.emotionId)
+            const voice = this.voices.find(item => item.voice_id === source.voiceId)
+            const emotionId = normalizeVoiceSummaryEmotion(
+              voice,
+              normalizeVoiceEmotion(source.voiceId, block.emotionId),
+            )
             if (block.voiceId === source.voiceId && block.emotionId === emotionId) continue
             block.voiceId = source.voiceId
             block.emotionId = emotionId
@@ -412,7 +427,10 @@ export const useEditorStore = defineStore('editor', {
         else if (setting === 'emotion') {
           const emotionId = generation.mode === 'quick'
             ? source.emotionId
-            : normalizeVoiceEmotion(block.voiceId, source.emotionId)
+            : normalizeVoiceSummaryEmotion(
+                this.voices.find(item => item.voice_id === block.voiceId),
+                normalizeVoiceEmotion(block.voiceId, source.emotionId),
+              )
           if (block.emotionId === emotionId) continue
           block.emotionId = emotionId
           sentenceAudioChanged = true

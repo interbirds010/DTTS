@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from .models import EmotionId
+from .pronunciation import apply_pronunciation_dictionary
 
 
 @dataclass(frozen=True)
@@ -44,13 +45,6 @@ _KOREAN_READINGS = {
     "WAV": "웨이브",
     "MP3": "엠피쓰리",
     "AI": "에이아이",
-}
-
-# GPT-SoVITS의 일반 한국어 G2P로 결정할 수 없는 외래어 표기와 관용 발음을
-# 합성 입력에서만 실제 발화에 가까운 표기로 보정합니다.
-_KOREAN_PRONUNCIATION_READINGS = {
-    "키친타올": "키친타월",
-    "자장면": "짜장면",
 }
 
 # 짧은 의태어는 받침을 한 음절에 압축해 합성하면 일부 음색에서 갈라짐이
@@ -103,18 +97,7 @@ def normalize_korean_text(text: str) -> str:
     # 끊는 문제가 있어, 실제 발음에 가까운 한글 표기로 합성 엔진에만 전달합니다.
     normalized = transliterate_english_words(normalized)
 
-    for source, reading in _KOREAN_PRONUNCIATION_READINGS.items():
-        normalized = re.sub(
-            (
-                rf"(?<![가-힣]){re.escape(source)}"
-                r"(?P<particle>은|는|이|가|을|를|도|만|에|의|로|과|와|부터|까지)?"
-                r"(?![가-힣])"
-            ),
-            lambda match, reading=reading: (
-                f"{reading}{match.group('particle') or ''}"
-            ),
-            normalized,
-        )
+    normalized = apply_pronunciation_dictionary(normalized)
 
     # '물기'는 동사 '물다'의 명사형과 겹치므로 무조건 바꾸지 않고, 물기를
     # 뜻하는 문맥이 분명한 결합만 된소리 표기로 전달합니다.

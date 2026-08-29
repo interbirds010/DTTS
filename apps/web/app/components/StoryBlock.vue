@@ -112,13 +112,13 @@ function setVoice(event: Event) {
     return
   }
   const voice = props.voices.find(item => item.voice_id === value)
-  emit('update', voice?.is_custom
+  emit('update', voice && !voice.configured_emotions.includes(props.block.emotionId)
     ? { voiceId: value, emotionId: 'normal' }
     : { voiceId: value })
 }
 
-const customVoiceSelected = computed(() => {
-  return props.voices.some(voice => voice.voice_id === props.block.voiceId && voice.is_custom)
+const selectedPcVoice = computed(() => {
+  return props.voices.find(voice => voice.voice_id === props.block.voiceId)
 })
 
 const groupedVoices = computed(() => groupVoicesForEditor(props.voices))
@@ -133,12 +133,15 @@ const missingSelectedVoice = computed(() => {
 
 const unsupportedEmotionMessage = computed(() => {
   if (props.generationMode === 'quick') return null
-  if (customVoiceSelected.value) return '개인 등록 목소리는 감정을 지원하지 않습니다.'
-  return null
+  const voice = selectedPcVoice.value
+  if (!voice || voice.configured_emotions.length > 1) return null
+  return `${voice.display_name} 목소리는 일반 감정만 지원합니다.`
 })
 
 function emotionUnavailable(emotionId: EmotionId): boolean {
-  return emotionId !== 'normal' && unsupportedEmotionMessage.value !== null
+  if (props.generationMode === 'quick') return false
+  const voice = selectedPcVoice.value
+  return Boolean(voice && !voice.configured_emotions.includes(emotionId))
 }
 
 function selectEmotion(emotionId: EmotionId) {
@@ -288,15 +291,15 @@ onBeforeUnmount(() => {
 
     <div class="mx-5 border-t border-slate-100 sm:mx-6" />
 
-    <div class="flex flex-wrap items-start gap-x-5 gap-y-4 px-5 py-5 sm:px-6 md:gap-x-4 lg:gap-x-5 lg:px-7 lg:py-6 xl:flex-nowrap">
-      <div class="flex min-h-14 w-full shrink-0 items-start gap-3 border-b border-slate-100 pb-4 lg:gap-4 xl:w-auto xl:border-r xl:border-b-0 xl:pr-5 xl:pb-0">
-        <div class="flex min-w-0 flex-col items-center gap-2">
-          <label class="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-slate-600">
+    <div class="px-5 py-5 sm:px-6 lg:px-7 lg:py-6">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-slate-100 pb-4">
+        <div class="order-1 flex min-w-0 flex-wrap items-center gap-2">
+          <label class="flex min-w-0 items-center gap-2 text-xs font-semibold text-slate-500">
             <PhUserCircle :size="18" weight="duotone" class="shrink-0 text-studio" />
-            <span class="sr-only">캐릭터</span>
+            <span class="shrink-0">캐릭터</span>
             <select
               :value="generationMode === 'quick' ? block.quickVoiceId : block.voiceId"
-              class="max-w-24 cursor-pointer rounded-lg border-0 bg-transparent py-1 pr-0.5 text-xs font-semibold text-slate-700 outline-none"
+              class="h-8 min-w-24 max-w-36 cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-studio/35 focus:border-studio focus:ring-2 focus:ring-studio/10"
               :disabled="voices.length === 0"
               @change="setVoice"
             >
@@ -320,20 +323,23 @@ onBeforeUnmount(() => {
           </label>
           <button
             type="button"
-            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            class="apply-all-button h-7 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
             title="현재 목소리 값을 모든 블록에 적용"
             aria-label="현재 목소리 값을 모든 블록에 적용"
             @click="emit('applyAll', 'voice')"
           >모두 적용</button>
         </div>
 
-        <div class="flex flex-col items-center gap-2">
-          <div class="flex items-center gap-0.5 rounded-xl bg-slate-100 p-0.5" aria-label="감정 선택">
+        <div class="order-2 hidden h-6 w-px bg-slate-200 sm:block" aria-hidden="true" />
+
+        <div class="order-3 flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
+          <span class="shrink-0 text-xs font-semibold text-slate-500">감정</span>
+          <div class="flex items-center gap-0.5 rounded-lg bg-slate-100 p-0.5" aria-label="감정 선택">
             <button
               v-for="emotion in emotionOptions"
               :key="emotion.id"
               type="button"
-              class="rounded-lg px-2 py-1.5 text-[11px] font-bold transition"
+              class="rounded-md px-2 py-1 text-[10px] leading-4 font-semibold transition"
               :class="emotionUnavailable(emotion.id)
                 ? 'cursor-not-allowed text-slate-300 opacity-55'
                 : block.emotionId === emotion.id
@@ -349,12 +355,21 @@ onBeforeUnmount(() => {
           </div>
           <button
             type="button"
-            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            class="apply-all-button h-7 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
             title="현재 감정 값을 모든 블록에 적용"
             aria-label="현재 감정 값을 모든 블록에 적용"
             @click="emit('applyAll', 'emotion')"
           >모두 적용</button>
         </div>
+
+        <button
+          type="button"
+          class="order-2 ml-auto flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600 active:scale-[0.95] sm:order-4"
+          :aria-label="`${index + 1}번 문장 삭제`"
+          @click="emit('remove')"
+        >
+          <PhTrash :size="18" />
+        </button>
       </div>
 
       <Transition
@@ -373,8 +388,9 @@ onBeforeUnmount(() => {
         </p>
       </Transition>
 
-      <div class="min-w-[140px] flex-1 md:max-w-[168px]">
-        <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+      <div class="mt-4 grid gap-4 md:grid-cols-3 md:gap-0">
+      <div class="grid min-w-0 grid-rows-[32px_28px] gap-2 md:pr-4 lg:pr-6">
+        <label class="flex self-center items-center gap-1.5 text-xs font-semibold text-slate-500">
           <PhGauge :size="16" weight="duotone" class="shrink-0 text-studio" />
           <span class="shrink-0">속도</span>
           <input
@@ -390,7 +406,7 @@ onBeforeUnmount(() => {
             {{ block.speed.toFixed(2) }}x
           </output>
         </label>
-        <div class="mt-2 flex justify-center gap-1.5" aria-label="속도 미세 조절 및 전체 적용">
+        <div class="flex h-7 items-center justify-center gap-1.5" aria-label="속도 미세 조절 및 전체 적용">
           <button
             type="button"
             class="flex h-7 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:border-studio/35 hover:bg-blue-50 hover:text-studio active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
@@ -407,7 +423,7 @@ onBeforeUnmount(() => {
           ><PhCaretRight :size="14" weight="bold" /></button>
           <button
             type="button"
-            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            class="apply-all-button h-7 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
             title="현재 속도 값을 모든 블록에 적용"
             aria-label="현재 속도 값을 모든 블록에 적용"
             @click="emit('applyAll', 'speed')"
@@ -415,9 +431,9 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="min-w-[140px] flex-1 md:max-w-[168px]">
+      <div class="grid min-w-0 grid-rows-[32px_28px] gap-2 border-t border-slate-100 pt-4 md:border-t-0 md:border-l md:pt-0 md:pr-4 md:pl-4 lg:px-6">
         <label
-          class="flex items-center gap-1.5 text-xs font-semibold text-slate-500"
+          class="flex self-center items-center gap-1.5 text-xs font-semibold text-slate-500"
           title="전체 재생과 전체 다운로드에서 이 블록이 끝난 뒤 다음 블록이 시작되기 전의 간격입니다."
         >
           <PhClock :size="16" weight="duotone" class="shrink-0 text-studio" />
@@ -435,7 +451,7 @@ onBeforeUnmount(() => {
             {{ (block.pauseMs / 1000).toFixed(1) }}초
           </output>
         </label>
-        <div class="mt-2 flex justify-center gap-1.5" aria-label="블록 뒤 쉼 미세 조절 및 전체 적용">
+        <div class="flex h-7 items-center justify-center gap-1.5" aria-label="블록 뒤 쉼 미세 조절 및 전체 적용">
           <button
             type="button"
             class="flex h-7 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:border-studio/35 hover:bg-blue-50 hover:text-studio active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
@@ -452,7 +468,7 @@ onBeforeUnmount(() => {
           ><PhCaretRight :size="14" weight="bold" /></button>
           <button
             type="button"
-            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            class="apply-all-button h-7 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
             title="현재 블록 뒤 쉼 값을 모든 블록에 적용"
             aria-label="현재 블록 뒤 쉼 값을 모든 블록에 적용"
             @click="emit('applyAll', 'pause')"
@@ -460,8 +476,8 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="min-w-[136px] flex-1 md:max-w-[164px]">
-        <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+      <div class="grid min-w-0 grid-rows-[32px_28px] gap-2 border-t border-slate-100 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-4 lg:pl-6">
+        <label class="flex self-center items-center gap-1.5 text-xs font-semibold text-slate-500">
           <PhSpeakerHigh :size="16" weight="duotone" class="shrink-0 text-studio" />
           <span class="shrink-0">볼륨</span>
           <input
@@ -477,7 +493,7 @@ onBeforeUnmount(() => {
             {{ Math.round(block.volume * 100) }}%
           </output>
         </label>
-        <div class="mt-2 flex justify-center gap-1.5" aria-label="볼륨 미세 조절 및 전체 적용">
+        <div class="flex h-7 items-center justify-center gap-1.5" aria-label="볼륨 미세 조절 및 전체 적용">
           <button
             type="button"
             class="flex h-7 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:border-studio/35 hover:bg-blue-50 hover:text-studio active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
@@ -494,7 +510,7 @@ onBeforeUnmount(() => {
           ><PhCaretRight :size="14" weight="bold" /></button>
           <button
             type="button"
-            class="h-7 rounded-md border border-blue-100 bg-blue-50/60 px-2 text-[10px] font-bold text-studio transition hover:border-studio/35 hover:bg-blue-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-studio"
+            class="apply-all-button h-7 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
             title="현재 볼륨 값을 모든 블록에 적용"
             aria-label="현재 볼륨 값을 모든 블록에 적용"
             @click="emit('applyAll', 'volume')"
@@ -502,14 +518,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <button
-        type="button"
-        class="ml-auto mt-1 flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600 active:scale-[0.95]"
-        :aria-label="`${index + 1}번 문장 삭제`"
-        @click="emit('remove')"
-      >
-        <PhTrash :size="18" />
-      </button>
+      </div>
     </div>
 
     <div v-if="block.error" class="flex items-start gap-2 px-5 pb-4 text-sm font-medium text-red-700" role="alert">
@@ -518,3 +527,11 @@ onBeforeUnmount(() => {
     </div>
   </article>
 </template>
+
+<style scoped>
+.apply-all-button {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+</style>

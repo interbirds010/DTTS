@@ -1,0 +1,56 @@
+{
+  "display_name": "태오",
+  "description": "밝고 속도감 있는 숏폼 전달에 어울리는 남성 음성",
+  "language": "ko",
+  "gender": "male",
+  "tags": [
+    "dtts-original",
+    "DTTS 오리지널",
+    "PC 고품질 전용",
+    "Chatterbox V3",
+    "한국어",
+    "남성",
+    "밝음",
+    "숏폼"
+  ],
+  "is_custom": false,
+  "created_at": "2026-08-29",
+  "training_kind": "chatterbox_builtin_v3",
+  "engine": "chatterbox-multilingual-v3",
+  "conditioning_mode": "builtin",
+  "supported_emotions": ["normal", "happy", "sad", "angry"],
+  "chatterbox_emotion_profiles": {
+    "normal": {
+      "inference_seed": 246814,
+      "exaggeration": 0.9,
+      "cfg_weight": 0.45,
+      "temperature": 0.85,
+      "speed_multiplier": 1.0
+    },
+    "happy": {
+      "inference_seed": 246824,
+      "exaggeration": 1.15,
+      "cfg_weight": 0.35,
+      "temperature": 0.92,
+      "speed_multiplier": 1.05
+    },
+    "sad": {
+      "inference_seed": 246834,
+      "exaggeration": 0.3,
+      "cfg_weight": 0.65,
+      "temperature": 0.68,
+      "speed_multiplier": 0.9
+    },
+    "angry": {
+      "inference_seed": 246844,
+      "exaggeration": 1.35,
+      "cfg_weight": 0.3,
+      "temperature": 0.88,
+      "speed_multiplier": 1.03
+    }
+  },
+  "quality_verified": true,
+  "quality_score": 1.0,
+  "pronunciation_score": 1.0,
+  "user_approved": true
+}

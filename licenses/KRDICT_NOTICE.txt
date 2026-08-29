@@ -1,0 +1,27 @@
+국립국어원 한국어기초사전 기반 발음 데이터 고지
+
+저작자·제공자: 국립국어원
+자료명: 한국어기초사전
+출처: https://krdict.korean.go.kr/
+공식 저작권 정책: https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo
+이용허락: 크리에이티브 커먼즈 저작자표시-동일조건변경허락 2.0 대한민국
+라이선스 식별자: CC BY-SA 2.0 KR
+라이선스 전문 URI: https://creativecommons.org/licenses/by-sa/2.0/kr/legalcode.ko
+Canonical URI: https://creativecommons.org/licenses/by-sa/2.0/kr/
+
+DTTS가 배포하는 krdict-generated.json은 한국어기초사전 Open API의 텍스트
+발음 필드를 바탕으로 만든 가공 데이터입니다. DTTS는 다음 가공을 수행했습니다.
+
+- 제품 실행에 필요한 발음 필드와 출처 식별자 선별
+- 단일 발음·품사·동형어·문맥 위험 등을 이용한 자동 안전성 분류
+- 원본 발음의 장음 기호를 raw_pronunciations에 보존
+- 실제 TTS용 selected_reading 생성 시 장음 기호 제거 및 정규화
+
+가공 데이터는 CC BY-SA 2.0 KR 조건으로 제공합니다. DTTS 코드와 수동 발음
+예외는 이 데이터 파일과 물리적으로 분리되어 있습니다. API 원본 전체 응답과
+이미지·동영상·음원 등 멀티미디어 자료는 배포물에 포함하지 않습니다.
+
+Setup에는 런타임에서 사용하는 krdict-generated.json만 포함하고, 자동 적용하지
+않는 개발 검토용 krdict-review-required.json은 기본 Setup에서 제외합니다. 검토용
+파일을 별도로 배포하는 경우에도 동일한 출처·가공·라이선스 고지를 함께 제공해야
+합니다.

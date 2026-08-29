@@ -108,6 +108,13 @@ function fixture(overrides: RecipeOverrides = {}) {
   return { manifest, styleTexts }
 }
 
+function pronunciationResponse(): Response {
+  return new Response(JSON.stringify({
+    schema_version: 'dtts.pronunciation.compact.v1',
+    entries: [['국립', '궁닙'], ['자장면', '짜장면']],
+  }))
+}
+
 describe('DTTS original quick TTS client', () => {
   beforeEach(() => {
     resetQuickTtsForTest()
@@ -128,7 +135,8 @@ describe('DTTS original quick TTS client', () => {
     const fetchMock = vi.fn(async (input: string | URL | Request) => {
       const url = String(input)
       if (url === quickTtsContract.manifestUrl) return new Response(JSON.stringify(manifest))
-      const path = url.replace('/dtts-original-voices/v1/', '')
+      if (url === '/api/pronunciation-dictionary') return pronunciationResponse()
+      const path = url.replace('/dtts-original-voices/v1/', '').split('?')[0]!
       return new Response(styleTexts.get(path), { status: styleTexts.has(path) ? 200 : 404 })
     })
     vi.stubGlobal('fetch', fetchMock)
@@ -141,7 +149,10 @@ describe('DTTS original quick TTS client', () => {
     expect(supertonic.loadTextToSpeech).toHaveBeenCalledOnce()
     expect(supertonic.loadTextToSpeech.mock.calls[0]![0]).toContain(quickTtsContract.approvedModelRevision)
     expect(supertonic.loadTextToSpeech.mock.calls[0]![1]).toMatchObject({ executionProviders: ['webgpu'] })
-    expect(fetchMock).toHaveBeenCalledWith('/dtts-original-voices/v1/styles/nari/normal.json', { cache: 'force-cache' })
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/dtts-original-voices/v1/styles/nari/normal.json?v='),
+      { cache: 'force-cache' },
+    )
     expect(supertonic.loadVoiceStyle).toHaveBeenCalledOnce()
     expect(quickTtsContract.wasmThreads).toBe(1)
   })
@@ -151,14 +162,15 @@ describe('DTTS original quick TTS client', () => {
     vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
       const url = String(input)
       if (url === quickTtsContract.manifestUrl) return new Response(JSON.stringify(manifest))
-      const path = url.replace('/dtts-original-voices/v1/', '')
+      if (url === '/api/pronunciation-dictionary') return pronunciationResponse()
+      const path = url.replace('/dtts-original-voices/v1/', '').split('?')[0]!
       return new Response(styleTexts.get(path), { status: styleTexts.has(path) ? 200 : 404 })
     }))
     const call = vi.fn().mockResolvedValue({ wav: [0.1, 0.2, 0.1, 0], duration: [4 / 44100] })
     supertonic.loadTextToSpeech.mockResolvedValue({ textToSpeech: { sampleRate: 44100, call } })
     supertonic.loadVoiceStyle.mockResolvedValue({ id: 'angry-style' })
 
-    const result = await synthesizeQuickTts('첫 문장입니다. 둘째 문장입니다!', 1.25, 'dtts-nseoa', 'angry')
+    const result = await synthesizeQuickTts('국립이 좋습니다. 자장면을 먹습니다!', 1.25, 'dtts-nseoa', 'angry')
 
     expect(result.backend).toBe('webgpu')
     expect(result.audio.type).toBe('audio/wav')
@@ -167,7 +179,31 @@ describe('DTTS original quick TTS client', () => {
     expect(call.mock.calls[1]![4]).toBeCloseTo(0.8 * 1.25)
     expect(call.mock.calls[0]![1]).toBe('ko')
     expect(call.mock.calls[0]![3]).toBe(10)
-    expect(fetch).toHaveBeenCalledWith('/dtts-original-voices/v1/styles/nseoa/angry.json', { cache: 'force-cache' })
+    expect(call.mock.calls[0]![0]).toBe('궁닙이 좋습니다.')
+    expect(call.mock.calls[1]![0]).toBe('짜장면을 먹습니다!')
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/dtts-original-voices/v1/styles/nseoa/angry.json?v='),
+      { cache: 'force-cache' },
+    )
+  })
+
+  it('leaves non-dictionary loanwords unchanged', async () => {
+    const { manifest, styleTexts } = fixture()
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
+      const url = String(input)
+      if (url === quickTtsContract.manifestUrl) return new Response(JSON.stringify(manifest))
+      if (url === '/api/pronunciation-dictionary') return pronunciationResponse()
+      const path = url.replace('/dtts-original-voices/v1/', '').split('?')[0]!
+      return new Response(styleTexts.get(path), { status: styleTexts.has(path) ? 200 : 404 })
+    }))
+    const call = vi.fn().mockResolvedValue({ wav: [0.1, 0.2, 0.1, 0], duration: [4 / 44100] })
+    supertonic.loadTextToSpeech.mockResolvedValue({ textToSpeech: { sampleRate: 44100, call } })
+    supertonic.loadVoiceStyle.mockResolvedValue({ id: 'style' })
+
+    await synthesizeQuickTts('키친타올 아직도 물 닦는데 쓰세요?', 1, 'dtts-nari', 'normal')
+
+    expect(call).toHaveBeenCalledOnce()
+    expect(call.mock.calls[0]![0]).toBe('키친타올 아직도 물 닦는데 쓰세요?')
   })
 
   it('retries one failed WebGPU synthesis with a cold WASM model', async () => {
@@ -175,7 +211,8 @@ describe('DTTS original quick TTS client', () => {
     vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
       const url = String(input)
       if (url === quickTtsContract.manifestUrl) return new Response(JSON.stringify(manifest))
-      const path = url.replace('/dtts-original-voices/v1/', '')
+      if (url === '/api/pronunciation-dictionary') return pronunciationResponse()
+      const path = url.replace('/dtts-original-voices/v1/', '').split('?')[0]!
       return new Response(styleTexts.get(path), { status: styleTexts.has(path) ? 200 : 404 })
     }))
     const webgpuCall = vi.fn().mockRejectedValue(new Error('GPU device lost'))
@@ -209,7 +246,8 @@ describe('DTTS original quick TTS client', () => {
       vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
         const url = String(input)
         if (url === quickTtsContract.manifestUrl) return new Response(JSON.stringify(manifest))
-        const path = url.replace('/dtts-original-voices/v1/', '')
+        if (url === '/api/pronunciation-dictionary') return pronunciationResponse()
+        const path = url.replace('/dtts-original-voices/v1/', '').split('?')[0]!
         return new Response(styleTexts.get(path), { status: styleTexts.has(path) ? 200 : 404 })
       }))
       supertonic.loadTextToSpeech.mockResolvedValue({
@@ -243,7 +281,8 @@ describe('DTTS original quick TTS client', () => {
       vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
         const url = String(input)
         if (url === quickTtsContract.manifestUrl) return new Response(JSON.stringify(manifest))
-        const path = url.replace('/dtts-original-voices/v1/', '')
+        if (url === '/api/pronunciation-dictionary') return pronunciationResponse()
+        const path = url.replace('/dtts-original-voices/v1/', '').split('?')[0]!
         return new Response(styleTexts.get(path), { status: styleTexts.has(path) ? 200 : 404 })
       }))
       supertonic.loadTextToSpeech.mockResolvedValue({

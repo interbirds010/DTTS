@@ -124,6 +124,34 @@ def test_registered_wavs_match_preserved_provenance_hashes() -> None:
     assert transformed_count == 14
 
 
+def test_taeo_is_registered_as_pc_only_builtin_chatterbox_voice() -> None:
+    registry = PromptRegistry(PROJECT_ROOT / "services/ai/prompts")
+    voices = {voice.voice_id: voice for voice in registry.list_voices()}
+
+    summary = voices["ntaeo"]
+    prompt = registry.resolve("ntaeo", EmotionId.NORMAL)
+
+    assert summary.display_name == "태오"
+    assert summary.engine == "chatterbox-multilingual-v3"
+    assert summary.configured_emotions == list(EmotionId)
+    assert summary.missing_emotions == []
+    assert "PC 고품질 전용" in summary.tags
+    assert prompt.conditioning_mode == "builtin"
+    assert prompt.audio_path is None
+    assert prompt.inference_seed == 246814
+    assert prompt.chatterbox_exaggeration == 0.9
+
+    happy = registry.resolve("ntaeo", EmotionId.HAPPY)
+    sad = registry.resolve("ntaeo", EmotionId.SAD)
+    angry = registry.resolve("ntaeo", EmotionId.ANGRY)
+    assert (happy.inference_seed, happy.chatterbox_exaggeration) == (246824, 1.15)
+    assert (sad.inference_seed, sad.chatterbox_exaggeration) == (246834, 0.3)
+    assert (angry.inference_seed, angry.chatterbox_exaggeration) == (246844, 1.35)
+    assert happy.chatterbox_speed_multiplier == 1.05
+    assert sad.chatterbox_speed_multiplier == 0.9
+    assert angry.chatterbox_speed_multiplier == 1.03
+
+
 def test_registration_plan_refuses_to_overwrite_existing_voice(tmp_path: Path) -> None:
     registration = load_registration_script()
     source = registration.DEFAULT_SOURCE

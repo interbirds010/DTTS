@@ -11,6 +11,11 @@ export default defineNuxtConfig({
   runtimeConfig: {
     aiServerUrl: process.env.AI_SERVER_URL || 'http://127.0.0.1:8001',
     audioStorageDir: process.env.AUDIO_STORAGE_DIR || '../../storage/audio',
+    pronunciationDataDir: process.env.PRONUNCIATION_DATA_DIR || '../../services/ai/data/pronunciation',
+    licenseRootDir: process.env.LICENSE_ROOT_DIR || '../..',
+    public: {
+      appVersion: process.env.DTTS_APP_VERSION || process.env.npm_package_version || '0.1.0',
+    },
   },
   typescript: {
     strict: true,

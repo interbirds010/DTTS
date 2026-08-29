@@ -76,6 +76,9 @@ def test_32_styles_exactly_match_final_owner_recipes_and_vectors() -> None:
         recipe, speeds, provenance = EXPORTER.resolve_recipe(
             Path(final_slot["after_path"]), voice_id, emotion
         )
+        recipe, style_stability = EXPORTER.apply_style_stability_override(
+            recipe, voice_id
+        )
         exported = document["recipe"]
         assert exported["ttl_weights"] == recipe["ttl_weights"]
         assert exported["dp_weights"] == recipe["dp_weights"]
@@ -87,6 +90,7 @@ def test_32_styles_exactly_match_final_owner_recipes_and_vectors() -> None:
         ]
         assert exported["prosody"]["energy_curve_db"] == recipe["energy_curve_db"]
         assert document["provenance"]["owner_chain"] == provenance
+        assert document["provenance"].get("style_stability") == style_stability
         assert document["provenance"]["final_wav_sha256"] == final_slot[
             "after_sha256"
         ]

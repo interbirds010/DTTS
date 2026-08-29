@@ -9,6 +9,7 @@ export const dttsOriginalVoiceIds = new Set([
   'njihoon',
   'ndoyoon',
   'nharam',
+  'ntaeo',
 ])
 
 export function isPersonalVoiceId(value: unknown): value is string {
@@ -17,6 +18,14 @@ export function isPersonalVoiceId(value: unknown): value is string {
 
 export function normalizeVoiceEmotion(voiceId: unknown, emotionId: EmotionId): EmotionId {
   return isPersonalVoiceId(voiceId) ? 'normal' : emotionId
+}
+
+export function normalizeVoiceSummaryEmotion(
+  voice: VoiceSummary | undefined,
+  emotionId: EmotionId,
+): EmotionId {
+  if (!voice) return emotionId
+  return voice.configured_emotions.includes(emotionId) ? emotionId : 'normal'
 }
 
 export function isDttsOriginalVoice(voice: Pick<VoiceSummary, 'voice_id' | 'tags'>): boolean {

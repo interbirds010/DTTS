@@ -98,7 +98,7 @@ def test_normalize_multiline_script_does_not_duplicate_punctuation() -> None:
     )
     assert "?." not in text
     assert text == (
-        "키친타월 아직도 물 닦는데 쓰세요? 저도 매일 몇 장씩 썼는데 "
+        "키친타올 아직도 물 닦는데 쓰세요? 저도 매일 몇 장씩 썼는데 "
         "이거 쓰고 확 줄었어요. 작은데 진짜 편해요."
     )
 

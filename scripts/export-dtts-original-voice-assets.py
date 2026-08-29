@@ -21,6 +21,11 @@ MODEL_ID = "supertonic-3"
 MODEL_REVISION = "724fb5abbf5502583fb520898d45929e62f02c0b"
 VOICE_ORDER = ("nari", "nseoa", "nyuna", "njia", "nminjun", "njihoon", "ndoyoon", "nharam")
 EMOTIONS = ("normal", "happy", "sad", "angry")
+STYLE_STABILITY_OVERRIDES = {
+    # 사용자 검청에서 외삽 스타일의 모음 갈라짐이 확인되어 기본 F2 범위로 복원합니다.
+    # 감정별 속도·억양·에너지·후처리는 그대로 유지합니다.
+    "nari": {"ttl_weights": {"F2": 1.0}, "dp_weights": {"F2": 1.0}},
+}
 VOICE_METADATA = {
     "nari": ("아리", "female", "맑고 귀여우며 친근한 중고음의 성인 여성 음성"),
     "nseoa": ("서아", "female", "따뜻하고 편안하며 자연스러운 중음의 성인 여성 음성"),
@@ -142,6 +147,28 @@ def tensor_json(array: Any) -> dict[str, Any]:
     }
 
 
+def apply_style_stability_override(
+    recipe: dict[str, Any], voice_id: str
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    stable = json.loads(json.dumps(recipe))
+    override = STYLE_STABILITY_OVERRIDES.get(voice_id)
+    if override is None:
+        return stable, None
+    previous = {
+        "ttl_weights": stable["ttl_weights"],
+        "dp_weights": stable["dp_weights"],
+    }
+    stable["ttl_weights"] = override["ttl_weights"]
+    stable["dp_weights"] = override["dp_weights"]
+    return stable, {
+        "revision": "nari-f2-safe-v1",
+        "reason": "사용자 검청에서 확인된 외삽 custom style의 모음 발성 불안정 완화",
+        "previous": previous,
+        "selected": override,
+        "scope": "voice_style_all_text",
+    }
+
+
 def export() -> Path:
     final = json.loads(FINAL_MANIFEST.read_text(encoding="utf-8"))
     slots = {(row["voice_id"], row["emotion"]): row for row in final["artifacts"]}
@@ -163,6 +190,7 @@ def export() -> Path:
             recipe, final_speeds, provenance = resolve_recipe(
                 Path(final_slot["after_path"]), voice_id, emotion
             )
+            recipe, style_stability = apply_style_stability_override(recipe, voice_id)
             style = GEN.PILOT.blend_style(
                 presets, recipe["ttl_weights"], recipe["dp_weights"], Style
             )
@@ -237,6 +265,8 @@ def export() -> Path:
                     "owner_chain": provenance,
                 },
             }
+            if style_stability is not None:
+                style_document["provenance"]["style_stability"] = style_stability
             output = OUTPUT / "styles" / voice_id / f"{emotion}.json"
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(

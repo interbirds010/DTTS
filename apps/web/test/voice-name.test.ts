@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { groupVoicesForEditor, isDttsOriginalVoice, normalizeVoiceDisplayName, normalizeVoiceEmotion } from '../shared/utils/voice'
+import { groupVoicesForEditor, isDttsOriginalVoice, normalizeVoiceDisplayName, normalizeVoiceEmotion, normalizeVoiceSummaryEmotion } from '../shared/utils/voice'
 import type { VoiceSummary } from '../shared/types/tts'
 
 describe('voice display name validation', () => {
@@ -23,13 +23,31 @@ describe('personal voice emotion normalization', () => {
     expect(normalizeVoiceEmotion('custom-my-voice', 'angry')).toBe('normal')
   })
 
-  it('recognizes the eight DTTS original voices without classifying existing voices', () => {
+  it('recognizes DTTS original voices without classifying existing voices', () => {
     const summary = (voice_id: string, tags: string[] = []) => ({ voice_id, tags })
     for (const voiceId of ['nari', 'nseoa', 'nyuna', 'njia', 'nminjun', 'njihoon', 'ndoyoon', 'nharam']) {
       expect(isDttsOriginalVoice(summary(voiceId))).toBe(true)
     }
+    expect(isDttsOriginalVoice(summary('ntaeo'))).toBe(true)
     expect(isDttsOriginalVoice(summary('unrelated-builtin'))).toBe(false)
     expect(isDttsOriginalVoice(summary('future-original', ['dtts-original']))).toBe(true)
+  })
+
+  it('uses configured emotions for a normal-only non-personal voice', () => {
+    const voice: VoiceSummary = {
+      voice_id: 'ntaeo',
+      display_name: '태오',
+      description: '',
+      language: 'ko',
+      gender: 'male',
+      tags: ['dtts-original'],
+      configured_emotions: ['normal'],
+      missing_emotions: ['happy', 'sad', 'angry'],
+      engine: 'chatterbox-multilingual-v3',
+    }
+
+    expect(normalizeVoiceSummaryEmotion(voice, 'angry')).toBe('normal')
+    expect(normalizeVoiceSummaryEmotion(voice, 'normal')).toBe('normal')
   })
 
   it('groups new, existing, and personal voices while preserving their voice IDs', () => {

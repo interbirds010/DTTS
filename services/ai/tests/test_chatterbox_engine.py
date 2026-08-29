@@ -211,9 +211,12 @@ def test_chatterbox_worker_engine_sends_korean_v3_controls() -> None:
     assert payloads == [
         {
             "text": "화난 목소리입니다.",
+            "conditioning_mode": "reference",
             "reference_path": "C:/voices/reference.wav",
             "seed": 137_541,
             "exaggeration": 0.5,
+            "cfg_weight": 0.5,
+            "temperature": 0.8,
             "speed": 1.25,
             "phrase_pauses": True,
         }
@@ -239,3 +242,44 @@ def test_chatterbox_worker_does_not_enable_phrase_pauses_for_builtin_voice() -> 
     asyncio.run(engine.synthesize(request, reference))
 
     assert payloads[0]["phrase_pauses"] is False
+
+
+def test_chatterbox_worker_engine_sends_builtin_voice_controls_without_reference() -> None:
+    payloads: list[dict[str, object]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        payloads.append(json.loads(request.content))
+        return httpx.Response(200, content=make_wav())
+
+    engine = ChatterboxWorkerEngine(
+        "http://chatterbox.test",
+        transport=httpx.MockTransport(handler),
+    )
+    request = TtsRequest(text="태오의 밝은 음성입니다.", voice_id="ntaeo")
+    reference = prompt("chatterbox-multilingual-v3").model_copy(
+        update={
+            "voice_id": "ntaeo",
+            "audio_path": None,
+            "conditioning_mode": "builtin",
+            "inference_seed": 246814,
+            "chatterbox_exaggeration": 0.9,
+            "chatterbox_cfg_weight": 0.45,
+            "chatterbox_temperature": 0.85,
+            "chatterbox_speed_multiplier": 1.05,
+        }
+    )
+
+    asyncio.run(engine.synthesize(request, reference))
+
+    assert payloads == [
+        {
+            "text": "태오의 밝은 음성입니다.",
+            "conditioning_mode": "builtin",
+            "seed": 246814,
+            "exaggeration": 0.9,
+            "cfg_weight": 0.45,
+            "temperature": 0.85,
+            "speed": 1.05,
+            "phrase_pauses": False,
+        }
+    ]

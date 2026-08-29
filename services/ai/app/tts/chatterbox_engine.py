@@ -12,6 +12,7 @@ import httpx
 
 from .errors import EngineConnectionError, EngineResponseError
 from .models import EmotionId, PromptReference, TtsRequest
+from .pronunciation import apply_pronunciation_dictionary
 from .wav import ensure_leading_silence, normalize_wav_peak, validate_wav
 
 
@@ -369,15 +370,36 @@ class ChatterboxWorkerEngine:
 
     async def synthesize(self, request: TtsRequest, prompt: PromptReference) -> bytes:
         payload = {
-            "text": request.text,
-            "reference_path": prompt.audio_path,
+            "text": apply_pronunciation_dictionary(request.text),
+            "conditioning_mode": prompt.conditioning_mode,
             "seed": prompt.inference_seed or 246_813,
-            "exaggeration": _chatterbox_exaggeration(
-                request.emotion_id, request.emotion_strength
+            "exaggeration": (
+                prompt.chatterbox_exaggeration
+                if prompt.chatterbox_exaggeration is not None
+                else _chatterbox_exaggeration(
+                    request.emotion_id, request.emotion_strength
+                )
             ),
-            "speed": request.speed,
+            "cfg_weight": (
+                prompt.chatterbox_cfg_weight
+                if prompt.chatterbox_cfg_weight is not None
+                else 0.5
+            ),
+            "temperature": (
+                prompt.chatterbox_temperature
+                if prompt.chatterbox_temperature is not None
+                else 0.8
+            ),
+            "speed": min(
+                2.0,
+                max(0.5, request.speed * prompt.chatterbox_speed_multiplier),
+            ),
             "phrase_pauses": prompt.is_custom or prompt.voice_id.startswith("custom-"),
         }
+        if prompt.conditioning_mode == "reference":
+            if not prompt.audio_path:
+                raise EngineResponseError("Chatterbox 기준 음성 경로가 없습니다.")
+            payload["reference_path"] = prompt.audio_path
         try:
             async with httpx.AsyncClient(
                 timeout=self._timeout, transport=self._transport

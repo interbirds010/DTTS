@@ -34,6 +34,54 @@ class PromptRegistry:
             # Prompt-only fixtures and legacy profiles predate voice-level model metadata.
             voice_config = VoiceConfig(display_name=voice_id)
 
+        supported_emotions = voice_config.supported_emotions
+        if supported_emotions is not None and emotion_id not in supported_emotions:
+            raise PromptNotReadyError(
+                f"Voice {voice_id} does not support the {emotion_id.value} emotion."
+            )
+
+        if voice_config.conditioning_mode == "builtin":
+            if voice_config.engine != "chatterbox-multilingual-v3":
+                raise PromptNotReadyError(
+                    "Built-in conditioning is only available for Chatterbox V3."
+                )
+            emotion_profile = voice_config.chatterbox_emotion_profiles.get(emotion_id)
+            return PromptReference(
+                voice_id=voice_id,
+                emotion_id=emotion_id,
+                audio_path=None,
+                prompt_text="",
+                prompt_lang="ko",
+                is_custom=voice_config.is_custom,
+                engine="chatterbox-multilingual-v3",
+                conditioning_mode="builtin",
+                inference_seed=(
+                    emotion_profile.inference_seed
+                    if emotion_profile is not None
+                    else voice_config.inference_seed
+                ),
+                chatterbox_exaggeration=(
+                    emotion_profile.exaggeration
+                    if emotion_profile is not None
+                    else voice_config.chatterbox_exaggeration
+                ),
+                chatterbox_cfg_weight=(
+                    emotion_profile.cfg_weight
+                    if emotion_profile is not None
+                    else voice_config.chatterbox_cfg_weight
+                ),
+                chatterbox_temperature=(
+                    emotion_profile.temperature
+                    if emotion_profile is not None
+                    else voice_config.chatterbox_temperature
+                ),
+                chatterbox_speed_multiplier=(
+                    emotion_profile.speed_multiplier
+                    if emotion_profile is not None
+                    else 1.0
+                ),
+            )
+
         emotion_dir = voice_dir / emotion_id.value
         metadata_path = emotion_dir / "prompt.json"
         if not metadata_path.is_file():
@@ -158,6 +206,7 @@ class PromptRegistry:
                 "zero_shot_v2pro",
                 "zero_shot_v2pro_plus",
                 "chatterbox_zero_shot_v3",
+                "chatterbox_builtin_v3",
             } and (
                 config.quality_verified is False and not manually_approved
             ):
@@ -167,6 +216,7 @@ class PromptRegistry:
                 "zero_shot_v2pro",
                 "zero_shot_v2pro_plus",
                 "chatterbox_zero_shot_v3",
+                "chatterbox_builtin_v3",
             } and config.user_approved is False:
                 continue
             configured, missing = self.readiness(voice_dir.name)

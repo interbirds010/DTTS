@@ -117,6 +117,28 @@ describe('multi-project editor store', () => {
     expect(store.blocks[0]!.voiceId).toBe('removed-legacy-voice')
   })
 
+  it('normalizes a normal-only original voice from registry capabilities', async () => {
+    const store = useEditorStore()
+    store.blocks[0]!.voiceId = 'ntaeo'
+    store.blocks[0]!.emotionId = 'angry'
+    vi.stubGlobal('$fetch', vi.fn().mockResolvedValue([{
+      voice_id: 'ntaeo',
+      display_name: '태오',
+      description: '밝은 남성 음성',
+      language: 'ko',
+      gender: 'male',
+      tags: ['dtts-original', 'PC 고품질 전용'],
+      configured_emotions: ['normal'],
+      missing_emotions: ['happy', 'sad', 'angry'],
+      engine: 'chatterbox-multilingual-v3',
+    }]))
+
+    await store.loadVoices()
+
+    expect(store.blocks[0]!.emotionId).toBe('normal')
+    expect(useGenerationStore().quickVoices.some(voice => voice.voice_id === 'ntaeo')).toBe(false)
+  })
+
   it('blocks preview generation for an unavailable legacy quick voice', async () => {
     const store = useEditorStore()
     const generation = useGenerationStore()

@@ -109,9 +109,15 @@ def test_custom_phrase_batch_conditions_once_and_generates_in_order(
     runtime.model = FakeModel()
 
     def fake_generate(
-        text: str, *, exaggeration: float, speed: float, seed: int
+        text: str,
+        *,
+        exaggeration: float,
+        cfg_weight: float,
+        temperature: float,
+        speed: float,
+        seed: int,
     ) -> bytes:
-        del exaggeration
+        del exaggeration, cfg_weight, temperature
         generation_calls.append((text, speed, seed))
         characters = chatterbox_worker._voiced_character_count(text)
         return make_wav(frame_count=characters * 480)

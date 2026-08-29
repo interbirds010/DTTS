@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "sdk": "supertonic",
+    "model": "supertonic-3",
+    "model_repo": "Supertone/supertonic-3",
+    "model_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "language": "ko",
+    "steps": 10,
+    "seed": 20260829,
+    "allow_style_extrapolation": false,
+    "reference_audio_policy": "no_external_or_personal_reference_audio"
+  },
+  "comparison": {
+    "neutral_script": "오늘은 새로운 이야기와 중요한 정보를 차분하고 또렷하게 전해드리겠습니다.",
+    "exclude_at_or_above": 0.9,
+    "manual_review_at_or_above": 0.86
+  },
+  "characters": [
+    {
+      "id": "male-shortform",
+      "display_name": "남성 A — 숏폼 내레이터",
+      "gender": "male",
+      "description": "빠른 전달력, 선명한 자음, 짧은 문장 끝을 지닌 현대적 숏폼 내레이션",
+      "style_segments": [
+        "잠깐만요.",
+        "이건 시작부터 결과가 다릅니다.",
+        "핵심만 빠르게 확인해 보세요."
+      ],
+      "candidates": [
+        {
+          "id": "hook-crisp",
+          "ttl_weights": {"M4": 0.55, "M2": 0.25, "F4": 0.1, "M5": 0.1},
+          "dp_weights": {"M2": 0.5, "M4": 0.3, "M1": 0.1, "F3": 0.1},
+          "rhythm": {"speeds": [1.2, 1.14, 1.18], "pauses": [0.08, 0.1], "energy_db": [1.0, 0.3, 0.7]},
+          "processing": {"formant_ratio": 1.035, "resonance_db": 0.6, "low_db": -1.0, "presence_db": 2.3, "high_db": 1.1, "breathiness": 0.0, "clarity": 0.7, "drive": 1.08, "terminal_fade_seconds": 0.045}
+        },
+        {
+          "id": "direct-pulse",
+          "ttl_weights": {"M2": 0.55, "M4": 0.25, "M1": 0.1, "F3": 0.1},
+          "dp_weights": {"M4": 0.5, "M5": 0.25, "M3": 0.15, "F4": 0.1},
+          "rhythm": {"speeds": [1.18, 1.12, 1.16], "pauses": [0.07, 0.11], "energy_db": [0.8, 0.4, 0.5]},
+          "processing": {"formant_ratio": 1.02, "resonance_db": 0.9, "low_db": -0.5, "presence_db": 2.0, "high_db": 0.7, "breathiness": 0.0, "clarity": 0.55, "drive": 1.1, "terminal_fade_seconds": 0.04}
+        },
+        {
+          "id": "lean-spark",
+          "ttl_weights": {"M5": 0.45, "M4": 0.35, "M3": 0.1, "F5": 0.1},
+          "dp_weights": {"M4": 0.6, "F4": 0.15, "M3": 0.15, "M5": 0.1},
+          "rhythm": {"speeds": [1.22, 1.15, 1.2], "pauses": [0.06, 0.09], "energy_db": [1.2, 0.2, 0.8]},
+          "processing": {"formant_ratio": 1.055, "resonance_db": 0.3, "low_db": -1.5, "presence_db": 2.5, "high_db": 1.4, "breathiness": 0.0, "clarity": 0.8, "drive": 1.06, "terminal_fade_seconds": 0.04}
+        },
+        {
+          "id": "urban-clean",
+          "ttl_weights": {"M1": 0.45, "M4": 0.35, "M2": 0.1, "F1": 0.1},
+          "dp_weights": {"M2": 0.5, "M1": 0.3, "M3": 0.1, "F2": 0.1},
+          "rhythm": {"speeds": [1.16, 1.11, 1.15], "pauses": [0.09, 0.11], "energy_db": [0.7, 0.2, 0.4]},
+          "processing": {"formant_ratio": 1.01, "resonance_db": 1.1, "low_db": 0.0, "presence_db": 1.8, "high_db": 0.5, "breathiness": 0.0, "clarity": 0.5, "drive": 1.07, "terminal_fade_seconds": 0.05}
+        },
+        {
+          "id": "tight-impact",
+          "ttl_weights": {"M4": 0.6, "F4": 0.15, "M3": 0.15, "M5": 0.1},
+          "dp_weights": {"M5": 0.45, "M2": 0.35, "M1": 0.1, "F1": 0.1},
+          "rhythm": {"speeds": [1.19, 1.13, 1.17], "pauses": [0.07, 0.09], "energy_db": [1.0, 0.1, 0.6]},
+          "processing": {"formant_ratio": 1.04, "resonance_db": 0.5, "low_db": -1.2, "presence_db": 2.6, "high_db": 1.0, "breathiness": 0.0, "clarity": 0.85, "drive": 1.12, "terminal_fade_seconds": 0.035}
+        }
+      ]
+    },
+    {
+      "id": "male-cinematic",
+      "display_name": "남성 B — 딥 시네마틱",
+      "gender": "male",
+      "description": "낮은 중저음과 넓은 공명, 절제된 존재감을 지닌 스토리·미스터리 내레이션",
+      "style_segments": [
+        "불이 꺼진 뒤에도,",
+        "오래된 복도 끝에서는 작은 시계 소리가 계속 들려왔습니다."
+      ],
+      "candidates": [
+        {
+          "id": "deep-horizon",
+          "ttl_weights": {"M3": 0.55, "M5": 0.25, "M4": 0.1, "F1": 0.1},
+          "dp_weights": {"M1": 0.5, "M3": 0.3, "M2": 0.1, "F5": 0.1},
+          "rhythm": {"speeds": [0.91, 0.94], "pauses": [0.19], "energy_db": [0.2, 0.0]},
+          "processing": {"formant_ratio": 0.93, "resonance_db": 2.5, "low_db": 2.1, "presence_db": 0.4, "high_db": -1.6, "breathiness": 0.002, "clarity": 0.15, "drive": 1.04, "terminal_fade_seconds": 0.09}
+        },
+        {
+          "id": "stone-calm",
+          "ttl_weights": {"M1": 0.55, "M3": 0.25, "M2": 0.1, "F5": 0.1},
+          "dp_weights": {"M3": 0.55, "M5": 0.25, "M4": 0.1, "F2": 0.1},
+          "rhythm": {"speeds": [0.9, 0.93], "pauses": [0.2], "energy_db": [0.0, -0.1]},
+          "processing": {"formant_ratio": 0.92, "resonance_db": 2.7, "low_db": 2.4, "presence_db": 0.0, "high_db": -1.9, "breathiness": 0.001, "clarity": 0.1, "drive": 1.06, "terminal_fade_seconds": 0.1}
+        },
+        {
+          "id": "wide-ember",
+          "ttl_weights": {"M5": 0.5, "M1": 0.3, "M4": 0.1, "F3": 0.1},
+          "dp_weights": {"M1": 0.45, "M5": 0.35, "M2": 0.1, "F1": 0.1},
+          "rhythm": {"speeds": [0.94, 0.96], "pauses": [0.17], "energy_db": [0.2, 0.0]},
+          "processing": {"formant_ratio": 0.945, "resonance_db": 2.3, "low_db": 2.0, "presence_db": 0.7, "high_db": -1.3, "breathiness": 0.003, "clarity": 0.2, "drive": 1.03, "terminal_fade_seconds": 0.085}
+        },
+        {
+          "id": "quiet-gravity",
+          "ttl_weights": {"M2": 0.5, "M3": 0.3, "M4": 0.1, "F4": 0.1},
+          "dp_weights": {"M5": 0.55, "M1": 0.25, "M4": 0.1, "F3": 0.1},
+          "rhythm": {"speeds": [0.92, 0.95], "pauses": [0.18], "energy_db": [0.1, -0.2]},
+          "processing": {"formant_ratio": 0.935, "resonance_db": 2.6, "low_db": 2.2, "presence_db": 0.2, "high_db": -1.7, "breathiness": 0.002, "clarity": 0.12, "drive": 1.02, "terminal_fade_seconds": 0.105}
+        },
+        {
+          "id": "noir-resonance",
+          "ttl_weights": {"M3": 0.6, "M1": 0.2, "M5": 0.1, "F2": 0.1},
+          "dp_weights": {"M5": 0.5, "M3": 0.3, "M2": 0.1, "F5": 0.1},
+          "rhythm": {"speeds": [0.93, 0.96], "pauses": [0.2], "energy_db": [0.3, 0.0]},
+          "processing": {"formant_ratio": 0.925, "resonance_db": 2.8, "low_db": 2.5, "presence_db": 0.5, "high_db": -2.0, "breathiness": 0.002, "clarity": 0.18, "drive": 1.08, "terminal_fade_seconds": 0.095}
+        }
+      ]
+    },
+    {
+      "id": "female-shortform",
+      "display_name": "여성 A — 모던 숏폼",
+      "gender": "female",
+      "description": "선명하고 세련된 중고음, 빠른 전달력과 또렷한 시작을 지닌 정보형 내레이션",
+      "style_segments": [
+        "지금 필요한 기능만 빠르게 정리해 드릴게요.",
+        "핵심은 간단하고, 결과는 분명합니다."
+      ],
+      "candidates": [
+        {
+          "id": "modern-edge",
+          "ttl_weights": {"F4": 0.55, "F3": 0.25, "F1": 0.1, "M4": 0.1},
+          "dp_weights": {"F3": 0.5, "F4": 0.3, "F2": 0.1, "M2": 0.1},
+          "rhythm": {"speeds": [1.15, 1.12], "pauses": [0.1], "energy_db": [0.6, 0.3]},
+          "processing": {"formant_ratio": 1.03, "resonance_db": 0.5, "low_db": -1.2, "presence_db": 2.2, "high_db": 1.0, "breathiness": 0.001, "clarity": 0.8, "drive": 1.06, "terminal_fade_seconds": 0.05}
+        },
+        {
+          "id": "glass-focus",
+          "ttl_weights": {"F3": 0.55, "F5": 0.25, "F2": 0.1, "M3": 0.1},
+          "dp_weights": {"F4": 0.55, "F1": 0.25, "F5": 0.1, "M4": 0.1},
+          "rhythm": {"speeds": [1.17, 1.13], "pauses": [0.09], "energy_db": [0.7, 0.2]},
+          "processing": {"formant_ratio": 1.045, "resonance_db": 0.2, "low_db": -1.5, "presence_db": 2.5, "high_db": 1.4, "breathiness": 0.0, "clarity": 0.9, "drive": 1.04, "terminal_fade_seconds": 0.045}
+        },
+        {
+          "id": "sleek-current",
+          "ttl_weights": {"F5": 0.45, "F4": 0.35, "F1": 0.1, "M5": 0.1},
+          "dp_weights": {"F3": 0.55, "F5": 0.25, "F1": 0.1, "M3": 0.1},
+          "rhythm": {"speeds": [1.14, 1.11], "pauses": [0.11], "energy_db": [0.5, 0.2]},
+          "processing": {"formant_ratio": 1.015, "resonance_db": 0.9, "low_db": -0.6, "presence_db": 2.0, "high_db": 0.7, "breathiness": 0.002, "clarity": 0.65, "drive": 1.05, "terminal_fade_seconds": 0.055}
+        },
+        {
+          "id": "signal-bright",
+          "ttl_weights": {"F2": 0.5, "F4": 0.3, "F3": 0.1, "M2": 0.1},
+          "dp_weights": {"F5": 0.5, "F3": 0.3, "F2": 0.1, "M5": 0.1},
+          "rhythm": {"speeds": [1.18, 1.14], "pauses": [0.08], "energy_db": [0.8, 0.4]},
+          "processing": {"formant_ratio": 1.055, "resonance_db": 0.4, "low_db": -1.4, "presence_db": 2.6, "high_db": 1.3, "breathiness": 0.0, "clarity": 0.85, "drive": 1.08, "terminal_fade_seconds": 0.04}
+        },
+        {
+          "id": "clean-verve",
+          "ttl_weights": {"F4": 0.6, "F5": 0.2, "F2": 0.1, "M1": 0.1},
+          "dp_weights": {"F2": 0.45, "F4": 0.35, "F1": 0.1, "M4": 0.1},
+          "rhythm": {"speeds": [1.16, 1.12], "pauses": [0.09], "energy_db": [0.7, 0.3]},
+          "processing": {"formant_ratio": 1.035, "resonance_db": 0.6, "low_db": -1.0, "presence_db": 2.4, "high_db": 1.1, "breathiness": 0.001, "clarity": 0.75, "drive": 1.07, "terminal_fade_seconds": 0.045}
+        }
+      ]
+    },
+    {
+      "id": "female-cinematic",
+      "display_name": "여성 B — 소프트 시네마틱",
+      "gender": "female",
+      "description": "낮고 부드러운 여성 중저음, 옅은 호흡감과 따뜻한 말끝을 지닌 오디오북 음성",
+      "style_segments": [
+        "창가에 머문 빛이 천천히 방 안을 채우고,",
+        "이야기는 조용히 다음 장으로 이어집니다."
+      ],
+      "candidates": [
+        {
+          "id": "velvet-dusk",
+          "ttl_weights": {"F5": 0.55, "F2": 0.25, "F4": 0.1, "M5": 0.1},
+          "dp_weights": {"F2": 0.5, "F5": 0.3, "F1": 0.1, "M2": 0.1},
+          "rhythm": {"speeds": [0.97, 0.99], "pauses": [0.16], "energy_db": [0.0, -0.2]},
+          "processing": {"formant_ratio": 0.97, "resonance_db": 1.8, "low_db": 1.2, "presence_db": 0.3, "high_db": -0.8, "breathiness": 0.008, "clarity": 0.15, "drive": 1.0, "terminal_fade_seconds": 0.105}
+        },
+        {
+          "id": "warm-linen",
+          "ttl_weights": {"F2": 0.55, "F5": 0.25, "F3": 0.1, "M2": 0.1},
+          "dp_weights": {"F5": 0.55, "F2": 0.25, "F4": 0.1, "M5": 0.1},
+          "rhythm": {"speeds": [0.99, 1.0], "pauses": [0.15], "energy_db": [0.1, -0.1]},
+          "processing": {"formant_ratio": 0.98, "resonance_db": 1.6, "low_db": 1.0, "presence_db": 0.5, "high_db": -0.6, "breathiness": 0.006, "clarity": 0.2, "drive": 1.01, "terminal_fade_seconds": 0.1}
+        },
+        {
+          "id": "amber-breath",
+          "ttl_weights": {"F3": 0.45, "F5": 0.35, "F4": 0.1, "M3": 0.1},
+          "dp_weights": {"F2": 0.55, "F3": 0.25, "F1": 0.1, "M1": 0.1},
+          "rhythm": {"speeds": [0.98, 1.0], "pauses": [0.17], "energy_db": [0.0, -0.2]},
+          "processing": {"formant_ratio": 0.965, "resonance_db": 1.9, "low_db": 1.3, "presence_db": 0.2, "high_db": -1.0, "breathiness": 0.011, "clarity": 0.1, "drive": 1.0, "terminal_fade_seconds": 0.11}
+        },
+        {
+          "id": "soft-archive",
+          "ttl_weights": {"F1": 0.45, "F5": 0.35, "F4": 0.1, "M4": 0.1},
+          "dp_weights": {"F5": 0.55, "F3": 0.25, "F4": 0.1, "M5": 0.1},
+          "rhythm": {"speeds": [1.0, 1.01], "pauses": [0.15], "energy_db": [0.1, -0.1]},
+          "processing": {"formant_ratio": 0.985, "resonance_db": 1.5, "low_db": 0.9, "presence_db": 0.6, "high_db": -0.5, "breathiness": 0.007, "clarity": 0.22, "drive": 1.0, "terminal_fade_seconds": 0.095}
+        },
+        {
+          "id": "moonlit-calm",
+          "ttl_weights": {"F5": 0.6, "F1": 0.2, "F2": 0.1, "M1": 0.1},
+          "dp_weights": {"F3": 0.45, "F5": 0.35, "F4": 0.1, "M3": 0.1},
+          "rhythm": {"speeds": [0.98, 1.0], "pauses": [0.16], "energy_db": [0.0, -0.2]},
+          "processing": {"formant_ratio": 0.975, "resonance_db": 1.7, "low_db": 1.1, "presence_db": 0.4, "high_db": -0.7, "breathiness": 0.009, "clarity": 0.16, "drive": 1.0, "terminal_fade_seconds": 0.105}
+        }
+      ]
+    }
+  ]
+}

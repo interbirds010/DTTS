@@ -62,8 +62,9 @@ def build_gpt_sovits_payload(
     prompt: PromptReference,
     *,
     seed: int | None = None,
+    text_is_normalized: bool = False,
 ) -> dict[str, object]:
-    text = normalize_korean_text(request.text)
+    text = request.text if text_is_normalized else normalize_korean_text(request.text)
     preset = get_inference_preset(
         request.emotion_id, request.voice_id, request.emotion_strength
     )
@@ -96,15 +97,26 @@ def build_gpt_sovits_payload(
         "streaming_mode": False,
         "parallel_infer": False,
         # 같은 캐릭터의 여러 조각이 같은 발성 성향을 유지하도록 고정합니다.
-        "seed": seed if seed is not None else _base_seed(request, prompt),
+        "seed": (
+            seed
+            if seed is not None
+            else _base_seed(request, prompt, text_is_normalized=text_is_normalized)
+        ),
     }
 
 
-def _base_seed(request: TtsRequest, prompt: PromptReference | None = None) -> int:
+def _base_seed(
+    request: TtsRequest,
+    prompt: PromptReference | None = None,
+    *,
+    text_is_normalized: bool = False,
+) -> int:
     if prompt is not None and prompt.inference_seed is not None:
         return prompt.inference_seed
     strength_bucket = round(request.emotion_strength * 100)
-    normalized_text = normalize_korean_text(request.text)
+    normalized_text = (
+        request.text if text_is_normalized else normalize_korean_text(request.text)
+    )
     return zlib.crc32(
         (
             f"{request.voice_id}:{request.emotion_id.value}:"
@@ -266,7 +278,9 @@ class GptSovitsHttpEngine:
             if attempt == 0
             else _retry_seed(request, prompt, text, attempt)
         )
-        payload = build_gpt_sovits_payload(chunk_request, prompt, seed=seed)
+        payload = build_gpt_sovits_payload(
+            chunk_request, prompt, seed=seed, text_is_normalized=True
+        )
         response = await client.post(f"{self._base_url}/tts", json=payload)
         if response.status_code != 200:
             detail = response.text[:500]
