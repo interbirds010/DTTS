@@ -32,11 +32,13 @@ DTTS는 로컬에서 실행하는 한국어 TTS 편집기입니다.
 - 기본 음성과 사용자 등록 음성을 구분
 - 단일 GPU 추론 경계를 유지
 
-호환 환경에서는 Chatterbox Multilingual V3를 선택 설치해 개인 음성 등록 경로에 사용할 수 있습니다.
+호환 환경에서는 Chatterbox Multilingual V3를 선택 설치해 추가 PC 고품질 음성과 개인 음성 등록 경로에 사용할 수 있습니다.
 
 ## 2. 현재 기본 음성
 
-저장소의 현재 음성 자산과 설정에는 다음 DTTS Original Voice가 존재합니다.
+### 빠른 생성 / GPT-SoVITS 공통 DTTS Original Voice 8종
+
+저장소의 현재 빠른 생성 자산과 GPT-SoVITS 기본 음성 설정에는 다음 8개 DTTS Original Voice가 존재합니다.
 
 - 아리 (`nari`)
 - 서아 (`nseoa`)
@@ -47,9 +49,17 @@ DTTS는 로컬에서 실행하는 한국어 TTS 편집기입니다.
 - 도윤 (`ndoyoon`)
 - 하람 (`nharam`)
 
-`services/ai/prompts/voices/`에는 위 8명 외에 시험·후보 자산이 남아 있을 수 있으므로, 디렉터리 존재만으로 제품 기본 음성이라고 판단하지 않습니다.
+빠른 생성의 `apps/web/public/dtts-original-voices/v1/styles/`에도 위 8개 음성 디렉터리가 존재합니다.
 
-기능 문서나 UI의 기본 음성 목록을 수정할 때는 실제 등록 설정과 `/api/voices` 응답을 함께 확인해야 합니다.
+### Chatterbox V3 전용 기본 프로필
+
+- 태오 (`ntaeo`)
+
+태오는 `engine: chatterbox-multilingual-v3`, `training_kind: chatterbox_builtin_v3`로 등록된 PC 고품질 전용 기본 프로필입니다. Chatterbox V3가 설치된 호환 환경에서 사용합니다.
+
+따라서 **빠른 생성 기본 음성 수는 8종**이며, **PC 고품질 기본 음성은 GPT-SoVITS 8종 + 선택 설치 Chatterbox V3 프로필** 구조로 이해하는 것이 정확합니다.
+
+`services/ai/prompts/voices/`에는 후보 또는 호환성 자산이 남아 있을 수 있으므로 디렉터리 존재만으로 제품 노출 음성이라고 판단하지 않습니다. 실제 노출 여부는 각 `voice.json`의 품질·승인 상태와 `/api/voices` 응답을 함께 확인합니다.
 
 ## 3. 감정
 
@@ -60,7 +70,11 @@ DTTS는 로컬에서 실행하는 한국어 TTS 편집기입니다.
 - `sad` — 슬픔
 - `angry` — 화남
 
-사용자 등록 음성은 현재 일반 말투 중심이며, 지원하지 않는 감정은 UI에서 비활성 처리합니다.
+빠른 생성은 현재 일반만 지원합니다.
+
+GPT-SoVITS 기본 캐릭터와 태오 Chatterbox V3 프로필은 4개 감정 구성을 가집니다.
+
+사용자 등록 음성은 등록 방식과 엔진에 따라 지원 감정이 달라질 수 있으며, 지원하지 않는 감정은 UI에서 비활성 처리합니다.
 
 ## 4. 개인 목소리 등록
 
@@ -76,6 +90,8 @@ DTTS는 로컬에서 실행하는 한국어 TTS 편집기입니다.
 - 발음, 첫말, 끝말, 화자 유사도 검사
 - 사용자가 시험 음성을 직접 듣고 승인한 경우에만 목록 노출
 
+호환 환경에 Chatterbox V3가 설치되어 있으면 Chatterbox 개인 음성 경로를 사용할 수 있고, 그렇지 않으면 GPT-SoVITS V2Pro 계열 zero-shot 경로를 사용합니다.
+
 ### 짧은 WAV 빠른 등록
 
 - 3~10초 직접 녹음 또는 WAV 업로드
@@ -89,16 +105,19 @@ DTTS는 로컬에서 실행하는 한국어 TTS 편집기입니다.
 
 - 빠른 생성: Supertonic 3
 - PC 고품질 기본 경로: GPT-SoVITS
-- 기본 캐릭터: V2 계열 기준
-- 신규 사용자 등록 음성: V2Pro zero-shot 경로
+- GPT-SoVITS 기본 캐릭터: V2 계열 기준
+- 신규 GPT-SoVITS 사용자 등록 음성: V2Pro 계열 zero-shot 경로
 - 기존 V4 프로필 호환 유지
 - Chatterbox Multilingual V3: 선택 설치
+- 태오: Chatterbox V3 내장 conditioning 프로필
 - Qwen3-TTS: 현재 기본 설치 대상 아님
 
 ## 6. 주요 저장 위치
 
 ```text
 apps/web/                       Nuxt 편집기와 Nitro API
+apps/web/public/dtts-original-voices/
+                                빠른 생성 DTTS Original Voice 자산
 services/ai/                    FastAPI 및 TTS 로직
 services/ai/prompts/voices/     기본·사용자 음성 프로필/참고음
 services/ai/config/             음성 및 실험 설정
@@ -129,19 +148,25 @@ vendor/                         설치 과정에서 내려받는 외부 엔진
 .\scripts\dtts.ps1 status
 ```
 
-## 8. 현재 문서에서 주의할 점
+## 8. 문서 해석 기준
 
-### README의 기본 음성 수
+### 과거 README의 음성 수
 
-과거 README 일부에는 PC 고품질 기본 캐릭터가 6명으로 적혀 있었지만, 현재 음성 설계·자산은 8명을 기준으로 정리되어 있습니다.
+과거 README에는 빠른 생성 10종, PC 고품질 6명이라는 표현이 있었지만 현재 저장소 자산과 맞지 않았습니다.
 
-현재 문서를 수정할 때는 8명 기준으로 맞춥니다.
+2026-09-14 기준 확인 결과:
+
+- 빠른 생성 DTTS Original Voice: 8종
+- GPT-SoVITS DTTS Original Voice: 같은 8종
+- Chatterbox V3 기본 프로필: 태오 1종
+
+루트 README는 이 기준으로 수정되었습니다.
 
 ### `dtts-original-voices-spec.md` 제목과 과거 표현
 
 해당 문서는 제작 과정에서 10종 후보를 다루던 기록이 남아 있어 제목과 일부 본문에 `10종` 표현이 존재합니다. 같은 문서의 최종 확정 상태는 8명을 기준으로 합니다.
 
-이 문서는 **제작 이력과 설계 기록** 성격이 강하므로, 현재 기본 음성 목록은 이 문서보다 `current-state.md`와 실제 설정을 우선합니다.
+이 문서는 **제작 이력과 설계 기록** 성격이 강하므로 현재 기본 음성 목록은 이 문서보다 `current-state.md`와 실제 설정을 우선합니다.
 
 ### 계획 문서
 
@@ -160,6 +185,7 @@ vendor/                         설치 과정에서 내려받는 외부 엔진
 - TTS 엔진 또는 모델 버전 변경
 - 개인 음성 등록 흐름 변경
 - 포트 및 실행 명령 변경
+- API 경로 추가·삭제
 - 데이터 저장 위치 변경
 - 공개 배포 방식 또는 라이선스 조건 변경
 - 모바일·클라우드·계정 기능이 계획 단계에서 실제 구현 단계로 전환
